@@ -1,86 +1,65 @@
-## Solid `with-vitest-browser-mode` template
+# Vite Solid Template
 
-This is `basic` with its test suite moved from jsdom to [Vitest browser mode](https://vitest.dev/guide/browser/) — same routes, same demo, and the **same test file**: `src/components/Counter.test.tsx` runs unchanged, in a real Chromium page instead of a simulated DOM. The diff against `basic` is the documentation of what browser mode changes.
+A starting point for a Solid 2.0 app on Vite: file-system routes, a design system on Vanilla Extract, accessible components on Kobalte, light and dark mode, and tests that run in a real browser.
 
-**Deployment contract** (inherited from `basic`): zero server dependencies — `vite build` emits a purely static site; deploy `dist/client` anywhere. No server, no `start` script: Node hosts that run `npm start` after building (Firebase App Hosting, most buildpacks) need either the platform's static product or the SSR flip — see `basic`'s README. Test tooling never ships to the client.
+The demo pages show each piece once and keep their styles in `src/styles/demo.css.ts`, so a new app can delete them and start from the tokens and components that remain.
 
-## How browser mode fits this stack
+## Features
 
-- The `test.browser` block in `vite.config.ts` replaces `environment: 'jsdom'`: Vitest launches Chromium through Playwright (`provider: playwright()` from `@vitest/browser-playwright`) and runs each test file in a real page — real layout, real events, real CSS.
-- `@solidjs/testing-library` and the `@testing-library/jest-dom` matchers work identically in both environments, which is why the test file needs no changes — jsdom is just no longer approximating the browser. Note Solid 2.0 batches DOM updates, so tests call `flush()` after firing events before asserting.
-- Browsers need their binaries once per machine: `npx playwright install chromium`. If a test run fails asking for it, that is the fix.
-- Set `headless: false` (or run `vitest --ui`) to watch tests execute in the open browser.
+- **Solid 2.0** with `@solidjs/router` and file-system routes, including a layout route and a 404 catch-all.
+- **Design system** on Vanilla Extract, based on [Reshaped](https://reshaped.so)'s structure: colour roles with light and dark values, 4px units, radius, type, shadows, motion, and viewports. Every token is listed in [docs/design-system.md](docs/design-system.md).
+- **Components** that take their behaviour from [Kobalte](https://kobalte.dev): Button, plus View for layout and Text for type. The remaining Kobalte components are placeholders on the way to parity with Reshaped.
+- **Colour modes**: light, dark, or system, chosen before first paint and kept in a cookie.
+- **Tests in Chromium** through Vitest browser mode, with Solid's reactivity diagnostics.
+- **Static build** by default: `pnpm build` emits a static site to `dist/client`. Server rendering is the `ssr` flag in `vite.config.ts`.
 
-Everything else — file-system routing, data loading, the one-boolean `ssr: true` flip — is `basic`; see its README.
+## Quick start
 
-## Usage
+You need Node 24.21 or newer and pnpm 12.
 
-Those templates dependencies are maintained via [pnpm](https://pnpm.io) via `pnpm up -Lri`.
-
-This is the reason you see a `pnpm-lock.yaml`. That being said, any package manager will work. This file can be safely be removed once you clone a template.
-
-```bash
-$ npm install # or pnpm install or yarn install
-$ npx playwright install chromium # once per machine
+```sh
+pnpm install
+pnpm e2e-install   # install Chromium for the tests, once per machine
+pnpm dev           # http://localhost:3000
 ```
 
-### Learn more on the [Solid Website](https://solidjs.com) and come chat with us on our [Discord](https://discord.com/invite/solidjs)
+## Scripts
 
-## Available Scripts
+| Command          | What it does                                                                         |
+| ---------------- | ------------------------------------------------------------------------------------ |
+| `pnpm dev`       | Runs the app in development mode on port 3000.                                       |
+| `pnpm build`     | Type-checks, then builds the static site to `dist/client`.                           |
+| `pnpm start`     | Serves the production build locally.                                                 |
+| `pnpm test`      | Runs the tests in headless Chromium.                                                 |
+| `pnpm typecheck` | Checks types.                                                                        |
+| `pnpm check`     | Checks formatting (oxfmt) and lint (oxlint); `pnpm format` and `pnpm lint` fix them. |
 
-In the project directory, you can run:
+## Project structure
 
-### `npm run dev`
+| Path                    | What lives there                                       |
+| ----------------------- | ------------------------------------------------------ |
+| `src/routes/`           | Pages, one file per route.                             |
+| `src/components/core/`  | Components on Kobalte primitives.                      |
+| `src/components/extra/` | View and Text, which have no Kobalte primitive.        |
+| `src/components/theme/` | The colour mode provider, script, and toggle.          |
+| `src/styles/`           | Design tokens, global styles, and the demo stylesheet. |
+| `docs/`                 | The design system reference.                           |
 
-Runs the app in the development mode.<br>
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Start a new app by deleting the demo routes and `src/styles/demo.css.ts`, then replacing the header in `src/App.tsx`.
 
-The page will reload if you make edits.<br>
+## Documentation
 
-### `npm run build`
-
-Builds the static production site to `dist/client`, routes code-split.
-
-### `npm run serve`
-
-Serves the production build locally.
-
-### `npm test`
-
-Runs the test suite in headless Chromium.
+- [docs/design-system.md](docs/design-system.md): every token and the rules for using them.
+- [DESIGN.md](DESIGN.md): the look and the components.
+- [PRODUCT.md](PRODUCT.md): purpose, users, and principles.
+- [CONTRIBUTING.md](CONTRIBUTING.md): setup and pull requests.
+- [CHANGELOG.md](CHANGELOG.md): notable changes.
+- [AGENTS.md](AGENTS.md): rules for AI agents working in this repository.
 
 ## Deployment
 
-Deploy the `dist/client` folder to any static host provider (netlify, surge, now, etc.)
+Deploy the `dist/client` folder to any static host. There is no server and no `start` step in production; a host that runs `npm start` after the build needs its static product, or server rendering turned on in `vite.config.ts`.
 
-## Vanilla Extract Docs
+## Credits
 
-- <https://vanilla-extract.style/documentation/api/create-theme-contract>
-- <https://vanilla-extract.style/documentation/theming>
-- <https://vanilla-extract.style/documentation/style-composition>
-- <https://vanilla-extract.style/documentation/test-environments>
-- <https://vanilla-extract.style/documentation/api/style>
-- <https://vanilla-extract.style/documentation/api/style-variants>
-- <https://vanilla-extract.style/documentation/api/create-var>
-- <https://vanilla-extract.style/documentation/api/fallback-var>
-- <https://vanilla-extract.style/documentation/api/create-theme>
-- <https://vanilla-extract.style/documentation/api/create-theme-contract>
-- <https://vanilla-extract.style/documentation/api/assign-vars>
-- <https://vanilla-extract.style/documentation/api/font-face>
-- <https://vanilla-extract.style/documentation/api/keyframes>
-- <https://vanilla-extract.style/documentation/api/create-container>
-- <https://vanilla-extract.style/documentation/api/layer>
-- <https://vanilla-extract.style/documentation/api/create-view-transition>
-- <https://vanilla-extract.style/documentation/global-api/global-style>
-- <https://vanilla-extract.style/documentation/global-api/create-global-theme>
-- <https://vanilla-extract.style/documentation/global-api/create-global-theme-contract>
-- <https://vanilla-extract.style/documentation/global-api/global-font-face>
-- <https://vanilla-extract.style/documentation/global-api/create-global-var>
-- <https://vanilla-extract.style/documentation/global-api/global-keyframes>
-- <https://vanilla-extract.style/documentation/global-api/global-layer>
-- <https://vanilla-extract.style/documentation/packages/sprinkles>
-- <https://vanilla-extract.style/documentation/packages/recipes>
-- <https://vanilla-extract.style/documentation/packages/dynamic>
-- <https://vanilla-extract.style/documentation/packages/css-utils>
-
-## This project was created with the [Solid CLI](https://github.com/solidjs-community/solid-cli)
+The design system's structure and component looks are based on [Reshaped](https://reshaped.so). Component behaviour comes from [Kobalte](https://kobalte.dev). This project was created with the [Solid CLI](https://github.com/solidjs-community/solid-cli).
