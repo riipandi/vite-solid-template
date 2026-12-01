@@ -1,4 +1,4 @@
-import { dynamic } from '@solidjs/web'
+import { Polymorphic, type PolymorphicProps } from '@kobalte/core/polymorphic'
 import type { JSX, ValidComponent } from '@solidjs/web'
 import { omit } from 'solid-js'
 import { unit } from '#/styles/tokens.css.ts'
@@ -13,10 +13,11 @@ type Size = string | number
 /**
  * Layout container. Units are base-unit multipliers: `gap={4}` is 16px. Solid conventions apply
  * for the rest: `class`, `style`, `children` and native attributes pass
- * through, and `as` picks the element.
+ * through. Polymorphic like Kobalte's parts: `as` picks the element or
+ * component, and its own props are typed.
  */
-export type ViewProps = Omit<JSX.HTMLAttributes<HTMLElement>, 'color' | 'style'> & {
-  as?: ValidComponent
+export type ViewOptions = {
+  class?: string
   /** Object form only, so it can merge with the size props. */
   style?: JSX.CSSProperties
   /** Flex direction. Passing direction, gap, align or justify makes the View a flex column. */
@@ -49,6 +50,8 @@ export type ViewProps = Omit<JSX.HTMLAttributes<HTMLElement>, 'color' | 'style'>
   minHeight?: Size
   maxHeight?: Size
 }
+
+export type ViewProps<T extends ValidComponent = 'div'> = PolymorphicProps<T, ViewOptions>
 
 /** `4` → `x4`, `0.5` → `x0_5`, `0` → `x0`. */
 type Unit = Exclude<NonNullable<Sprinkles['gap']>, readonly unknown[] | object>
@@ -96,9 +99,8 @@ const viewProps = [
   'maxHeight'
 ] as const
 
-export function View(props: ViewProps) {
-  const rest = omit(props, ...viewProps)
-  const Element = dynamic(() => props.as ?? 'div')
+export function View<T extends ValidComponent = 'div'>(props: ViewProps<T>) {
+  const rest = omit(props as ViewProps, ...viewProps)
 
   const atoms = (): Sprinkles => {
     const flex =
@@ -144,5 +146,12 @@ export function View(props: ViewProps) {
     ...props.style
   })
 
-  return <Element {...rest} class={[sprinkles(atoms()), props.class]} style={style()} />
+  return (
+    <Polymorphic
+      {...rest}
+      as={props.as ?? 'div'}
+      class={[sprinkles(atoms()), props.class]}
+      style={style()}
+    />
+  )
 }

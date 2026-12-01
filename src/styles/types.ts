@@ -67,6 +67,9 @@ export type ShadowTokens = Record<ShadowName, string>
 export type TitleLevel = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
 export type TextSize = 'xxsmall' | 'xsmall' | 'small' | 'medium' | 'large'
 
+/** A text style by its token path: `title.h1`, `label.small`, `paragraph.medium`. */
+export type TextVariant = `title.${TitleLevel}` | `label.${TextSize}` | `paragraph.${TextSize}`
+
 /** A text style as a CSS rule, ready for `style()` or `globalStyle()`. */
 export type TextStyle = {
   fontFamily: string

@@ -1,7 +1,8 @@
 import { Title } from '@solidjs/meta'
+import { Text } from '#/components/extra/text/index.ts'
 import { View } from '#/components/extra/view/index.ts'
 import { ThemeProvider, ThemeToggle } from '#/components/theme'
-import * as navigation from '#/styles/elements/navigation.css.ts'
+import * as demo from '#/styles/demo.css.ts'
 import { paths, Router } from './router'
 import './styles/global.css.ts'
 
@@ -12,22 +13,28 @@ export default function App() {
         {(props) => (
           <>
             <Title>Solid App</Title>
-            <nav class={navigation.nav} aria-label='Main navigation'>
-              <a class={navigation.brand} href={paths()}>
-                Solid App
-              </a>
-              <View direction='row' align='center' gap={{ small: 2, medium: 4 }}>
-                <View direction='row' align='center' gap={1}>
-                  <a class={navigation.link} href={paths()}>
+            <header class={demo.header}>
+              <View
+                class={demo.container}
+                direction='row'
+                align='center'
+                justify='space-between'
+                paddingBlock={3}
+              >
+                <Text as='a' variant='label.medium' class={demo.brand} href={paths()}>
+                  Solid App
+                </Text>
+                <View as='nav' aria-label='Main' direction='row' align='center' gap={4}>
+                  <Text as='a' variant='label.small' class={demo.link} href={paths()}>
                     Home
-                  </a>
-                  <a class={navigation.link} href={paths.users()}>
+                  </Text>
+                  <Text as='a' variant='label.small' class={demo.link} href={paths.users()}>
                     Users
-                  </a>
+                  </Text>
+                  <ThemeToggle />
                 </View>
-                <ThemeToggle />
               </View>
-            </nav>
+            </header>
             {props.children}
           </>
         )}

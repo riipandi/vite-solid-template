@@ -1,1 +1,1 @@
-export { View, type ViewProps } from './view'
+export { View, type ViewOptions, type ViewProps } from './view'
