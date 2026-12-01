@@ -197,6 +197,26 @@ the text.
 | `large`      | 20px |
 | `xlarge`     | 24px |
 
+## Icons
+
+Glyphs are [Keyline Icons](https://keylineicons.com): 24px grid, 2px stroke,
+round caps and joins, drawn in the current text colour. A component imports
+the icons it needs (`~icons/keyline-icons/check`) and shows them through
+`Icon`, which takes a control size from the table above, a number of units, or
+a CSS length, and a foreground colour token.
+
+## Component recipes
+
+Looks that more than one component shares live in `src/styles/utils.css.ts`.
+The Recipes page under Styles in Storybook draws each one.
+
+| Recipe     | For                                       | Choices                                                                                                  |
+| ---------- | ----------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `control`  | The box of a text field, select, or cell  | `size` small to xlarge, `variant` outline, faded, or headless; one height with a Button of the same size |
+| `field`    | Label, description, and error message     | `medium` and `large` parts; a required label gets a critical `*`                                         |
+| `surface`  | Cards, popovers, dialogs, menus, tooltips | `elevation` base, raised, or overlay; `rounded`; `inverted` for the other colour mode                    |
+| `menuItem` | A row of a menu or a list                 | `size` small to large; `color` neutral, critical, or primary; highlight, selection, and disabled states  |
+
 ## Typography
 
 Geom sets all interface text and JetBrains Mono sets code. Text takes one of the title,
@@ -361,4 +381,5 @@ number, so overlaps stay in a known order.
 ## Attribution
 
 The token structure, colour roles, units, text style metrics, shadows and
-component APIs are based on [Reshaped](https://reshaped.so).
+component APIs are based on [Reshaped](https://reshaped.so). Icons are
+[Keyline Icons](https://keylineicons.com), released under the MIT licence.

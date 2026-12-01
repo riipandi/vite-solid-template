@@ -1,16 +1,16 @@
 ---
 status: in-progress
 created: 2026-12-02T05:42:32+07:00
-updated: 2026-12-02T06:30:00+07:00
+updated: 2026-12-02T06:50:00+07:00
 phases:
   - id: 1
     title: Dependency audit and build order
-    status: committed (hash recorded by the phase 2 commit)
+    status: committed (f274bb6)
     note: 'The audit is `audit/audit-00001-component-dependencies.md`: the order stands, no component moves. Decisions D7 to D12 record the five open points; D2 and D3 are amended (no `[data-focus-visible]`; Keyline Icons replace hand-written glyphs).'
   - id: 2
     title: Shared foundations (Icon, control, field, surface, menu-item)
-    status: pending
-    note: none
+    status: committed (hash recorded by the follow-up docs commit)
+    note: "Keyline compiles under `@solidjs/vite-plugin` and Solid 2.0 (the `Icon` tests and stories render the real glyphs), but `unplugin-icons/types/solid` types a glyph as `ComponentProps<'svg'>`, which Solid 2.0 rejects, so `src/icons.d.ts` declares `~icons/*` instead and `tsconfig.json` is unchanged. The recipe stories are one file, `src/styles/recipes.stories.tsx` (group Styles, added to `storySorts`). A highlighted critical `menuItem` uses `background.criticalFaded` (D13). Button keeps its own size table; a test asserts equal heights. `pnpm build` bundles no Keyline icon (the app imports none yet); the static Storybook holds exactly the 10 imported glyphs."
   - id: 3
     title: Wave 1, leaves (divider, skeleton, badge, link, image, card, alert, progress, resizable)
     status: pending
@@ -112,13 +112,14 @@ Roadmap entry RI-1 (`roadmap/roadmap-00001-reshaped-parity.md`) asks for every K
 - **D4 (2026-12-02): behaviour and state props from Kobalte, visual props from Reshaped.** State and events keep Kobalte's names (`open`/`onOpenChange`, `value`/`defaultValue`/`onChange`, `checked`, `disabled`, `validationState`); visual props take Reshaped's (`size`, `variant`, `color`, `position`, `padding`, `elevated`, `rounded`). Multi-part components export Kobalte's anatomy as a namespace (`Tabs.List`, `Tabs.Trigger`, `Tabs.Content`), each part polymorphic. Rejected: Reshaped state names over Kobalte, a translation layer that hides Kobalte's docs.
 - **D5 (2026-12-02): export names follow the Kobalte folder** (`Dialog`, `Drawer`, `Collapsible`, `Combobox`, `FileField`, `OtpField`, `Progress`); Reshaped extras live beside their primitive: `CheckboxGroup` in `checkbox/` (hand-built over Kobalte `Checkbox`, since Kobalte has no group), `Avatar` in `image/` (on Kobalte `image`, while `Image` is a plain `<img>` wrapper), `TextArea` in `text-field/`.
 - **D6 (2026-12-02): every component lands with its stories** (`<name>.stories.tsx`: a `Playground` with controls, one story per visual prop, a `play` for its keyboard path), which replaces a showcase route.
-
 - **D7 (2026-12-02, phase 1): the wave order stands.** `audit-00001` found no back edge: link (phase 3) precedes breadcrumbs (6), toggle-button (5) precedes toggle-group (7), collapsible precedes accordion in phase 6, dialog precedes drawer in phase 8, dropdown-menu precedes context-menu in phase 9. Several rows of the graph were incomplete (audit F-01, F-03) and are corrected above; none moves a component. Rejected: moving number-field earlier, it needs text-field's stylesheet.
 - **D8 (2026-12-02, phase 1): the checkbox indeterminate mark is the `minus` glyph in `Checkbox.Indicator`**, styled from `[data-indeterminate]`. Kobalte mounts the Indicator while checked or indeterminate and sets the input's native `indeterminate`; Reshaped's `.dash` span is the same dash. Rejected: a custom dash element, it duplicates the glyph.
 - **D9 (2026-12-02, phase 1): the tooltip keeps Kobalte's group mechanism with Reshaped's timings.** Kobalte's tooltip has a module-level skip timer (open delay 700, close delay 300, skip delay 300); Reshaped's cooldown is 600 ms to open and 500 ms to skip. The Tooltip sets `openDelay` 600 and `skipDelayDuration` 500 and keeps Kobalte's `closeDelay`. Phase 8 checks that touch hover does not open it (Reshaped's `disableTouchTrigger`). Rejected: a tooltip-group component, Kobalte already shares the timer.
 - **D10 (2026-12-02, phase 1): the inverted surface re-assigns the colour contract.** Dark tokens exist only on `:root[data-theme="dark"]` and under the OS preference when `data-theme` is absent, so a subtree cannot flip by attribute. The `surface` inverted variant assigns `assignVars(colors, colorValues[opposite])` with three selectors (default: dark values; `:root[data-theme="dark"] &` and `:root:not([data-theme]) &` under `prefers-color-scheme: dark`: light values). The shadow keeps the current mode's value, since the per-mode shadow values are not exported. Tooltip and the slider's value label use it. Rejected: a second theme scope in `colors.css.ts`, a token change for one variant; a `Theme` component, no subtree theme exists.
 - **D11 (2026-12-02, phase 1): the Calendar's first weekday follows the locale.** Kobalte takes it from `UIProvider`'s locale (or the `locale` prop) through `Intl` week info; there is no `firstWeekDay` prop. Reshaped's `range`, `min`, and `max` become Kobalte's `selectionMode`, `minValue`, and `maxValue` (D4). Rejected: a `firstWeekDay` prop, it would override the locale with a number Kobalte does not read.
 - **D12 (2026-12-02, phase 1): the menus use `dismissable-layer`**, so Escape closes the top-most layer first (a sub-menu before its menu), as do popover, tooltip, dialog, select, and combobox. No menu-specific dismissal code is written; phase 9 asserts the order.
+- **D13 (2026-12-02, phase 2): a highlighted critical menu row sits on `background.criticalFaded`.** Reshaped puts the critical foreground on the neutral highlight; here that pair is 3.6:1 in light mode, below the 4.5:1 the a11y gate demands. `criticalFaded` is 4.9:1 (light) and 8.3:1 (dark). No token is added. Rejected: the neutral highlight with an a11y opt-out, a known defect in every menu.
+- **D14 (2026-12-02, phase 2): `Icon` keeps Reshaped's names with the Solid conventions.** `svg` (a glyph component, not a node), `size` (a control size, a number of `unit.x1`, or a CSS length; default the text height), `color` (a foreground token, `neutralFaded` not `neutral-faded`, as `Text` writes it), `autoWidth`, `label` (a role `img` and a name; without it `aria-hidden`), `class`, `style`, and polymorphic `as`. Rejected: a `className`/`attributes` pair, Solid and styling.md use `class` and native props.
 
 ### Shape and enforcement points
 

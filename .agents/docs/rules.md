@@ -1,6 +1,6 @@
 # Rules
 
-updated: 2026-12-02T06:11:47+07:00
+updated: 2026-12-02T06:45:00+07:00
 
 The cross-area rules behind `AGENTS.md`. Solid code contracts: `solid.md`. Styling contracts: `styling.md`. Reasoning and decisions: `architecture.md`. Read the section a change touches before touching it.
 
@@ -32,11 +32,11 @@ The cross-area rules behind `AGENTS.md`. Solid code contracts: `solid.md`. Styli
 - A new dependency needs the owner's approval. `pnpm add` and `pnpm remove` are behind a permission prompt (`.claude/settings.json`).
 - No backward compatibility (early-stage project): a replaced name, shape, or stored value is removed, not aliased or migrated.
 
-### Approved (owner, as of 2026-12-02T06:11:47+07:00)
+### Approved (owner, as of 2026-12-02T06:45:00+07:00)
 
 Runtime: `solid-js`, `@solidjs/web`, `@solidjs/router`, `@solidjs/meta`, `@kobalte/core`, `@vanilla-extract/css`, `@vanilla-extract/recipes`, `@vanilla-extract/sprinkles`, `@fontsource-variable/geom`, `@fontsource-variable/jetbrains-mono`.
 
-Development: `vite`, `@solidjs/vite-plugin`, `@vanilla-extract/vite-plugin`, `@kobalte/vanilla-extract`, `filesystem-routing`, `typescript`, `vitest`, `@vitest/browser-playwright`, `playwright`, `@solidjs/testing-library`, `@testing-library/jest-dom`, `@solidjs/diagnostics`, `@solidjs/start-devtools`, `eslint-plugin-solid`, `oxfmt`, `oxlint`, `knip`, `npm-check-updates`, `@types/node`, `storybook`, `storybook-solidjs-vite` (pinned exact: a prerelease build), `@storybook/addon-docs`, `@storybook/addon-a11y`, `@storybook/addon-vitest`, `@storybook/addon-mcp`, `remark-gfm`.
+Development: `vite`, `@solidjs/vite-plugin`, `@vanilla-extract/vite-plugin`, `@kobalte/vanilla-extract`, `filesystem-routing`, `typescript`, `vitest`, `@vitest/browser-playwright`, `playwright`, `@solidjs/testing-library`, `@testing-library/jest-dom`, `@solidjs/diagnostics`, `@solidjs/start-devtools`, `eslint-plugin-solid`, `oxfmt`, `oxlint`, `knip`, `npm-check-updates`, `@types/node`, `storybook`, `storybook-solidjs-vite` (pinned exact: a prerelease build), `@storybook/addon-docs`, `@storybook/addon-a11y`, `@storybook/addon-vitest`, `@storybook/addon-mcp`, `remark-gfm`, `unplugin-icons` and `@iconify-json/keyline-icons` (2026-12-02, for the `Icon` glyphs: Keyline Icons through `unplugin-icons`, `architecture.md`).
 
 ## Stories
 
@@ -56,6 +56,7 @@ Every built component has a `<name>.stories.tsx` beside it, in Storybook's CSF 4
 
 - The repository has no licence file yet; the owner decides it.
 - Reshaped is credited in `.storybook/stories/design-system.mdx` ("Attribution"). Its looks and token values are reproduced in this project's own code; no Reshaped source file is copied in.
+- Keyline Icons (MIT) are credited in `README.md` ("Credits"), `DESIGN.md`, and the same Attribution section. Their SVG is compiled from `@iconify-json/keyline-icons` at build time; none is copied into the tree.
 
 ## Sample data
 

@@ -8,7 +8,7 @@ The demo pages show each piece once and keep their styles in `src/styles/demo.cs
 
 - **Solid 2.0** with `@solidjs/router` and file-system routes, including a layout route and a 404 catch-all.
 - **Design system** on Vanilla Extract, based on [Reshaped](https://reshaped.so)'s structure: colour roles with light and dark values, 4px units, radius, type, shadows, motion, and viewports. Every token is listed on the Design System page in Storybook ([`.storybook/stories/design-system.mdx`](.storybook/stories/design-system.mdx)).
-- **Components** that take their behaviour from [Kobalte](https://kobalte.dev): Button, plus View for layout and Text for type. The remaining Kobalte components are placeholders on the way to parity with Reshaped.
+- **Components** that take their behaviour from [Kobalte](https://kobalte.dev): Button, plus View for layout, Text for type, and Icon for glyphs. The remaining Kobalte components are placeholders on the way to parity with Reshaped.
 - **Colour modes**: light, dark, or system, chosen before first paint and kept in a cookie.
 - **Tests in Chromium** through Vitest browser mode, with Solid's reactivity diagnostics.
 - **Storybook** for the components, with a light, dark, and system toolbar. Every story also runs as a test and passes an accessibility check.
@@ -43,7 +43,7 @@ pnpm dev           # http://localhost:3000
 | ----------------------- | ------------------------------------------------------------------------------------- |
 | `src/routes/`           | Pages, one file per route.                                                            |
 | `src/components/core/`  | Components on Kobalte primitives.                                                     |
-| `src/components/extra/` | View and Text, which have no Kobalte primitive.                                       |
+| `src/components/extra/` | View, Text, and Icon, which have no Kobalte primitive.                                |
 | `src/components/theme/` | The colour mode provider, script, and toggle.                                         |
 | `src/styles/`           | Design tokens, global styles, and the demo stylesheet.                                |
 | `.storybook/`           | Storybook configuration and its catalog pages, including the design system reference. |
@@ -65,4 +65,4 @@ Deploy the `dist/client` folder to any static host. There is no server and no `s
 
 ## Credits
 
-The design system's structure and component looks are based on [Reshaped](https://reshaped.so). Component behaviour comes from [Kobalte](https://kobalte.dev). This project was created with the [Solid CLI](https://github.com/solidjs-community/solid-cli).
+The design system's structure and component looks are based on [Reshaped](https://reshaped.so). Component behaviour comes from [Kobalte](https://kobalte.dev). Icons are [Keyline Icons](https://keylineicons.com) (MIT), compiled to Solid components at build time with [unplugin-icons](https://github.com/unplugin/unplugin-icons). This project was created with the [Solid CLI](https://github.com/solidjs-community/solid-cli).

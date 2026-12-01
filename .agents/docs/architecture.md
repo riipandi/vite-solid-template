@@ -1,6 +1,6 @@
 # Architecture
 
-updated: 2026-12-02T06:11:47+07:00
+updated: 2026-12-02T06:45:00+07:00
 
 The architecture and the reasoning behind it. The layout lives in `shape.md`; the binding rules derived from these decisions live in `rules.md`, `solid.md`, and `styling.md`. This file keeps the why, so a settled decision is not re-litigated.
 
@@ -143,3 +143,37 @@ Consequences:
 Alternatives considered:
 
 - localStorage as well: rejected, it duplicated the cookie and the read logic.
+
+### Glyphs are Keyline Icons compiled by `unplugin-icons`, wrapped by `Icon`
+
+Context: components need a small, consistent set of glyphs (chevrons, check, minus, plus, close, dots), and the project has no icon source. Keyline Icons ship no Solid package; their documented Solid route is `unplugin-icons`.
+
+Decision: `unplugin-icons` with `Icons({ compiler: 'solid', scale: 1 })` in `vite.config.ts` (which the `unit` Vitest project extends) and `.storybook/vite.config.ts` (which the `storybook` project extends), and `@iconify-json/keyline-icons` as the data. A `~icons/keyline-icons/<name>` import becomes a component that spreads its props onto one `<svg>`; the Solid plugin compiles the module because its default filter takes any `.tsx` id. `Icon` in `src/components/extra/icon/` sizes, colours, and labels a glyph passed as `svg`. Each component imports the icons it needs, so a build bundles only those (the app bundle holds none until a component imports one). `src/icons.d.ts` types the modules, since the package's `types/solid` declaration uses `ComponentProps<'svg'>`, which Solid 2.0 rejects.
+
+Consequences:
+
+- (positive) One consistent stroke style from a maintained set; tree-shaken per import; the same 24px grid as Reshaped's icons.
+- (negative) Two development dependencies and a build plugin; a virtual module the type checker needs a declaration for; a Keyline name is part of a component's source (`chevrons-up-down` for the vertical chevron, `x` for close, `more-horizontal` for dots).
+
+Alternatives considered:
+
+- Hand-written inline SVG components (the first design): rejected by the owner, they copied icon shapes by hand and grew with every component.
+- A runtime Iconify component or another icon family: rejected, a runtime dependency or a second visual style.
+- Hand-copying Keyline's SVG into the tree: rejected by the owner.
+
+### Shared recipes in `utils.css.ts`: control, field, surface, menu item, and an inverted surface by re-assigned colours
+
+Context: Reshaped's text field, select, and combobox share one box; its form controls share one label, description, and error message; its popover, card, dialog, and tooltip share one panel; its menus and pickers share one row. Building each inside its first consumer would move the code when the second one arrives. A tooltip also needs a panel in the other colour mode, but dark tokens are assigned only to `:root[data-theme="dark"]` and to `:root:not([data-theme])` under the OS preference, so a subtree cannot flip by attribute.
+
+Decision: four recipes in `src/styles/utils.css.ts` before any component that wears them (`styling.md`, "Shared recipes"). The inverted `surface` variant re-assigns the colour contract with `assignVars(colors, colorValues[opposite])` and three selectors (dark values by default; light values under `:root[data-theme="dark"]` and under `:root:not([data-theme])` with `prefers-color-scheme: dark`). The shadow keeps the page mode's value. Keyboard focus is `:focus-visible`, not a data attribute: Kobalte sets no `data-focus-visible` and `componentStateStyles` has no such key. A highlighted critical menu row uses `background.criticalFaded`, because the critical foreground is 3.6:1 on Reshaped's neutral highlight.
+
+Consequences:
+
+- (positive) The picker-to-menu dependency becomes a style dependency; a control and a Button of one size are one height, and a test fails if they drift; the tooltip and the slider's value label share one inversion.
+- (negative) The control size table repeats Button's, guarded by that test rather than shared; an inverted surface's shadow does not flip.
+
+Alternatives considered:
+
+- A second theme scope in `colors.css.ts`: rejected, it changes the token layer for one variant.
+- A `Theme` subtree component as in Reshaped: rejected, no subtree theme exists here.
+- Building each recipe inside its first consumer: rejected, the code moves when the second consumer arrives.

@@ -1,5 +1,6 @@
 import solid from '@solidjs/vite-plugin'
 import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin'
+import Icons from 'unplugin-icons/vite'
 import { defineConfig } from 'vite'
 
 /**
@@ -10,7 +11,8 @@ import { defineConfig } from 'vite'
 export default defineConfig(({ mode }) => ({
   plugins: [
     vanillaExtractPlugin({ identifiers: mode === 'production' ? 'short' : 'debug' }),
-    solid({ ssr: false, extensions: ['.jsx', '.tsx'], diagnostics: true })
+    solid({ ssr: false, extensions: ['.jsx', '.tsx'], diagnostics: true }),
+    Icons({ compiler: 'solid', scale: 1 })
   ],
   resolve: { tsconfigPaths: true }
 }))

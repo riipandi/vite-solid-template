@@ -3,6 +3,7 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin'
 import { playwright } from '@vitest/browser-playwright'
 import { fileRoutes } from 'filesystem-routing/vite'
+import Icons from 'unplugin-icons/vite'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig(({ mode }) => ({
@@ -14,7 +15,8 @@ export default defineConfig(({ mode }) => ({
       extensions: ['.jsx', '.tsx'],
       diagnostics: true
     }),
-    fileRoutes({ types: true, codeSplitting: false })
+    fileRoutes({ types: true, codeSplitting: false }),
+    Icons({ compiler: 'solid', scale: 1 })
   ],
   build: {
     emptyOutDir: true,

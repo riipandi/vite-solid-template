@@ -1,17 +1,31 @@
 # Styling
 
-updated: 2026-12-02T05:33:21+07:00
+updated: 2026-12-02T06:45:00+07:00
 
 Contracts and traps for Vanilla Extract, the design system, and Kobalte. Human reference: the Design System page, `.storybook/stories/design-system.mdx`. Decisions: `architecture.md`.
 
 ## Tokens
 
-- Components use tokens, never raw values. Import from the file that owns the group: `colors` and `shadow` from `#/styles/colors.css.ts`; `unit`, `radius`, `stroke`, `fontFamily`, `fontWeight`, `duration`, `easing`, `zIndex`, `media`, `viewport`, and the text styles (`title`, `label`, `paragraph`, `typography`) from `#/styles/tokens.css.ts`; `focusRing`, `glyphSize`, and `sprinkles` from `#/styles/utils.css.ts`.
+- Components use tokens, never raw values. Import from the file that owns the group: `colors` and `shadow` from `#/styles/colors.css.ts`; `unit`, `radius`, `stroke`, `fontFamily`, `fontWeight`, `duration`, `easing`, `zIndex`, `media`, `viewport`, and the text styles (`title`, `label`, `paragraph`, `typography`) from `#/styles/tokens.css.ts`; `focusRing`, `glyphSize`, `control`, `field`, `surface`, `menuItem`, and `sprinkles` from `#/styles/utils.css.ts`.
 - A CSS variable is named after its token path in kebab case: `colors.background.primaryFaded` is `--color-background-primary-faded`, `unit.x0_5` is `--unit-x0_5`.
 - Colour and shadow tokens hold a light and a dark value, typed by `ColorTokens` and `ShadowTokens` in `types.ts`; a token missing in one mode fails typecheck. Light is the default on `:root`; `[data-theme="dark"]` overrides it, and without `data-theme` the OS preference decides.
 - Colours are named by role (`neutral`, `primary`, `critical`, `warning`, `positive`), with Reshaped's variants. Hex values live only in `colors.css.ts`; there is no palette layer.
 - Size scales are `xxsmall` to `xxlarge`, ascending; units are `x0_5` to `x10`.
 - Text styles: `title.h1` to `h6` (headings), `label.*` (UI text), `paragraph.*` (running text). Values follow Reshaped's font tokens; letter spacing is `normal`. Raw `h1` to `h6` get no global style: give a heading a class or use `Text`.
+
+## Shared recipes
+
+`src/styles/utils.css.ts` holds what more than one component wears; a component applies the recipe to the element that draws its box instead of copying values.
+
+- **`control`**: the box of a form control (`size` small to xlarge, `variant` outline, faded, or headless). Its height, padding, and radius equal Button's per size, and `utils.test.tsx` fails if they drift. Invalid and disabled come from `[data-invalid]` and `[data-disabled]` on the element or on the Kobalte root around it.
+- **`field`**: the label, description, and error message of Kobalte's form-control parts, as `field.label.medium`, `field.label.large`, and so on; `field.root.<size>` carries the gap and goes on the Kobalte `Root`. A `data-required` label gets a critical `*`, hidden from assistive technology.
+- **`surface`**: the background, border, shadow, and radius of a raised or overlay panel (`elevation` base, raised, overlay; `rounded`; `inverted`). `inverted` draws the panel in the other colour mode by re-assigning the colour variables from `colorValues`, because dark tokens exist only on `:root`; the shadow keeps the page mode's value.
+- **`menuItem`**: a row of a menu or listbox (`size` small to large, `color` neutral, critical, or primary). It reads `[data-highlighted]`, `[data-selected]`, `[data-checked]`, and `[data-disabled]`. A highlighted critical row sits on `background.criticalFaded`, since the critical foreground is 3.6:1 on the neutral highlight and the gate needs 4.5:1.
+- Keyboard focus is `:focus-visible` (or `:has(:focus-visible)` on a wrapper). Kobalte sets no `data-focus-visible`, and `componentStateStyles` has no such key.
+
+## Icons
+
+Glyphs are Keyline Icons compiled by `unplugin-icons`: `import IconCheck from '~icons/keyline-icons/check'` is a Solid component that renders one `<svg>` (24px grid, stroke 2, `currentColor`) and spreads its props onto it. A component imports the icons it needs; there is no glyph barrel, so a build bundles only those. `Icon` (`src/components/extra/icon/`) wraps a glyph passed as `svg` and sizes it (`size`: a control size, a number of `unit.x1`, or a CSS length; the default is the text height), colours it (`color`: a foreground token), and hides it from assistive technology unless it has a `label`. `src/icons.d.ts` types the `~icons/*` modules.
 
 ## Vanilla Extract
 

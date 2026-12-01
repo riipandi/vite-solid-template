@@ -44,11 +44,11 @@ Solid's own skills (`solid-2.0`, `solid-2.0-cheatsheet`, `reactivity-diagnostics
 
 Each file keeps its name for life; an archived file moves unchanged to `archive/`.
 
-| Path        | Holds                                                       | Now                                                                          |
-| ----------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `plans/`    | Plan contracts, run phase by phase on the owner's go-ahead. | `plan-00002-reshaped-parity-components.md` (in-progress: phase 1 committed). |
-| `issues/`   | Findings that outlive a turn.                               | No issue is open.                                                            |
-| `roadmap/`  | Parked or upcoming work with a named unlock.                | `roadmap-00001-reshaped-parity.md` (living: RI-1 open, RI-2 parked).         |
-| `handover/` | Session compactions.                                        | None.                                                                        |
-| `audit/`    | Point-in-time audit reports.                                | `audit-00001-component-dependencies.md` (completed).                         |
-| `archive/`  | Completed ledger files.                                     | `plan-00001-storybook-setup.md` (done).                                      |
+| Path        | Holds                                                       | Now                                                                                 |
+| ----------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `plans/`    | Plan contracts, run phase by phase on the owner's go-ahead. | `plan-00002-reshaped-parity-components.md` (in-progress: phases 1 and 2 committed). |
+| `issues/`   | Findings that outlive a turn.                               | No issue is open.                                                                   |
+| `roadmap/`  | Parked or upcoming work with a named unlock.                | `roadmap-00001-reshaped-parity.md` (living: RI-1 open, RI-2 parked).                |
+| `handover/` | Session compactions.                                        | None.                                                                               |
+| `audit/`    | Point-in-time audit reports.                                | `audit-00001-component-dependencies.md` (completed).                                |
+| `archive/`  | Completed ledger files.                                     | `plan-00001-storybook-setup.md` (done).                                             |

@@ -70,6 +70,11 @@ The page uses the page background. Cards use the base elevation; popovers and me
 - **Button.** Solid, outline, and ghost variants in the five colour roles, plus `media` (on images) and `inherit` (takes the current text colour). Four sizes from small to xlarge, with optional start and end icons, an icon-only square form, a loading state that keeps the button's size and colours, rounded and raised forms, and a link form. Disabled buttons use the disabled tokens, never opacity.
 - **View.** A layout box: direction, gap, alignment, padding, background, border, radius, and shadow from tokens, each settable per viewport.
 - **Text.** Applies a text style, weight, colour, alignment, line clamping, balanced wrapping, tabular figures, or monospace. Title styles render as headings.
+- **Icon.** Sizes and colours one glyph: a control size, a number of units, or a CSS length for the size, and a foreground colour token. It is hidden from assistive technology unless it has a label. Glyphs are Keyline Icons, imported one by one, so a page carries only the icons it uses.
 - **Theme toggle.** A ghost icon button that cycles system, dark, and light mode.
 
 Components built on Kobalte take their keyboard, focus, and ARIA behaviour from it; their look follows the Reshaped component of the same role.
+
+## Credits
+
+The structure and component looks follow [Reshaped](https://reshaped.so). Icons are [Keyline Icons](https://keylineicons.com), released under the MIT licence.
