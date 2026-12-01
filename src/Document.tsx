@@ -13,15 +13,10 @@ export default function Document(props: ParentProps) {
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
-        {/* The StyleX dev plugin serves its stylesheet and runtime virtually. */}
-        {import.meta.env.DEV && <link rel="stylesheet" href="/virtual:stylex.css" />}
         <title>Solid App</title>
         <HydrationScript />
       </head>
-      <body>
-        {import.meta.env.DEV && <script type="module" src="/@id/virtual:stylex:runtime" />}
-        {props.children}
-      </body>
+      <body>{props.children}</body>
     </html>
   );
 }

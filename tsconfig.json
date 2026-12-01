@@ -1,21 +1,17 @@
 {
   "compilerOptions": {
-    // General
-    "jsx": "preserve",
-    "jsxImportSource": "@solidjs/web",
-    "target": "ESNext",
-
-    // Modules
     "allowSyntheticDefaultImports": true,
+    "allowImportingTsExtensions": true,
     "esModuleInterop": true,
     "isolatedModules": true,
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
     "module": "ESNext",
     "moduleResolution": "bundler",
     "noEmit": true,
-
-    // Type Checking & Safety
-    "strict": true,
     "skipLibCheck": true,
+    "strict": true,
+    "target": "ESNext",
     "types": ["vite/client"]
   }
 }

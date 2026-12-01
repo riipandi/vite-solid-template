@@ -1,27 +1,19 @@
-import { resolve } from "node:path";
 import { playwright } from "@vitest/browser-playwright";
 import { fileRoutes } from "filesystem-routing/vite";
 import { defineConfig } from "vitest/config";
 import solid from "@solidjs/vite-plugin";
-import stylex from "@stylexjs/unplugin/vite";
+import { vanillaExtractPlugin } from "@vanilla-extract/vite-plugin";
 
 export default defineConfig(({ mode }) => ({
   plugins: [
-    stylex({
-      aliases: { "#/*": resolve("./src/*") },
-      enableDevClassNames: mode === "development",
-      useCSSLayers: { before: ["reset"], prefix: "stylex" },
-    }),
+    vanillaExtractPlugin({ identifiers: mode === "production" ? "short" : "debug" }),
     solid({
       ssr: false,
       start: true,
       extensions: [".jsx", ".tsx"],
       diagnostics: true,
     }),
-    fileRoutes({
-      types: true,
-      codeSplitting: false,
-    }),
+    fileRoutes({ types: true, codeSplitting: false }),
   ],
   build: {
     emptyOutDir: true,
