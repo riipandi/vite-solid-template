@@ -1,7 +1,7 @@
 ---
 status: living
 created: 2026-12-02T05:33:21+07:00
-updated: 2026-12-02T05:33:21+07:00
+updated: 2026-12-02T06:05:00+07:00
 references: ../styling.md, ../architecture.md
 ---
 
@@ -11,22 +11,22 @@ Phase 1 reaches parity with Reshaped's components. Each component is built on it
 
 ## Status
 
-| ID   | Entry                                  | Status | Where                   | Updated    |
-| ---- | -------------------------------------- | ------ | ----------------------- | ---------- |
-| RI-1 | Components with a Kobalte primitive    | open   | `src/components/core/`  | 2026-12-02 |
-| RI-2 | Components without a Kobalte primitive | parked | `src/components/extra/` | 2026-12-02 |
+| ID   | Entry                                  | Status             | Where                   | Updated    |
+| ---- | -------------------------------------- | ------------------ | ----------------------- | ---------- |
+| RI-1 | Components with a Kobalte primitive    | taken (plan-00002) | `src/components/core/`  | 2026-12-02 |
+| RI-2 | Components without a Kobalte primitive | parked             | `src/components/extra/` | 2026-12-02 |
 
 ## Phase 1
 
 ### RI-1: components with a Kobalte primitive
 
-- status: open (owner, 2026-12-02) · updated 2026-12-02
+- status: taken (plan-00002, after plan-00001 sets up Storybook) · updated 2026-12-02
 
 Done: `button` (Reshaped Button), plus `View` and `Text` in `extra/`.
 
 To do, Kobalte folder and its Reshaped counterpart: accordion, alert, badge, breadcrumbs, calendar, card, context-menu, divider, dropdown-menu, link, number-field, pagination, popover, select, skeleton, slider, switch, tabs, toast, toggle-button, tooltip (same names); checkbox (Checkbox, CheckboxGroup); collapsible (Expandable); combobox (Autocomplete); dialog (Modal, centred); drawer (Modal, side positions); file-field (FileUpload); image (Image, Avatar); otp-field (PinField); progress (ProgressBar); radio-group (Radio, RadioGroup); resizable (Resizable); text-field (TextField, TextArea); toggle-group (ToggleButtonGroup).
 
-**First move:** pick the order with the owner; the form controls (text-field, checkbox, radio-group, switch, select) share a control recipe, so one of them settles it for the rest.
+**First move:** `plans/plan-00002-reshaped-parity-components.md` phase 1, the dependency audit that fixes the build order.
 
 ### RI-2: components without a Kobalte primitive
 

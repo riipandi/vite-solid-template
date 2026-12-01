@@ -1,6 +1,6 @@
 # Agents Documentation Index
 
-updated: 2026-12-02T05:33:21+07:00
+updated: 2026-12-02T06:05:00+07:00
 
 Agent-only documentation. Start at the repo root `AGENTS.md` (workflow rules), then the core documents below. Everything else is reference, history, or contract; navigate from here.
 
@@ -44,11 +44,11 @@ Solid's own skills (`solid-2.0`, `solid-2.0-cheatsheet`, `reactivity-diagnostics
 
 Each file keeps its name for life; an archived file moves unchanged to `archive/`.
 
-| Path        | Holds                                                       | Now                                                                  |
-| ----------- | ----------------------------------------------------------- | -------------------------------------------------------------------- |
-| `plans/`    | Plan contracts, run phase by phase on the owner's go-ahead. | No plan is open.                                                     |
-| `issues/`   | Findings that outlive a turn.                               | No issue is open.                                                    |
-| `roadmap/`  | Parked or upcoming work with a named unlock.                | `roadmap-00001-reshaped-parity.md` (living: RI-1 open, RI-2 parked). |
-| `handover/` | Session compactions.                                        | None.                                                                |
-| `audit/`    | Point-in-time audit reports.                                | None.                                                                |
-| `archive/`  | Completed ledger files.                                     | None.                                                                |
+| Path        | Holds                                                       | Now                                                                                                                                    |
+| ----------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `plans/`    | Plan contracts, run phase by phase on the owner's go-ahead. | `plan-00001-storybook-setup.md` (awaiting-approval); `plan-00002-reshaped-parity-components.md` (awaiting-approval, after plan-00001). |
+| `issues/`   | Findings that outlive a turn.                               | No issue is open.                                                                                                                      |
+| `roadmap/`  | Parked or upcoming work with a named unlock.                | `roadmap-00001-reshaped-parity.md` (living: RI-1 open, RI-2 parked).                                                                   |
+| `handover/` | Session compactions.                                        | None.                                                                                                                                  |
+| `audit/`    | Point-in-time audit reports.                                | None.                                                                                                                                  |
+| `archive/`  | Completed ledger files.                                     | None.                                                                                                                                  |
