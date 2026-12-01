@@ -1,4 +1,4 @@
-import { themes } from 'storybook/theming'
+import { create, themes } from 'storybook/theming'
 import { isStorybookTheme, STORYBOOK_THEME_GLOBAL } from './theme-global'
 import type { StorybookTheme } from './theme-global'
 
@@ -26,11 +26,21 @@ function currentMode(): StorybookTheme {
   return isStorybookTheme(fromUrl) ? fromUrl : 'system'
 }
 
+/**
+ * Docs pages render inside the preview, where the design tokens are defined,
+ * so the theme reads the token variables instead of repeating the stacks.
+ */
+const fonts = { fontBase: 'var(--font-family-body)', fontCode: 'var(--font-family-monospace)' }
+const docsThemes = {
+  light: create({ ...themes.light, ...fonts }),
+  dark: create({ ...themes.dark, ...fonts })
+}
+
 /** Storybook's own theme for the docs page chrome, following the toolbar; `system` follows the OS. */
 export function docsTheme() {
   const mode = currentMode()
   const dark =
     mode === 'dark' ||
     (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
-  return dark ? themes.dark : themes.light
+  return dark ? docsThemes.dark : docsThemes.light
 }
