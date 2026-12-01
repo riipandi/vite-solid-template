@@ -27,6 +27,12 @@ export const links = style({
   gap: '0.25rem'
 })
 
+export const controls = style({
+  display: 'flex',
+  alignItems: 'center',
+  gap: '1rem'
+})
+
 export const link = style({
   padding: '0.5rem 0.75rem',
   borderRadius: vars.radius.control,
