@@ -38,6 +38,7 @@ Glyphs are Keyline Icons compiled by `unplugin-icons`: `import IconCheck from '~
 ## Kobalte
 
 - Build a component on its Kobalte primitive; Reshaped supplies only the look (`roadmap/roadmap-00001-reshaped-parity.md`).
+- Check the primitive exists before building one by hand: Kobalte 2.0 ships primitives for display parts too (Card, Badge, Alert, Divider, Image, Link, Skeleton, Progress, Meter, …). The list is https://kobalte.dev/llms.txt; each component's docs are `https://kobalte.dev/docs/core/components/<name>.md` (anatomy, props, data attributes, examples). Read the page, then confirm against `node_modules/@kobalte/core/dist/<name>`, which wins on a conflict.
 - Style state from Kobalte's data attributes with `componentStateStyles` from `@kobalte/vanilla-extract` (`[data-disabled]`, `[data-expanded]`, …), not from a prop passed to a recipe. A prop that is a visual choice (`variant`, `size`, `color`) is a recipe variant.
 - A component that renders an element is polymorphic like Kobalte's parts: `PolymorphicProps<T, Options>` and `<Polymorphic as={…}>` from `@kobalte/core/polymorphic`, so `as` types the element's own props.
 - Props follow Reshaped where it defines them (`color`, `variant`, `size`, `icon`, `loading`, …) and Solid and Kobalte for the rest: `class` (not `className`), `style`, `children`, event handlers, `disabled`, and native attributes as props (no `attributes` prop).
