@@ -128,9 +128,6 @@ export default definePreview({
         short: { name: 'Short', styles: { width: '390px', height: '320px' }, type: 'mobile' }
       }
     },
-    options: {
-      storySort: { order: ['Introduction', 'Components', 'Styling', 'Theming', 'Core', 'Extra'] }
-    },
     /** Controls show only on a component's `Playground`, which turns them back on. */
     controls: { disable: true },
     docs: { container: ThemedDocsContainer },

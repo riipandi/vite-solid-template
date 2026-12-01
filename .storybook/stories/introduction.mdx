@@ -1,0 +1,26 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta
+  title='Introduction'
+  parameters={{
+    viewMode: 'docs',
+    previewTabs: { canvas: { hidden: true } },
+    toolbar: { hidden: true }
+  }}
+/>
+
+# Components
+
+Solid 2.0 components on [Kobalte](https://kobalte.dev) primitives, styled with Vanilla Extract from one set of design tokens. Kobalte supplies keyboard, focus, and ARIA behaviour; the look follows [Reshaped](https://reshaped.so).
+
+This Storybook is the place to see every built component in light and dark mode. Every story also runs as a test in Chromium: it renders, plays its interactions, and passes the accessibility checks.
+
+## Where to start
+
+- [Components](?path=/docs/components--docs) lists what is built and how a story is written.
+- [Styling](?path=/docs/styling--docs) explains tokens and Vanilla Extract.
+- [Theming](?path=/docs/theming--docs) explains light, dark, and system mode, and the toolbar here.
+
+## Use the toolbar
+
+The **Theme** menu switches the canvas between system, light, and dark. It only changes this Storybook: it never writes the cookie the app uses to remember the visitor's choice. **Interactions** turns each story's `play` function on or off when it loads.

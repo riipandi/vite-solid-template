@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta
+  title='Styling'
+  parameters={{ viewMode: 'docs', previewTabs: { canvas: { hidden: true } } }}
+/>
+
+# Styling
+
+Components are styled with [Vanilla Extract](https://vanilla-extract.style): typed styles that compile to plain CSS at build time, with no runtime.
+
+## Tokens, never raw values
+
+Every colour, unit, radius, stroke, text style, shadow, motion value, viewport, and z-index is a token in `src/styles/`. A component imports the token and never writes a hex value or a pixel size.
+
+```ts
+import { colors } from '#/styles/colors.css.ts'
+import { unit, radius } from '#/styles/tokens.css.ts'
+
+export const card = style({
+  backgroundColor: colors.background.elevationBase,
+  padding: unit.x4,
+  borderRadius: radius.medium
+})
+```
+
+Colours are named by role, `neutral`, `primary`, `critical`, `warning`, and `positive`, and each role has the same variants. Pick a token for the job it does: secondary text is `foreground.neutralFaded`, whatever grey that is in the current mode. The full list, with values, is the design system reference, `docs/design-system.md` in the repository.
+
+## Files
+
+- A `.css.ts` file holds every `style()`, `recipe()`, and `globalStyle()` call and exports only serialisable values.
+- Cascade layers wrap global CSS only. Component styles are unlayered, so a `class` passed to a component overrides its defaults.
+- State comes from Kobalte's data attributes (`[data-disabled]`), not from a prop passed to a recipe. A visual choice (`variant`, `size`, `color`) is a recipe variant.
+
+## Layout and type
+
+`View` is the layout box and `Text` applies a text style; both take token names as props, each settable per viewport. Raw `h1` to `h6` elements get no global style: use `Text`.

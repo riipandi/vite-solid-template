@@ -12,6 +12,8 @@ export default defineMain({
     options: { builder: { viteConfigPath: '.storybook/vite.config.ts' } }
   },
   stories: ['./stories/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
+  /** Top-level groups in the order the sidebar shows them; inside a group stories keep file order. */
+  storySorts: [['Introduction', 'Components', 'Styling', 'Theming', 'Core', 'Extra', 'Theme']],
   addons: [
     '@storybook/addon-a11y',
     '@storybook/addon-vitest',
