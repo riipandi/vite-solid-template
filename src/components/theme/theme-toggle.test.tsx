@@ -1,13 +1,32 @@
 import { fireEvent, render } from '@solidjs/testing-library'
 import { flush } from 'solid-js'
 import { beforeEach, describe, expect, test } from 'vitest'
-import { ThemeProvider } from './theme-provider'
+import { getThemeModeFromCookie, ThemeProvider } from './theme-provider'
 import { ThemeToggle } from './theme-toggle'
 
 describe('ThemeToggle', () => {
   beforeEach(() => {
     localStorage.removeItem('theme-preference')
+    document.cookie = 'theme-preference=; Max-Age=0; Path=/'
     document.documentElement.dataset.theme = 'light'
+    document.documentElement.dataset.themeMode = 'system'
+  })
+
+  test('reads the initial mode from an SSR request cookie', () => {
+    expect(getThemeModeFromCookie('session=abc; theme-preference=dark')).toBe('dark')
+    expect(getThemeModeFromCookie('session=abc')).toBe('system')
+  })
+
+  test('hydrates from the same theme cookie as the server render', () => {
+    document.cookie = 'theme-preference=dark; Path=/'
+
+    const { getByRole } = render(() => (
+      <ThemeProvider>
+        <ThemeToggle />
+      </ThemeProvider>
+    ))
+
+    expect(getByRole('button')).toHaveAccessibleName('Theme: Dark. Click to switch to Light mode.')
   })
 
   test('cycles through system, dark, and light modes', () => {
@@ -23,6 +42,7 @@ describe('ThemeToggle', () => {
     fireEvent.click(button)
     flush()
     expect(localStorage.getItem('theme-preference')).toBe('dark')
+    expect(document.cookie).toContain('theme-preference=dark')
     expect(button).toHaveAccessibleName('Theme: Dark. Click to switch to Light mode.')
 
     fireEvent.click(button)

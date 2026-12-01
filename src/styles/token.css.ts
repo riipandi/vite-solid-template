@@ -18,8 +18,6 @@ const lightTheme = {
   }
 }
 
-export const vars = createGlobalTheme(':root', lightTheme)
-
 const darkTheme = {
   color: {
     accent: '#a5cfb3',
@@ -37,6 +35,8 @@ const darkTheme = {
     control: '0.5rem'
   }
 }
+
+export const vars = createGlobalTheme(':root', lightTheme)
 
 globalStyle(':root', { colorScheme: 'light' })
 
