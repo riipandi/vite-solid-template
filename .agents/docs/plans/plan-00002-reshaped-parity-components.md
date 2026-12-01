@@ -118,7 +118,7 @@ Roadmap entry RI-1 (`roadmap/roadmap-00001-reshaped-parity.md`) asks for every K
 | What                 | Where                                                         | The record                                                  |
 | -------------------- | ------------------------------------------------------------- | ----------------------------------------------------------- |
 | Build order (D1)     | `audit/audit-00001-…` (phase 1); this plan's phases           | The verified graph and waves.                               |
-| Foundations (D2, D3) | `styling.md`, "Tokens" and "Kobalte"; `docs/design-system.md` | Control box, field, surface, menu item, glyph set.          |
+| Foundations (D2, D3) | `styling.md`, "Tokens" and "Kobalte"; `.storybook/stories/design-system.mdx` | Control box, field, surface, menu item, glyph set.          |
 | Prop split (D4, D5)  | `styling.md`, "Kobalte"; `architecture.md`, Kobalte record    | State from Kobalte, visuals from Reshaped, Kobalte anatomy. |
 | Components           | `DESIGN.md`, "Components"; `CHANGELOG.md`, "Unreleased"       | One line per component, in the phase that lands it.         |
 | Roadmap              | `roadmap-00001`, RI-1 and RI-2                                | RI-1 `taken (plan-00002)`, then `landed`; Icon leaves RI-2. |
