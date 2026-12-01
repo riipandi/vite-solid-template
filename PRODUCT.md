@@ -34,7 +34,7 @@ Cloned or generated as the base of a new app, then edited by developers and AI a
 - Design tokens for colour, spacing, radius, stroke, type, shadow, motion, viewports, and z-index, with light and dark values where they differ.
 - Light, dark, and system colour modes, chosen before first paint and kept in a cookie.
 - Components: Button (on Kobalte), View for layout, and Text for type. The other Kobalte components are placeholders.
-- Tests in headless Chromium through Vitest browser mode.
+- Tests in headless Chromium through Vitest browser mode, and Storybook stories that run as tests.
 - Not built yet: most components, end-to-end tests, and a licence.
 
 ## Brand Commitments

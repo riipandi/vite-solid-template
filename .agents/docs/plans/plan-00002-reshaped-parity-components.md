@@ -1,12 +1,12 @@
 ---
 status: awaiting-approval
 created: 2026-12-02T05:42:32+07:00
-updated: 2026-12-02T06:05:00+07:00
+updated: 2026-12-02T06:12:32+07:00
 phases:
   - id: 1
     title: Dependency audit and build order
     status: pending
-    note: blocked until plan-00001 is done
+    note: none (plan-00001 is done)
   - id: 2
     title: Shared foundations (glyphs, control, field, surface, menu-item)
     status: pending
@@ -62,7 +62,7 @@ Roadmap entry RI-1 (`roadmap/roadmap-00001-reshaped-parity.md`) asks for every K
 - **Shared styling**: `focusRing` and `glyphSize` in `src/styles/utils.css.ts:14-28`; the header says a recipe moves there when a second component needs it (`utils.css.ts:6-9`). No control, field, surface, or menu-item recipe exists.
 - **Kobalte**: `@kobalte/core@2.0.0`, `@kobalte/vanilla-extract@0.5.0` (`pnpm-lock.yaml:587,599`). Gaps against Reshaped: no checkbox group (`node_modules/@kobalte/core/dist/checkbox/index.js:1`); `image` is `Root/Img/Fallback`, an avatar primitive (`image/index.js:1`); `alert` is only `Root` (`alert/index.js:1`); `drawer` re-exports Dialog parts (`drawer/index.js:1`); `accordion` imports `collapsible`; `toggle-group` imports `toggle-button`.
 - **No icon source**: `package.json` has no icon package.
-- **Storybook**: none yet; `plan-00001-storybook-setup.md` adds it and deletes the 55 placeholder stories.
+- **Storybook**: set up by `plan-00001-storybook-setup.md` (`.storybook/`, `pnpm storybook`); Button, View, Text, and ThemeToggle have stories, and the 54 placeholder stories are deleted. A component's story lands with the component.
 - **Dependency audit (researcher, 2026-12-02)**: Reshaped's composition read from `reshaped@4.3.0` (MIT) `dist/components/*`, Kobalte's from `node_modules/@kobalte/core/dist/*`. Its graph is the order below; phase 1 re-verifies it and records it.
 
 ### Dependency graph (input to phase 1)
@@ -125,7 +125,7 @@ Roadmap entry RI-1 (`roadmap/roadmap-00001-reshaped-parity.md`) asks for every K
 
 ### Execution rules
 
-- **Starts after `plan-00001-storybook-setup.md` is `done`.**
+- **Starts after `plan-00001-storybook-setup.md` is `done`** (it is; the plan is in `archive/`).
 - **Atomic commit per phase**, authorized by the owner's per-phase go-ahead; each phase names its message. After the last phase the agent recommends the closing commit.
 - **Execution waits for "continue with phase N".** Phase 1 may move a component between phases; the owner approves the changed order before phase 2.
 - **Within a phase, components are built in the order listed**, since later ones may compose earlier ones.

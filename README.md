@@ -7,10 +7,11 @@ The demo pages show each piece once and keep their styles in `src/styles/demo.cs
 ## Features
 
 - **Solid 2.0** with `@solidjs/router` and file-system routes, including a layout route and a 404 catch-all.
-- **Design system** on Vanilla Extract, based on [Reshaped](https://reshaped.so)'s structure: colour roles with light and dark values, 4px units, radius, type, shadows, motion, and viewports. Every token is listed in [docs/design-system.md](docs/design-system.md).
+- **Design system** on Vanilla Extract, based on [Reshaped](https://reshaped.so)'s structure: colour roles with light and dark values, 4px units, radius, type, shadows, motion, and viewports. Every token is listed on the Design System page in Storybook ([`.storybook/stories/design-system.mdx`](.storybook/stories/design-system.mdx)).
 - **Components** that take their behaviour from [Kobalte](https://kobalte.dev): Button, plus View for layout and Text for type. The remaining Kobalte components are placeholders on the way to parity with Reshaped.
 - **Colour modes**: light, dark, or system, chosen before first paint and kept in a cookie.
 - **Tests in Chromium** through Vitest browser mode, with Solid's reactivity diagnostics.
+- **Storybook** for the components, with a light, dark, and system toolbar. Every story also runs as a test and passes an accessibility check.
 - **Static build** by default: `pnpm build` emits a static site to `dist/client`. Server rendering is the `ssr` flag in `vite.config.ts`.
 
 ## Quick start
@@ -25,31 +26,33 @@ pnpm dev           # http://localhost:3000
 
 ## Scripts
 
-| Command          | What it does                                                                         |
-| ---------------- | ------------------------------------------------------------------------------------ |
-| `pnpm dev`       | Runs the app in development mode on port 3000.                                       |
-| `pnpm build`     | Type-checks, then builds the static site to `dist/client`.                           |
-| `pnpm start`     | Serves the production build locally.                                                 |
-| `pnpm test`      | Runs the tests in headless Chromium.                                                 |
-| `pnpm typecheck` | Checks types.                                                                        |
-| `pnpm check`     | Checks formatting (oxfmt) and lint (oxlint); `pnpm format` and `pnpm lint` fix them. |
+| Command                | What it does                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------------ |
+| `pnpm dev`             | Runs the app in development mode on port 3000.                                       |
+| `pnpm build`           | Type-checks, then builds the static site to `dist/client`.                           |
+| `pnpm start`           | Serves the production build locally.                                                 |
+| `pnpm test`            | Runs the unit tests and every story in headless Chromium.                            |
+| `pnpm storybook`       | Runs Storybook on port 6006.                                                         |
+| `pnpm storybook:build` | Builds the static Storybook to `dist/storybook`.                                     |
+| `pnpm typecheck`       | Checks types.                                                                        |
+| `pnpm check`           | Checks formatting (oxfmt) and lint (oxlint); `pnpm format` and `pnpm lint` fix them. |
 
 ## Project structure
 
-| Path                    | What lives there                                       |
-| ----------------------- | ------------------------------------------------------ |
-| `src/routes/`           | Pages, one file per route.                             |
-| `src/components/core/`  | Components on Kobalte primitives.                      |
-| `src/components/extra/` | View and Text, which have no Kobalte primitive.        |
-| `src/components/theme/` | The colour mode provider, script, and toggle.          |
-| `src/styles/`           | Design tokens, global styles, and the demo stylesheet. |
-| `docs/`                 | The design system reference.                           |
+| Path                    | What lives there                                                                      |
+| ----------------------- | ------------------------------------------------------------------------------------- |
+| `src/routes/`           | Pages, one file per route.                                                            |
+| `src/components/core/`  | Components on Kobalte primitives.                                                     |
+| `src/components/extra/` | View and Text, which have no Kobalte primitive.                                       |
+| `src/components/theme/` | The colour mode provider, script, and toggle.                                         |
+| `src/styles/`           | Design tokens, global styles, and the demo stylesheet.                                |
+| `.storybook/`           | Storybook configuration and its catalog pages, including the design system reference. |
 
 Start a new app by deleting the demo routes and `src/styles/demo.css.ts`, then replacing the header in `src/App.tsx`.
 
 ## Documentation
 
-- [docs/design-system.md](docs/design-system.md): every token and the rules for using them.
+- [Design System](.storybook/stories/design-system.mdx): every token and the rules for using them, a page in Storybook.
 - [DESIGN.md](DESIGN.md): the look and the components.
 - [PRODUCT.md](PRODUCT.md): purpose, users, and principles.
 - [CONTRIBUTING.md](CONTRIBUTING.md): setup and pull requests.

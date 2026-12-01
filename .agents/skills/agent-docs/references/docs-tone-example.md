@@ -1,6 +1,6 @@
 # Reference card: the human-docs tone (from `create-readme`)
 
-The `docs/` tree and the README are written for a reader who wants to use or extend the template, not review the code. The tone rules the good READMEs follow, applied to every human-facing document.
+The Storybook catalog pages (`.storybook/stories/`) and the README are written for a reader who wants to use or extend the template, not review the code. The tone rules the good READMEs follow, applied to every human-facing document.
 
 ## The rules
 

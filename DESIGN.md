@@ -38,7 +38,7 @@ layout:
 
 ## Overview
 
-This file describes the interface as it is. If the app and this file disagree, this file is wrong and gets fixed. Every token, with its light and dark value, is listed in `docs/design-system.md`; this file covers the look and the components.
+This file describes the interface as it is. If the app and this file disagree, this file is wrong and gets fixed. Every token, with its light and dark value, is listed on the Design System page in Storybook (`.storybook/stories/design-system.mdx`); this file covers the look and the components.
 
 The interface is quiet: a paper-toned page, white cards, near-black text, and one indigo for the main action, links, and focus. Colour carries meaning (action, status), not decoration.
 

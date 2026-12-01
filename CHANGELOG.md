@@ -15,10 +15,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - View, a layout component with token-based spacing, alignment, colour, and per-viewport values.
 - Text, a component for text styles with weight, colour, alignment, line clamping, and balanced wrapping. View and Text take an `as` prop that types the element's own props.
 - The Geom and JetBrains Mono fonts.
-- The design system reference in `docs/design-system.md`.
+- The design system reference, a page in Storybook (`.storybook/stories/design-system.mdx`).
+- Storybook for Button, View, Text, and the theme toggle, with a Theme toolbar for light, dark, and system mode and catalog pages for components, styling, and theming. Every story runs as a Vitest browser test and fails on an accessibility violation, a console error, or horizontal overflow on a phone. `pnpm storybook` and `pnpm storybook:build` run and build it.
 - Agent workflow: `AGENTS.md`, agent docs and skills in `.agents/`, and Claude Code settings and project agents in `.claude/`.
 
 ### Changed
 
 - Styles use Vanilla Extract instead of StyleX.
+- `pnpm test` runs two Vitest projects, `unit` and `storybook`; the placeholder story files are gone.
 - The demo pages are rebuilt on View, Text, and Button, with their styles in one file that is easy to delete.

@@ -9,7 +9,7 @@ Goal: shrink the surface area that must be maintained without changing behavior 
 - **Obsolete/legacy**: finished migrations (the StyleX to Vanilla Extract move left in comments or config), compatibility code for unsupported browsers, polyfills the `esnext` target does not need.
 - **Shims/backward compatibility**: adapters, aliases, "temporary" wrappers, re-exports, fallbacks to old behavior. Identify the consumers and whether they still exist.
 - **Test shims**: mocks of Kobalte or the router that duplicate real behavior, duplicate test helpers, unused fixtures in `src/fixtures/`, permanently skipped tests, tests that only exercise mocks, stale snapshots.
-- **Stale artifacts**: old comments/TODO/FIXME, docs out of sync with code (`docs/design-system.md`, `.agents/docs/`), `import.meta.env` keys nothing reads, unused dependencies, dead scripts in `package.json`, generated files no longer used.
+- **Stale artifacts**: old comments/TODO/FIXME, docs out of sync with code (`.storybook/stories/design-system.mdx`, `.agents/docs/`), `import.meta.env` keys nothing reads, unused dependencies, dead scripts in `package.json`, generated files no longer used.
 - **Duplication**: copies of logic, constants, types, color values, spacing values, and validation across places. A raw hex color or pixel value outside the token files is duplication of a token.
 
 ## Verify before deleting

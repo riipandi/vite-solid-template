@@ -2,7 +2,7 @@
 
 updated: 2026-12-02T05:33:21+07:00
 
-Contracts and traps for Vanilla Extract, the design system, and Kobalte. Human reference: `docs/design-system.md`. Decisions: `architecture.md`.
+Contracts and traps for Vanilla Extract, the design system, and Kobalte. Human reference: the Design System page, `.storybook/stories/design-system.mdx`. Decisions: `architecture.md`.
 
 ## Tokens
 

@@ -81,7 +81,7 @@ A GitHub issue tied to the work (in the branch name, a commit message, or this t
 
 Run this after the merge, on the updated default branch. This template has no published artifact: a release is a version bump in `package.json`, a changelog section, a `vX.Y.Z` tag, and a GitHub release. Unless the owner said `release` or `no-release`, a release is due only when all hold:
 
-- Commits since the last tag (`git describe --tags --abbrev=0`, then `git log <tag>..HEAD --no-merges`; with no tag yet, the whole history) change what a template user gets: any path among `src/`, `public/`, `docs/design-system.md`, `package.json` (dependencies or scripts), `pnpm-lock.yaml`, `vite.config.ts`, `tsconfig*.json`, `oxlint.config.ts`, `.oxfmtrc.json`.
+- Commits since the last tag (`git describe --tags --abbrev=0`, then `git log <tag>..HEAD --no-merges`; with no tag yet, the whole history) change what a template user gets: any path among `src/`, `public/`, `.storybook/stories/design-system.mdx`, `package.json` (dependencies or scripts), `pnpm-lock.yaml`, `vite.config.ts`, `tsconfig*.json`, `oxlint.config.ts`, `.oxfmtrc.json`.
 - `CHANGELOG.md` `## [Unreleased]` has at least one entry.
 
 If only agent files (`.agents/`, `AGENTS.md`), CI, or tests changed, there is no release: say "no release: <reason>" and stop. If code changed but `[Unreleased]` is empty, stop and ask: the changelog is missing an entry, or the change is internal and needs none. If `CHANGELOG.md` does not exist, stop and ask whether to start it (Keep a Changelog format, no invented history); a release needs notes.

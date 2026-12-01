@@ -1,6 +1,6 @@
 # Architecture
 
-updated: 2026-12-02T05:33:21+07:00
+updated: 2026-12-02T06:11:47+07:00
 
 The architecture and the reasoning behind it. The layout lives in `shape.md`; the binding rules derived from these decisions live in `rules.md`, `solid.md`, and `styling.md`. This file keeps the why, so a settled decision is not re-litigated.
 
@@ -42,7 +42,7 @@ Consequences:
 
 Context: the components need a consistent token set and component API to aim at.
 
-Decision: Reshaped's structure (colour roles with faded and highlighted variants, 4px units, radius, shadows, motion, viewports, z-index) and its component props, with the project's own hex values, the Geom font, and the title, label, and paragraph text style names. Reshaped is credited in `docs/design-system.md`.
+Decision: Reshaped's structure (colour roles with faded and highlighted variants, 4px units, radius, shadows, motion, viewports, z-index) and its component props, with the project's own hex values, the Geom font, and the title, label, and paragraph text style names. Reshaped is credited on the Design System page (`.storybook/stories/design-system.mdx`).
 
 Consequences:
 
@@ -84,6 +84,39 @@ Alternatives considered:
 
 - A `components` layer with an `inComponents()` wrapper: rejected, every style needed the wrapper.
 - A `componentStyle()` helper: rejected, it loses Vanilla Extract's debug class names.
+
+### Storybook 11 runs the stories on the Solid 2.0 framework, with a Vite config of its own
+
+Context: the parity work needs one place to see every component in light and dark mode, and a gate that renders each one in Chromium. Two forces shaped the setup: Storybook 10's stable Solid framework adds `vite-plugin-solid` beside `@solidjs/vite-plugin` (two Solid compilers), and the app's `vite.config.ts` plugins (`solid({ start: true })`, `fileRoutes`) take over the HTML entry.
+
+Decision: Storybook 11.0.0 with `storybook-solidjs-vite@11.0.0-next-20261201212654`, pinned exact: it renders Solid 2.0 through `@solidjs/web` and injects no Solid plugin. `.storybook/vite.config.ts` carries only `vanillaExtractPlugin`, `solid({ ssr: false })`, and `tsconfigPaths`, named by `framework.options.builder.viteConfigPath` and extended by the Vitest `storybook` project. Stories are CSF 4. The Vitest config has two projects, `unit` and `storybook`.
+
+Consequences:
+
+- (positive) One Solid compiler; `storybook build` emits `iframe.html`; `pnpm test --project unit` and `--project storybook` run apart.
+- (negative) A prerelease framework build, an unmet `typescript <7` peer from `@volar/typescript`, and `minimumReleaseAgeExclude` entries for the Storybook packages. `vite.config.ts` changed shape.
+
+Alternatives considered:
+
+- Storybook 10 with stable `storybook-solidjs-vite@10.7.4`: rejected, its preset needs the two Solid compilers above.
+- `@storybook/html` with a hand-written Solid mount: rejected, a framework the template would own.
+- `viteFinal` stripping plugins from the inherited app config: rejected, it depends on plugin names that change between releases.
+
+### The Storybook theme toolbar writes `<html>` and never the cookie
+
+Context: the app's `ThemeProvider` writes the `theme-preference` cookie and has no forced-mode prop, so wrapping stories in it would let browsing Storybook change the saved mode.
+
+Decision: a decorator (`.storybook/decorator.tsx`) holds the toolbar mode and the OS preference in Solid signals and sets `data-theme` and `data-theme-mode` on `<html>` directly. The docs container and Storybook's own chrome read the same global. The `ThemeToggle` story supplies a local `ThemeContext`.
+
+Consequences:
+
+- (positive) The saved mode is untouched; `system` follows the OS in both the canvas and the chrome.
+- (negative) The decorator repeats the small part of `ThemeProvider` that applies the attributes.
+
+Alternatives considered:
+
+- `ThemeProvider` around every story: rejected, it writes the cookie.
+- A `docs-container.tsx` written in JSX: rejected, a docs container is a React component and the project has no React dependency; `docs-container.ts` calls `DocsContainer` as a function.
 
 ### Components are built on Kobalte; Reshaped supplies only the look
 

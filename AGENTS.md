@@ -44,10 +44,10 @@ Unclear: <decision>. A wrong pick means <cost>.
 - **Docs sync.** A change lands its documentation in the same commit; `rules.md` ("Where a fact lives") says which file. Outdated prose is a defect of the change. The `agent-docs` skill carries the closing sweep.
 - **Findings.** A finding that outlives the turn goes to `.agents/docs/issues/` when found (`agent-docs`).
 - **Plans.** A plan in `.agents/docs/plans/` is a contract; it runs only on the owner's explicit go-ahead, phase by phase.
-- **Validation.** Run the gates in `shape.md` ("Commands") before claiming a change works (`web-verify`). A change to what renders or how input is handled also needs a live check in the browser (`run` skill), in light and dark mode: the unit suite never sees the full page.
+- **Validation.** Run the gates in `shape.md` ("Commands") before claiming a change works (`web-verify`). A change to what renders or how input is handled also needs a live check in the browser, in light and dark mode: the unit suite never sees the full page. A component is checked in Storybook (`pnpm storybook`, the Theme toolbar; `run` skill), a page in `pnpm dev`.
 - **Owner check.** When finished work leaves something for the owner, end the chat reply with an `Owner check` section: a numbered list of actions, each saying what to do and why. It covers a check only the owner can do, a decision or feedback the agent needs, a command the agent was denied (give it as `! <command>`), and a push or cleanup waiting for approval.
 - **Library docs.** Check a library against the version in `pnpm-lock.yaml`; its source in `node_modules` wins over docs.
-- **Audience.** `.agents/docs/` is for agents (English, `file:line` evidence). Human docs are `README.md`, `PRODUCT.md` (purpose, users, principles), `DESIGN.md` (look and components), `CONTRIBUTING.md`, `CHANGELOG.md`, and `docs/` (the design system reference): no internals beyond what a contributor needs.
+- **Audience.** `.agents/docs/` is for agents (English, `file:line` evidence). Human docs are `README.md`, `PRODUCT.md` (purpose, users, principles), `DESIGN.md` (look and components), `CONTRIBUTING.md`, `CHANGELOG.md`, and the Design System page in Storybook (`.storybook/stories/design-system.mdx`, the token reference): no internals beyond what a contributor needs.
 
 ## Subagents
 

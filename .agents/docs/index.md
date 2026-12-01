@@ -1,26 +1,26 @@
 # Agents Documentation Index
 
-updated: 2026-12-02T06:05:00+07:00
+updated: 2026-12-02T06:12:32+07:00
 
 Agent-only documentation. Start at the repo root `AGENTS.md` (workflow rules), then the core documents below. Everything else is reference, history, or contract; navigate from here.
 
 ## Core documents
 
-| Path                                                                                                     | Read it for                                                                                                              |
-| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `/AGENTS.md`                                                                                             | Always-on rules: Solid 2 in one screen, the ambiguity protocol, workflow, subagents, skills, git.                        |
-| `.agents/docs/index.md`                                                                                  | This map.                                                                                                                |
-| `.agents/docs/shape.md`                                                                                  | Layout, toolchain, commands and gates.                                                                                   |
-| `.agents/docs/rules.md`                                                                                  | Cross-area rules: references, where a fact lives, dependencies, licences, sample data, secrets.                          |
-| `.agents/docs/solid.md`                                                                                  | Solid 2.0 contracts and traps.                                                                                           |
-| `.agents/docs/styling.md`                                                                                | Vanilla Extract, design token, and Kobalte contracts.                                                                    |
-| `.agents/docs/architecture.md`                                                                           | Decision records.                                                                                                        |
-| `/PRODUCT.md`, `/DESIGN.md`, `/README.md`, `/CONTRIBUTING.md`, `/CHANGELOG.md`, `/docs/design-system.md` | Human docs: purpose and principles; look and components; overview; setup and contribution; changes; the token reference. |
+| Path                                                                                                                    | Read it for                                                                                                              |
+| ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `/AGENTS.md`                                                                                                            | Always-on rules: Solid 2 in one screen, the ambiguity protocol, workflow, subagents, skills, git.                        |
+| `.agents/docs/index.md`                                                                                                 | This map.                                                                                                                |
+| `.agents/docs/shape.md`                                                                                                 | Layout, toolchain, commands and gates.                                                                                   |
+| `.agents/docs/rules.md`                                                                                                 | Cross-area rules: references, where a fact lives, dependencies, licences, sample data, secrets.                          |
+| `.agents/docs/solid.md`                                                                                                 | Solid 2.0 contracts and traps.                                                                                           |
+| `.agents/docs/styling.md`                                                                                               | Vanilla Extract, design token, and Kobalte contracts.                                                                    |
+| `.agents/docs/architecture.md`                                                                                          | Decision records.                                                                                                        |
+| `/PRODUCT.md`, `/DESIGN.md`, `/README.md`, `/CONTRIBUTING.md`, `/CHANGELOG.md`, `/.storybook/stories/design-system.mdx` | Human docs: purpose and principles; look and components; overview; setup and contribution; changes; the token reference. |
 
 ## Terms
 
 - **Agent docs**: `.agents/docs/`, `AGENTS.md`, and the project skills in `.agents/skills/`. Written for agents, English, with `file:line` evidence.
-- **Human docs**: `README.md`, `PRODUCT.md`, `DESIGN.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, and `docs/`.
+- **Human docs**: `README.md`, `PRODUCT.md`, `DESIGN.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, and the Design System page in Storybook (`.storybook/stories/design-system.mdx`).
 - **Parity**: a component in `src/components/core/` that matches its Reshaped counterpart's look and props on a Kobalte primitive (`roadmap/roadmap-00001-reshaped-parity.md`).
 
 ## Docs sync
@@ -44,11 +44,11 @@ Solid's own skills (`solid-2.0`, `solid-2.0-cheatsheet`, `reactivity-diagnostics
 
 Each file keeps its name for life; an archived file moves unchanged to `archive/`.
 
-| Path        | Holds                                                       | Now                                                                                                                                    |
-| ----------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `plans/`    | Plan contracts, run phase by phase on the owner's go-ahead. | `plan-00001-storybook-setup.md` (awaiting-approval); `plan-00002-reshaped-parity-components.md` (awaiting-approval, after plan-00001). |
-| `issues/`   | Findings that outlive a turn.                               | No issue is open.                                                                                                                      |
-| `roadmap/`  | Parked or upcoming work with a named unlock.                | `roadmap-00001-reshaped-parity.md` (living: RI-1 open, RI-2 parked).                                                                   |
-| `handover/` | Session compactions.                                        | None.                                                                                                                                  |
-| `audit/`    | Point-in-time audit reports.                                | None.                                                                                                                                  |
-| `archive/`  | Completed ledger files.                                     | None.                                                                                                                                  |
+| Path        | Holds                                                       | Now                                                                        |
+| ----------- | ----------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `plans/`    | Plan contracts, run phase by phase on the owner's go-ahead. | `plan-00002-reshaped-parity-components.md` (awaiting-approval, unblocked). |
+| `issues/`   | Findings that outlive a turn.                               | No issue is open.                                                          |
+| `roadmap/`  | Parked or upcoming work with a named unlock.                | `roadmap-00001-reshaped-parity.md` (living: RI-1 open, RI-2 parked).       |
+| `handover/` | Session compactions.                                        | None.                                                                      |
+| `audit/`    | Point-in-time audit reports.                                | None.                                                                      |
+| `archive/`  | Completed ledger files.                                     | `plan-00001-storybook-setup.md` (done).                                    |

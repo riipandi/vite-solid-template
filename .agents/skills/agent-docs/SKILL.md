@@ -3,10 +3,10 @@ name: agent-docs
 description: >
   The agent docs workflow: plans (.agents/docs/plans), issues (.agents/docs/issues), the roadmap
   (.agents/docs/roadmap), handovers, audits, the index, the core documents (shape, rules, architecture, solid,
-  styling), and the human docs/ tree. Use when the user asks for a plan, an issue, a roadmap entry, a
-  handover, an index update, an archive move, or any docs/ change, and when the user runs /agent-docs.
+  styling), and the human docs (the Storybook pages in .storybook/stories). Use when the user asks for a plan, an issue, a roadmap entry, a
+  handover, an index update, an archive move, or any docs change, and when the user runs /agent-docs.
 metadata:
-  short-description: 'The .agents/docs ledger and docs/ workflow'
+  short-description: 'The .agents/docs ledger and the human docs workflow'
 ---
 
 # Agent docs
@@ -16,7 +16,7 @@ This file carries the rules; `references/` carries the shapes. Read the matching
 ## Audiences
 
 - **Agent docs**: `AGENTS.md` and `.agents/docs/`. English, technical, `file:line` evidence, no padding. `index.md` is the map; `rules.md` ("Where a fact lives") says which file a fact belongs in.
-- **Human docs**: `docs/` (today `docs/design-system.md`, and the README). Written for someone who uses or extends the template. No agent context, no ledger references; one idea per paragraph. Use the `clarity` skill when available, otherwise `references/docs-tone-example.md`.
+- **Human docs**: the Storybook catalog pages in `.storybook/stories/` (today `design-system.mdx`, with `introduction`, `components`, `styling`, and `theming`), and the README. Written for someone who uses or extends the template. No agent context, no ledger references; one idea per paragraph. Use the `clarity` skill when available, otherwise `references/docs-tone-example.md`.
 
 ## Building the docs from nothing
 
@@ -52,7 +52,7 @@ A contract, written only on request (`references/plan-example.md`): Objective, C
 - Validation is a command, probe, or count, never "works correctly".
 - Code plans run in the safe order (`references/refactor-sequence-example.md`): contracts, implementations, callers, tests, cleanup; the riskiest phase names its undo.
 - A phase runs only on the owner's go-ahead, which also authorizes its one commit with the plan's message. After the last phase, recommend the closing commit unless the owner already asked for it.
-- Mandatory phases: docs sync (`docs/` when a page's subject changed), agent docs sync, ledger close with handover, final validation; the test matrix is mandatory; the live check and E2E are recorded n/a when irrelevant.
+- Mandatory phases: docs sync (`.storybook/stories/` when a page's subject changed), agent docs sync, ledger close with handover, final validation; the test matrix is mandatory; the live check and E2E are recorded n/a when irrelevant.
 - Without an owner grant: no new dependency, and nothing destructive runs without consent in the turn.
 - A finished plan moves to `archive/`; its index row moves too.
 
@@ -85,7 +85,7 @@ When a task or phase completes, each line is synced or recorded n/a:
 1. The plan: document and phase statuses; archive when done.
 2. Issues: touched items flip with date and evidence; all-terminal files archive.
 3. Roadmap: taken or unlocked entries move their status.
-4. `docs/`: every human page whose subject the diff touched (for example `docs/design-system.md` when a token, recipe, or component changed).
+4. `.storybook/stories/*.mdx`: every human page whose subject the diff touched (for example `design-system.mdx` when a token, recipe, or component changed).
 5. Agent docs: the file `rules.md` ("Where a fact lives") names, and the `index.md` rows.
 6. The handover, at a plan's close.
 

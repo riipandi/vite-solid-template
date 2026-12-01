@@ -26,14 +26,16 @@ You need Node 24.21 or newer and pnpm 12. The tests run in Chromium, which Playw
 pnpm install
 pnpm e2e-install   # install Chromium for the tests, once per machine
 pnpm dev           # run the app on http://localhost:3000
+pnpm storybook     # browse the components on http://localhost:6006
 ```
 
 Before you open a pull request:
 
 - Run `pnpm typecheck`, `pnpm check`, `pnpm test`, and `pnpm build`, and make sure they pass.
 - Add or update tests for the behaviour you change.
-- Use the design tokens for colours, spacing, and type; never a raw value. `docs/design-system.md` lists them.
-- Update `docs/design-system.md` or `DESIGN.md` when a token or a component's look changes, and add an entry under `[Unreleased]` in `CHANGELOG.md`.
+- Give each component a `<name>.stories.tsx` beside it: one `Playground` with controls, one story per variant or state, and a `play` function for behaviour. Look at it in `pnpm storybook` in light and dark mode; `pnpm test` runs every story and fails on an accessibility violation, a console error, or horizontal overflow on a phone. The Components page in Storybook shows the shape.
+- Use the design tokens for colours, spacing, and type; never a raw value. The Design System page in Storybook (`.storybook/stories/design-system.mdx`) lists them.
+- Update the Design System page or `DESIGN.md` when a token or a component's look changes, and add an entry under `[Unreleased]` in `CHANGELOG.md`.
 - Write commit messages as `type(scope): what changed`, for example `fix(button): keep colours while loading`.
 
 AI agents follow `AGENTS.md` and the documents in `.agents/docs/`.

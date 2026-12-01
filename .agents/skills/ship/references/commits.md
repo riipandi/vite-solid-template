@@ -16,7 +16,7 @@ Signals that changes belong apart:
 ## Staging whole files
 
 ```sh
-git add src/components/core/dialog/dialog.tsx src/components/core/dialog/dialog.test.tsx docs/design-system.md
+git add src/components/core/dialog/dialog.tsx src/components/core/dialog/dialog.test.tsx .storybook/stories/design-system.mdx
 git status --short
 git commit -F /tmp/vite-solid-template-msg.txt
 ```

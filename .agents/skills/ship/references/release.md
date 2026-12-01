@@ -16,7 +16,7 @@ The first release from `0.0.0` is `0.1.0` unless the owner says otherwise. The o
 
 ## No release when
 
-- No commit since the last tag touches a shipped path (`src/`, `public/`, `docs/design-system.md`, `package.json`, `pnpm-lock.yaml`, `vite.config.ts`, `tsconfig*.json`, `oxlint.config.ts`, `.oxfmtrc.json`).
+- No commit since the last tag touches a shipped path (`src/`, `public/`, `.storybook/stories/design-system.mdx`, `package.json`, `pnpm-lock.yaml`, `vite.config.ts`, `tsconfig*.json`, `oxlint.config.ts`, `.oxfmtrc.json`).
 - The tag `vX.Y.Z` already exists (`git ls-remote --tags origin vX.Y.Z`): the work is already released; report it.
 - The owner said `no-release`.
 

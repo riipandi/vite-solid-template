@@ -1,7 +1,7 @@
 ---
-status: in-progress
+status: done
 created: 2026-12-02T06:05:00+07:00
-updated: 2026-12-02T07:10:00+07:00
+updated: 2026-12-02T06:14:39+07:00
 phases:
   - id: 1
     title: Dependencies and the Vitest project split
@@ -13,16 +13,16 @@ phases:
     note: '`addon-mcp` starts with the Solid framework (dev server ready on 6006). `docs-container.ts` replaces `docs-container.tsx`: a React container cannot be written without a React dependency, so it calls `DocsContainer` as a function. `--no-open` was removed in Storybook 11 (opening is opt-in), so the script drops it. The sidebar order is `storySorts` in `main.ts`, not a `preview` parameter: Storybook 11 reads it from the main config.'
   - id: 3
     title: Stories for the built components and the catalog pages
-    status: in-progress
+    status: committed (8b60d07)
     note: "The 54 placeholder stories were removed with `git rm` on the owner's go-ahead (the tree had 55 files, one of them Button's). Button has 18 stories, View 7, Text 11, ThemeToggle 2. The ThemeToggle story supplies a local `ThemeContext` instead of `ThemeProvider`, so the cookie is never written."
   - id: 4
     title: Docs sync, ledger close, handover
-    status: pending
-    note: none
+    status: committed (the commit that archives this plan)
+    note: 'The handover is `handover-00001-storybook-setup.md`; `plan-00002-reshaped-parity-components.md` is unblocked.'
   - id: 5
     title: Final validation
-    status: pending
-    note: none
+    status: done
+    note: "Green on 2026-12-02: `pnpm typecheck` 0 errors; `pnpm check` clean; `pnpm test --project unit` 16 of 16; `pnpm test --project storybook` 38 of 38 with a11y at `error` and no `[CODE]` diagnostic; `pnpm build` builds and `dist/client` holds no Storybook chunk; `pnpm storybook:build` emits `dist/storybook/iframe.html`. Live check in `pnpm storybook` in light, dark, and system: the toolbar flips `<html data-theme>`, the docs pages and Storybook's chrome follow, and no `theme-preference` cookie is written."
 ---
 
 ## Set up Storybook: Solid 2.0 stories for every built component, run as Vitest browser tests
@@ -51,6 +51,7 @@ The parity work (`plan-00002-reshaped-parity-components.md`) needs one place to 
 - **D6 (2026-12-02): CSF 4** (`defineMain`, `definePreview`, `preview.meta()`), because a CSF 3 preview object fails on Storybook 11 with `MissingRenderToCanvasError` (scratch run).
 - **D7 (2026-12-02): the 55 placeholder stories are deleted**; a component's story lands with the component, in the same phase. Rejected: excluding them by glob, dead files the next agent would mistake for work.
 - **D8 (2026-12-02): Storybook replaces the planned `/components` showcase route** as the live-check surface; the demo routes stay as they are.
+- **D9 (2026-12-02, owner request during phase 4): the design system reference lives in Storybook.** `docs/design-system.md` moved to `.storybook/stories/design-system.mdx` with `git mv`, gained a `<Meta title='Design System' />` header, and sits after Styling in the sidebar order; the `docs/` directory is gone because it held nothing else. `styling.mdx` links to the page instead of repeating its tables. Rejected: keeping both copies, they would drift.
 
 New dev dependencies (owner approval required, `rules.md` "Dependencies"):
 

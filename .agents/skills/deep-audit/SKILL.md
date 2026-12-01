@@ -24,7 +24,7 @@ The method is stack-agnostic; the tools are not. This repository is a Vite 8 + S
 - **No argument**: audit the whole system. Start with the feature inventory (Phase 1), then ask the user to pick priorities if the system is large.
 - **Name matches nothing in the code**: do not guess. Offer the closest candidates as choices.
 
-Project facts that are not findings: decisions recorded in `.agents/docs/architecture.md`, and design-system decisions in `.agents/docs/styling.md` and `docs/design-system.md`. Read `.agents/docs/solid.md` (the Solid 2.0 contracts) and `.agents/docs/rules.md` before judging code against them. The Solid 2.0 rules in `AGENTS.md` and the diagnostics codes in `.agents/skills/reactivity-diagnostics/SKILL.md` are the authority on reactivity.
+Project facts that are not findings: decisions recorded in `.agents/docs/architecture.md`, and design-system decisions in `.agents/docs/styling.md` and `.storybook/stories/design-system.mdx`. Read `.agents/docs/solid.md` (the Solid 2.0 contracts) and `.agents/docs/rules.md` before judging code against them. The Solid 2.0 rules in `AGENTS.md` and the diagnostics codes in `.agents/skills/reactivity-diagnostics/SKILL.md` are the authority on reactivity.
 
 ## Language rules
 
@@ -55,7 +55,7 @@ Question format: concrete options, exactly one marked `recommended`, and a final
 
 ### Phase 0 - Scope and context
 
-Determine scope from the argument. Skim `README.md`, `.agents/docs/`, `docs/`, the layout (`src/components/core`, `src/components/extra`, `src/routes`, `src/styles`), `package.json`, `pnpm-lock.yaml`, `vite.config.ts`, `tsconfig.json`, and CI config if any. Summarize in 3-5 lines: stack, architecture, audited feature(s), assumptions. If a scope decision matters (whole system vs part, whether e2e may run), ask now.
+Determine scope from the argument. Skim `README.md`, `.agents/docs/`, `.storybook/stories/`, the layout (`src/components/core`, `src/components/extra`, `src/routes`, `src/styles`), `package.json`, `pnpm-lock.yaml`, `vite.config.ts`, `tsconfig.json`, and CI config if any. Summarize in 3-5 lines: stack, architecture, audited feature(s), assumptions. If a scope decision matters (whole system vs part, whether e2e may run), ask now.
 
 ### Phase 1 - Feature and flow inventory
 
