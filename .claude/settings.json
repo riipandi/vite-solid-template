@@ -27,6 +27,7 @@
             "Bash(pnpm exec *)",
             "Bash(pnpm -s *)",
             "Bash(git *)",
+            "Bash(git rm *.gitkeep)",
             "Bash(gh *)",
             "Bash(rm * /tmp/vite-solid-template*)",
             "Bash(rm * /private/tmp/vite-solid-template*)"
