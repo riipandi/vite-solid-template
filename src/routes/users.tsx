@@ -1,5 +1,5 @@
 import type { ParentProps } from 'solid-js'
-import * as styles from '../styles/pages/user.css.ts'
+import * as styles from '#/styles/pages/user.css.ts'
 
 // A layout route: pairing users.tsx with the users/ directory
 // nests every page inside it under this component.

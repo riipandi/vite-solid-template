@@ -1,8 +1,8 @@
 import { Title } from '@solidjs/meta'
 import type { RouteDefinition } from '@solidjs/router'
 import { httpStatus } from '@solidjs/web'
-import { paths } from '../router'
-import * as styles from '../styles/pages/error.css.ts'
+import { paths } from '#/router'
+import * as styles from '#/styles/pages/error.css.ts'
 
 // The catch-all route. httpStatus() is a no-op in the browser and takes
 // effect when SSR is enabled; it runs in preload so the status code is set

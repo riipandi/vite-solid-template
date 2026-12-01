@@ -1,9 +1,8 @@
-import { Title } from '@solidjs/meta'
-import { paths, Router } from './router'
-import * as navigation from './styles/elements/navigation.css.ts'
-
 import '@fontsource-variable/geom'
 import '@fontsource-variable/jetbrains-mono'
+import { Title } from '@solidjs/meta'
+import * as navigation from '#/styles/elements/navigation.css.ts'
+import { paths, Router } from './router'
 import './styles/global.css.ts'
 
 export default function App() {

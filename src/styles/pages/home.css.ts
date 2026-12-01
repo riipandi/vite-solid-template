@@ -1,5 +1,5 @@
 import { style } from '@vanilla-extract/css'
-import { vars } from '../token.css.ts'
+import { vars } from '#/styles/token.css.ts'
 
 export const page = style({
   maxWidth: '72rem',

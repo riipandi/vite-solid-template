@@ -1,9 +1,9 @@
 import { Title } from '@solidjs/meta'
 import type { RouteProps } from '@solidjs/router'
 import { createMemo } from 'solid-js'
-import users from '../../fixtures/users.json'
-import { paths } from '../../router'
-import * as styles from '../../styles/pages/user.css.ts'
+import users from '#/fixtures/users.json'
+import { paths } from '#/router'
+import * as styles from '#/styles/pages/user.css.ts'
 
 export default function User(props: RouteProps<'/users/:id'>) {
   const user = createMemo(
