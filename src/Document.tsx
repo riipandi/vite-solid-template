@@ -1,3 +1,5 @@
+import fontSans from '@fontsource-variable/geom/files/geom-latin-wght-normal.woff2?url'
+import fontMono from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url'
 import { HydrationScript } from '@solidjs/web'
 import type { ParentProps } from 'solid-js'
 
@@ -12,6 +14,8 @@ export default function Document(props: ParentProps) {
       <head>
         <meta charset='utf-8' />
         <meta name='viewport' content='width=device-width, initial-scale=1' />
+        <link rel='preload' as='font' type='font/woff2' href={fontSans} crossorigin='anonymous' />
+        <link rel='preload' as='font' type='font/woff2' href={fontMono} crossorigin='anonymous' />
         <link rel='icon' href='/favicon.ico' />
         <title>Solid App</title>
         <HydrationScript />
