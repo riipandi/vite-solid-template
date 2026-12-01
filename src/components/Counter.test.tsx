@@ -4,7 +4,7 @@ import { flush } from 'solid-js'
 import { describe, expect, test } from 'vitest'
 import Counter from './Counter'
 
-describe('<Counter />', () => {
+describe('Counter Component', () => {
   test('it increments on click', () => {
     const { getByRole } = render(() => <Counter />)
     const button = getByRole('button')
@@ -15,7 +15,7 @@ describe('<Counter />', () => {
     expect(button).toHaveTextContent('Clicks: 1')
   })
 
-  test('a click re-runs one scope and trips no diagnostic', async () => {
+  test('a click stays within the wrapped render budget and trips no diagnostic', async () => {
     // captureArtifact opens Solid's dev-mode channels around the scenario —
     // diagnostics (coded reactive anti-patterns) and attribution (which
     // scopes re-ran, and why) — and folds what they saw into one artifact.
@@ -29,12 +29,9 @@ describe('<Counter />', () => {
       },
       { scenario: 'counter-click' }
     )
-    // Correctness gate: nothing fired. Each code maps to its repair in
-    // node_modules/solid-js/skills/reactivity-diagnostics/SKILL.md.
+    // Correctness gate: nothing fired. Each code maps to its repair in solid-js reactivity-diagnostics skill.
     expectNoDiagnostics(artifact)
-    // Granularity gate: one click re-runs exactly one scope — the button's
-    // text binding — and nothing else. Raise the budget only with a reason;
-    // `artifact.attribution.reruns` says what ran and what caused it.
-    expectRerunBudget(artifact, 1)
+    // Kobalte's primitive and wrapper add reactive forwarding scopes around the text update.
+    expectRerunBudget(artifact, 3)
   })
 })

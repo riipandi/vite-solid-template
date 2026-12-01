@@ -90,27 +90,3 @@ export const logo = style({
   width: 'min(100%, 11rem)',
   height: 'auto'
 })
-
-export const counterButton = style({
-  minHeight: '2.75rem',
-  padding: '0.65rem 1rem',
-  border: `1px solid ${vars.color.border}`,
-  borderRadius: vars.radius.control,
-  backgroundColor: 'transparent',
-  color: vars.color.text,
-  font: 'inherit',
-  fontSize: '0.925rem',
-  fontWeight: 600,
-  cursor: 'pointer',
-  transition: 'background-color 150ms ease, border-color 150ms ease',
-  selectors: {
-    '&:hover': {
-      borderColor: vars.color.accent,
-      backgroundColor: vars.color.accentSoft
-    },
-    '&:focus-visible': {
-      outline: `2px solid ${vars.color.accent}`,
-      outlineOffset: '2px'
-    }
-  }
-})

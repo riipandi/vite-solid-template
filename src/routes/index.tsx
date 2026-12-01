@@ -22,7 +22,7 @@ export default function Home() {
             >
               Learn Solid
             </a>
-            <Counter class={styles.counterButton} />
+            <Counter />
           </div>
         </div>
         <div class={styles.artwork}>
