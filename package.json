@@ -1,36 +1,76 @@
 {
-  "name": "example-with-vitest-browser-mode",
+  "name": "vite-solid-template",
   "version": "0.0.0",
-  "description": "",
-  "license": "MIT",
+  "private": true,
+  "homepage": "https://github.com/riipandi/vite-solid-template",
+  "bugs": {
+    "url": "https://github.com/riipandi/vite-solid-template/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/riipandi/vite-solid-template.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "start": "vite preview --host 0.0.0.0",
     "build": "vite build",
-    "preview": "vite preview",
-    "test": "vitest",
-    "lint": "oxlint src"
+    "cleanup": "pnpm --silent cleanup:dist && pnpm --silent cleanup:deps",
+    "cleanup:dist": "pnpm dlx del-cli dist e2e-result file-routes.d.ts",
+    "cleanup:deps": "pnpm dlx del-cli .{output,wrangler} pnpm-lock.yaml node_modules",
+    "update-deps": "npm-check-updates --configFileName .ncurc.json",
+    "knip": "knip -c .knip.jsonc --reporter markdown --no-exit-code",
+    "e2e-install": "playwright install chromium --with-deps",
+    "e2e-chrome": "playwright test --headed --project Chromium",
+    "e2e-firefox": "playwright test --headed --project Firefox",
+    "e2e-mobile": "playwright test --headed --project 'Mobile Chrome'",
+    "e2e-safari": "playwright test --headed --project Safari",
+    "e2e-report": "playwright show-report e2e-result",
+    "e2e-ui": "playwright test --ui",
+    "e2e": "playwright test",
+    "test:report": "pnpm dlx node-http-server --root .output/tests-results --host 0.0.0.0 --port 8000 --spa --no-cache",
+    "test:coverage": "vitest run --coverage --project unit",
+    "test:ui": "vitest --ui",
+    "test": "vitest --run --project unit",
+    "check": "oxfmt --check && oxlint",
+    "format": "oxfmt --write .",
+    "lint": "oxlint --fix .",
+    "prebuild": "tsc -b",
+    "typecheck": "tsc -b --noEmit"
   },
   "dependencies": {
-    "@kobalte/core": "^0.13.14",
+    "@kobalte/core": "^2.0.0",
     "@solidjs/meta": "^2.0.0",
     "@solidjs/router": "^2.0.1",
-    "@solidjs/web": "^2.0.3",
-    "solid-js": "^2.0.3"
+    "@solidjs/web": "^2.0.4",
+    "solid-js": "^2.0.4"
   },
   "devDependencies": {
-    "@solidjs/diagnostics": "^2.0.3",
-    "@solidjs/start-devtools": "^1.0.0-next.4",
+    "@solidjs/diagnostics": "^2.0.4",
+    "@solidjs/start-devtools": "^1.0.1",
     "@solidjs/testing-library": "^1.0.0-rc.2",
     "@solidjs/vite-plugin": "^3.0.1",
     "@testing-library/jest-dom": "^8.0.0",
-    "@vitest/browser-playwright": "^5.1.1",
+    "@vitest/browser-playwright": "^5.1.2",
     "eslint-plugin-solid": "~0.20.1",
     "filesystem-routing": "0.5.0",
-    "oxlint": "^1.94.0",
+    "knip": "^6.49.0",
+    "npm-check-updates": "^23.1.1",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "playwright": "^1.65.1",
     "typescript": "^7.0.2",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.1"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.25.1",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": ">=24.21.0"
   }
 }
