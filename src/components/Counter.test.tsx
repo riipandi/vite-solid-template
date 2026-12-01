@@ -31,7 +31,8 @@ describe('Counter Component', () => {
     )
     // Correctness gate: nothing fired. Each code maps to its repair in solid-js reactivity-diagnostics skill.
     expectNoDiagnostics(artifact)
-    // Kobalte's primitive and wrapper add reactive forwarding scopes around the text update.
-    expectRerunBudget(artifact, 3)
+    // Kobalte's primitive and wrapper add reactive forwarding scopes around the text update,
+    // and Button resolves its children once through the `children` helper (one memo).
+    expectRerunBudget(artifact, 4)
   })
 })

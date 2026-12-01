@@ -26,7 +26,7 @@ export type ColorMode = 'light' | 'dark'
 /** A hex colour, e.g. `#3A4FD1`. */
 export type Hex = `#${string}`
 
-/** Reshaped colour roles; both modes must define every one of them. */
+/** Colour roles; both modes must define every one of them. */
 export type ColorTokens = {
   background: Record<
     | ColorRole

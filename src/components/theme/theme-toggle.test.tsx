@@ -6,7 +6,6 @@ import { ThemeToggle } from './theme-toggle'
 
 describe('ThemeToggle', () => {
   beforeEach(() => {
-    localStorage.removeItem('theme-preference')
     document.cookie = 'theme-preference=; Max-Age=0; Path=/'
     document.documentElement.dataset.theme = 'light'
     document.documentElement.dataset.themeMode = 'system'
@@ -19,6 +18,8 @@ describe('ThemeToggle', () => {
 
   test('hydrates from the same theme cookie as the server render', () => {
     document.cookie = 'theme-preference=dark; Path=/'
+    /** ThemeScript mirrors the cookie onto <html> before first paint. */
+    document.documentElement.dataset.themeMode = 'dark'
 
     const { getByRole } = render(() => (
       <ThemeProvider>
@@ -41,19 +42,18 @@ describe('ThemeToggle', () => {
 
     fireEvent.click(button)
     flush()
-    expect(localStorage.getItem('theme-preference')).toBe('dark')
     expect(document.cookie).toContain('theme-preference=dark')
     expect(document.documentElement.dataset.theme).toBe('dark')
     expect(button).toHaveAccessibleName('Theme: Dark. Click to switch to Light mode.')
 
     fireEvent.click(button)
     flush()
-    expect(localStorage.getItem('theme-preference')).toBe('light')
+    expect(document.cookie).toContain('theme-preference=light')
     expect(document.documentElement.dataset.theme).toBe('light')
     expect(button).toHaveAccessibleName('Theme: Light. Click to switch to System mode.')
 
     fireEvent.click(button)
     flush()
-    expect(localStorage.getItem('theme-preference')).toBe('system')
+    expect(document.cookie).toContain('theme-preference=system')
   })
 })

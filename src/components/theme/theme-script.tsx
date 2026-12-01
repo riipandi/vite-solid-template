@@ -14,8 +14,7 @@ export function ThemeScript(props: { nonce?: string } = {}) {
       .map((cookie) => cookie.trim())
       .find((cookie) => cookie.startsWith(key + '='))
       ?.slice(key.length + 1)
-    mode = isMode(cookieMode) ? cookieMode : localStorage.getItem(key)
-    if (!isMode(mode)) mode = 'system'
+    if (isMode(cookieMode)) mode = cookieMode
   } catch {}
   const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false
   const root = document.documentElement

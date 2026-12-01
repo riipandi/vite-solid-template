@@ -1,6 +1,6 @@
 import { getRequestEvent } from '@solidjs/web'
 import { createContext, createEffect, createMemo } from 'solid-js'
-import { createSignal, onSettled, useContext } from 'solid-js'
+import { createSignal, onSettled } from 'solid-js'
 import type { Accessor, ParentProps } from 'solid-js'
 
 export type ThemeMode = 'system' | 'light' | 'dark'
@@ -13,7 +13,7 @@ type ThemeContextValue = {
 }
 
 const storageKey = 'theme-preference'
-const ThemeContext = createContext<ThemeContextValue>()
+export const ThemeContext = createContext<ThemeContextValue>()
 
 function isThemeMode(value: string | null | undefined): value is ThemeMode {
   return value === 'system' || value === 'light' || value === 'dark'
@@ -29,37 +29,14 @@ export function getThemeModeFromCookie(cookieHeader: string | null | undefined):
   return isThemeMode(value) ? value : 'system'
 }
 
-function getStoredMode() {
-  if (typeof document === 'undefined') return undefined
-
-  const hasCookie = document.cookie
-    .split(';')
-    .some((cookie) => cookie.trim().startsWith(`${storageKey}=`))
-  if (hasCookie) return getThemeModeFromCookie(document.cookie)
-
-  try {
-    const localMode = window.localStorage.getItem(storageKey)
-    return isThemeMode(localMode) ? localMode : undefined
-  } catch {
-    return undefined
-  }
-}
-
+/** Client: `ThemeScript` sets `data-theme-mode` before first paint. Server: the request cookie. */
 function getInitialMode(initialMode?: ThemeMode): ThemeMode {
   if (initialMode) return initialMode
-
   if (typeof document !== 'undefined') {
-    const hasCookie = document.cookie
-      .split(';')
-      .some((cookie) => cookie.trim().startsWith(`${storageKey}=`))
-    if (hasCookie) return getThemeModeFromCookie(document.cookie)
+    const mode = document.documentElement.dataset.themeMode
+    return isThemeMode(mode) ? mode : 'system'
   }
-
-  if (typeof window === 'undefined') {
-    return getThemeModeFromCookie(getRequestEvent()?.request.headers.get('cookie'))
-  }
-
-  return 'system'
+  return getThemeModeFromCookie(getRequestEvent()?.request.headers.get('cookie'))
 }
 
 export function ThemeProvider(props: ParentProps<{ initialMode?: ThemeMode }>) {
@@ -76,14 +53,8 @@ export function ThemeProvider(props: ParentProps<{ initialMode?: ThemeMode }>) {
 
   function setTheme(nextMode: ThemeMode) {
     setMode(nextMode)
-    try {
-      window.localStorage.setItem(storageKey, nextMode)
-    } catch {}
-
-    if (typeof document !== 'undefined') {
-      const secure = window.location.protocol === 'https:' ? '; Secure' : ''
-      document.cookie = `${storageKey}=${nextMode}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`
-    }
+    const secure = window.location.protocol === 'https:' ? '; Secure' : ''
+    document.cookie = `${storageKey}=${nextMode}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`
   }
 
   onSettled(() => {
@@ -94,11 +65,6 @@ export function ThemeProvider(props: ParentProps<{ initialMode?: ThemeMode }>) {
 
     updateSystemTheme()
     mediaQuery?.addEventListener('change', updateSystemTheme)
-
-    if (!props.initialMode) {
-      const storedMode = getStoredMode()
-      if (storedMode) setMode(storedMode)
-    }
 
     return () => mediaQuery?.removeEventListener('change', updateSystemTheme)
   })
@@ -114,8 +80,4 @@ export function ThemeProvider(props: ParentProps<{ initialMode?: ThemeMode }>) {
   )
 
   return <ThemeContext value={{ mode, theme, setTheme }}>{props.children}</ThemeContext>
-}
-
-export function useTheme() {
-  return useContext(ThemeContext)
 }

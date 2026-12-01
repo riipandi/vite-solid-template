@@ -1,7 +1,7 @@
 import { Button as KButton } from '@kobalte/core/button'
 import { Link as KLink } from '@kobalte/core/link'
 import type { JSX } from '@solidjs/web'
-import { createMemo, omit, Show } from 'solid-js'
+import { children, createMemo, omit, Show } from 'solid-js'
 import type { ComponentProps } from 'solid-js'
 import type { ColorRole, ControlSize } from '#/styles/types.ts'
 import { button, content, icon as iconClass, loader } from './button.css.ts'
@@ -11,8 +11,7 @@ export type ButtonVariant = 'solid' | 'outline' | 'ghost'
 export type ButtonSize = ControlSize
 
 /**
- * Props follow Reshaped's Button (https://www.reshaped.so/docs/components/button).
- * Native attributes (`type`, `aria-label`, `onClick`, …) pass through to the
+ * Visual props (color, variant, size, …) select the style. Native attributes (`type`, `aria-label`, `onClick`, …) pass through to the
  * element, so there is no separate `attributes` prop.
  */
 export type ButtonProps = Omit<ComponentProps<typeof KButton>, 'color'> & {
@@ -62,7 +61,11 @@ export function Button(props: ButtonProps) {
     'disabled'
   )
 
-  const iconOnly = createMemo(() => Boolean((props.icon || props.endIcon) && !props.children))
+  /** Link branch: `type` is a button-only attribute. */
+  const linkRest = omit(rest, 'type')
+  const resolved = children(() => props.children)
+
+  const iconOnly = createMemo(() => Boolean((props.icon || props.endIcon) && !resolved()))
 
   const className = () => [
     button({
@@ -73,9 +76,7 @@ export function Button(props: ButtonProps) {
       rounded: props.rounded,
       fullWidth: props.fullWidth,
       highlighted: props.highlighted,
-      raised: props.raised,
-      disabled: props.disabled,
-      loading: props.loading
+      raised: props.raised
     }),
     props.class
   ]
@@ -91,7 +92,7 @@ export function Button(props: ButtonProps) {
             {props.icon}
           </span>
         </Show>
-        {props.children}
+        {resolved()}
         <Show when={props.endIcon}>
           <span class={iconClass} aria-hidden='true'>
             {props.endIcon}
@@ -117,11 +118,12 @@ export function Button(props: ButtonProps) {
       }
     >
       <KLink
-        {...(rest as ComponentProps<typeof KLink>)}
+        {...linkRest}
         href={props.href}
         class={className()}
         disabled={props.disabled || props.loading}
         data-loading={props.loading ? '' : undefined}
+        aria-busy={props.loading ? 'true' : undefined}
       >
         {body()}
       </KLink>

@@ -1,19 +1,19 @@
+import { useContext } from 'solid-js'
 import { Button as BaseButton } from '#/components/core/button'
-import { useTheme } from './theme-provider'
+import { ThemeContext } from './theme-provider'
+import type { ThemeMode } from './theme-provider'
 import * as styles from './theme.css.ts'
 
 function capitalize(value: string) {
   return value.charAt(0).toUpperCase() + value.slice(1)
 }
 
-export function ThemeToggle() {
-  const { mode, setTheme } = useTheme()
+function nextMode(mode: ThemeMode): ThemeMode {
+  return mode === 'system' ? 'dark' : mode === 'dark' ? 'light' : 'system'
+}
 
-  function cycleTheme() {
-    const currentMode = mode()
-    const nextMode = currentMode === 'system' ? 'dark' : currentMode === 'dark' ? 'light' : 'system'
-    setTheme(nextMode)
-  }
+export function ThemeToggle() {
+  const { mode, setTheme } = useContext(ThemeContext)
 
   return (
     <BaseButton
@@ -33,9 +33,9 @@ export function ThemeToggle() {
           </svg>
         )
       }
-      aria-label={`Theme: ${capitalize(mode())}. Click to switch to ${capitalize(mode() === 'system' ? 'dark' : mode() === 'dark' ? 'light' : 'system')} mode.`}
+      aria-label={`Theme: ${capitalize(mode())}. Click to switch to ${capitalize(nextMode(mode()))} mode.`}
       title={`Theme: ${capitalize(mode())}`}
-      onClick={cycleTheme}
+      onClick={() => setTheme(nextMode(mode()))}
     />
   )
 }

@@ -10,7 +10,7 @@ import type { ControlSize } from './types.ts'
 
 /* Controls ---------------------------------------------------------------- */
 
-/** Keyboard focus ring, as in Reshaped's Actionable. */
+/** Keyboard focus ring for links and controls. */
 export const focusRing = {
   outline: `${stroke.focus} solid ${colors.border.primary}`,
   outlineOffset: stroke.focus
@@ -30,7 +30,7 @@ export const glyphSize: Record<ControlSize, number> = {
 /* Layout atoms ------------------------------------------------------------ */
 
 /**
- * Layout atoms behind the `View` component (Reshaped's View props). Values are
+ * Layout atoms behind the `View` component's layout props. Values are
  * token keys: units are `x4`, colours are `neutralFaded`, `elevationBase`.
  * Prefer `<View>` over calling `sprinkles()` directly, and keep them on layout
  * elements rather than on the root of another component.
@@ -78,10 +78,18 @@ const backgroundColor = Object.fromEntries(
   Object.entries(fills).map(([key, value]) => [key, { backgroundColor: value, color: onFill[key] }])
 ) as Record<keyof typeof fills, { backgroundColor: string; color?: string }>
 
+/** A border colour token also draws a 1px solid border on all sides. */
+const borderColor = Object.fromEntries(
+  Object.entries(border).map(([key, value]) => [
+    key,
+    { borderColor: value, borderWidth: stroke.thin, borderStyle: 'solid' }
+  ])
+) as Record<keyof typeof border, { borderColor: string; borderWidth: string; borderStyle: 'solid' }>
+
 const surface = defineProperties({
   properties: {
     backgroundColor,
-    borderColor: border,
+    borderColor,
     color: foreground,
     boxShadow: shadow
   }

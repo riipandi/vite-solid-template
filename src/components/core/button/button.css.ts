@@ -1,3 +1,4 @@
+import { componentStateStyles } from '@kobalte/vanilla-extract'
 import { createVar, globalStyle, keyframes, style } from '@vanilla-extract/css'
 import { type RecipeVariants, recipe } from '@vanilla-extract/recipes'
 import { colors, shadow } from '#/styles/colors.css.ts'
@@ -6,9 +7,13 @@ import type { ColorRole } from '#/styles/types.ts'
 import { focusRing, glyphSize } from '#/styles/utils.css.ts'
 
 /**
- * Button styles following Reshaped's Button: `variant` × `color` set the
+ * Button styles: `variant` × `color` set the
  * colour variables, `size` sets spacing and type, and the flags (raised,
- * rounded, fullWidth, highlighted, disabled, loading, iconOnly) adjust them.
+ * rounded, fullWidth, highlighted, iconOnly) adjust them.
+ *
+ * State follows Kobalte's data attributes, not props: `[data-disabled]` (set
+ * by Kobalte, styled with `componentStateStyles`) and `[data-loading]` (set by
+ * Button). A loading button is disabled for Kobalte but keeps its colours.
  */
 
 const { background, border, foreground, onBackground } = colors
@@ -25,12 +30,13 @@ const cornerRadius = createVar()
 const iconSize = createVar()
 const minSize = `calc(${lineHeight} + ${paddingBlock} * 2)`
 
-const hover = '&:hover:not([data-loading])'
+const hover = '&:hover:not([data-disabled])'
+const loading = '&[data-loading]'
 const mix = (color: string, percent: number) => {
   return `color-mix(in srgb, ${color} ${percent}%, transparent)`
 }
 
-export const buttonColors = [
+const buttonColors = [
   'neutral',
   'primary',
   'critical',
@@ -40,7 +46,7 @@ export const buttonColors = [
   'inherit'
 ] as const
 
-export const variants = ['solid', 'outline', 'ghost'] as const
+const variants = ['solid', 'outline', 'ghost'] as const
 
 type Color = (typeof buttonColors)[number]
 type Variant = (typeof variants)[number]
@@ -143,51 +149,70 @@ const sizes = {
   }
 } as const
 
+/** Outline and ghost buttons stay transparent when disabled. */
+const transparentWhenDisabled = componentStateStyles({
+  disabled: { vars: { [backgroundColor]: 'transparent', [highlightColor]: 'transparent' } }
+})
+
 export const button = recipe({
-  base: {
-    position: 'relative',
-    isolation: 'isolate',
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap,
-    boxSizing: 'border-box',
-    minHeight: minSize,
-    minWidth: minSize,
-    paddingBlock,
-    paddingInline,
-    border: 'none',
-    borderRadius: cornerRadius,
-    outline: 'none',
-    backgroundColor,
-    color: textColor,
-    textAlign: 'initial',
-    textDecoration: 'none',
-    userSelect: 'none',
-    WebkitTapHighlightColor: 'transparent',
-    cursor: 'pointer',
-    transitionProperty: 'background-color, box-shadow, color, transform, opacity',
-    transitionDuration: duration.fast,
-    transitionTimingFunction: easing.standard,
-    selectors: {
-      '&:focus-visible': focusRing,
-      '&:active:not([data-loading])': { transform: 'scale(0.985) translateZ(0)' }
-    },
-    '@media': {
-      '(hover: hover) and (pointer: fine)': {
-        selectors: { [hover]: { backgroundColor: highlightColor } }
+  base: [
+    {
+      position: 'relative',
+      isolation: 'isolate',
+      display: 'inline-flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap,
+      boxSizing: 'border-box',
+      minHeight: minSize,
+      minWidth: minSize,
+      paddingBlock,
+      paddingInline,
+      border: 'none',
+      borderRadius: cornerRadius,
+      outline: 'none',
+      backgroundColor,
+      color: textColor,
+      textAlign: 'initial',
+      textDecoration: 'none',
+      userSelect: 'none',
+      WebkitTapHighlightColor: 'transparent',
+      cursor: 'pointer',
+      transitionProperty: 'background-color, box-shadow, color, transform',
+      transitionDuration: duration.fast,
+      transitionTimingFunction: easing.standard,
+      selectors: {
+        '&:focus-visible': focusRing,
+        '&:active:not([data-disabled])': { transform: 'scale(0.985) translateZ(0)' }
+      },
+      '@media': {
+        '(hover: hover) and (pointer: fine)': {
+          selectors: { [hover]: { backgroundColor: highlightColor } }
+        }
       }
-    }
-  },
+    },
+    componentStateStyles({
+      disabled: {
+        cursor: 'not-allowed',
+        vars: {
+          [backgroundColor]: background.disabled,
+          [highlightColor]: background.disabled,
+          [textColor]: foreground.disabled,
+          [borderColor]: border.disabled
+        }
+      }
+    }),
+    { selectors: { [loading]: { cursor: 'default' } } }
+  ],
 
   variants: {
     variant: {
       solid: {},
-      outline: {
-        boxShadow: `inset 0 0 0 1px ${borderColor}`,
-        vars: { [borderColor]: border.neutral }
-      },
-      ghost: {}
+      outline: [
+        { boxShadow: `inset 0 0 0 1px ${borderColor}`, vars: { [borderColor]: border.neutral } },
+        transparentWhenDisabled
+      ],
+      ghost: transparentWhenDisabled
     },
     color: Object.fromEntries(buttonColors.map((color) => [color, {}])) as Record<Color, object>,
     size: {
@@ -210,12 +235,6 @@ export const button = recipe({
     },
     raised: {
       true: {}
-    },
-    disabled: {
-      true: { cursor: 'not-allowed' }
-    },
-    loading: {
-      true: { cursor: 'default' }
     }
   },
 
@@ -223,7 +242,11 @@ export const button = recipe({
     ...variants.flatMap((variant) =>
       buttonColors.map((color) => ({
         variants: { variant, color },
-        style: { vars: colorVars(variant, color) }
+        style: {
+          vars: colorVars(variant, color),
+          /** Loading is disabled for Kobalte but keeps the enabled colours. */
+          selectors: { [loading]: { vars: colorVars(variant, color) } }
+        }
       }))
     ),
     /** Raised: shadow on solid and outline buttons, never on ghost or media. */
@@ -244,26 +267,7 @@ export const button = recipe({
             })
           }
         }))
-    ),
-    /** Disabled colours come after the colour pairs so they win. */
-    {
-      variants: { disabled: true as const },
-      style: {
-        vars: {
-          [backgroundColor]: background.disabled,
-          [highlightColor]: background.disabled,
-          [textColor]: foreground.disabled,
-          [borderColor]: border.disabled
-        }
-      }
-    },
-    /** Disabled outline and ghost buttons stay transparent. */
-    ...(['outline', 'ghost'] as const).map((variant) => ({
-      variants: { variant, disabled: true as const },
-      style: {
-        vars: { [backgroundColor]: 'transparent', [highlightColor]: 'transparent' }
-      }
-    }))
+    )
   ],
 
   defaultVariants: {
@@ -274,9 +278,7 @@ export const button = recipe({
     rounded: false,
     fullWidth: false,
     highlighted: false,
-    raised: false,
-    disabled: false,
-    loading: false
+    raised: false
   }
 })
 

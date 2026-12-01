@@ -4,7 +4,6 @@ import { omit } from 'solid-js'
 import { unit } from '#/styles/tokens.css.ts'
 import type { Responsive } from '#/styles/types.ts'
 import { type Sprinkles, sprinkles } from '#/styles/utils.css.ts'
-import { bordered } from './view.css.ts'
 
 type Direction = 'row' | 'column' | 'row-reverse' | 'column-reverse'
 type Align = 'start' | 'center' | 'end' | 'stretch' | 'baseline'
@@ -12,13 +11,14 @@ type Justify = 'start' | 'center' | 'end' | 'space-between'
 type Size = string | number
 
 /**
- * Props follow Reshaped's View (https://www.reshaped.so/docs/components/view).
- * Units are base-unit multipliers: `gap={4}` is 16px. Solid conventions apply
+ * Layout container. Units are base-unit multipliers: `gap={4}` is 16px. Solid conventions apply
  * for the rest: `class`, `style`, `children` and native attributes pass
  * through, and `as` picks the element.
  */
-export type ViewProps = Omit<JSX.HTMLAttributes<HTMLElement>, 'color'> & {
+export type ViewProps = Omit<JSX.HTMLAttributes<HTMLElement>, 'color' | 'style'> & {
   as?: ValidComponent
+  /** Object form only, so it can merge with the size props. */
+  style?: JSX.CSSProperties
   /** Flex direction. Passing direction, gap, align or justify makes the View a flex column. */
   direction?: Responsive<Direction>
   /** Gap between children in units. */
@@ -51,7 +51,8 @@ export type ViewProps = Omit<JSX.HTMLAttributes<HTMLElement>, 'color'> & {
 }
 
 /** `4` → `x4`, `0.5` → `x0_5`, `0` → `x0`. */
-const toUnit = (value: number) => `x${String(value).replace('.', '_')}`
+type Unit = Exclude<NonNullable<Sprinkles['gap']>, readonly unknown[] | object>
+const toUnit = (value: number) => `x${String(value).replace('.', '_')}` as Unit
 
 function mapResponsive<T, R>(value: Responsive<T> | undefined, map: (value: T) => R) {
   if (value === undefined) return undefined
@@ -130,7 +131,7 @@ export function View(props: ViewProps) {
       backgroundColor: props.backgroundColor,
       borderColor: props.borderColor,
       boxShadow: props.shadow
-    } as Sprinkles
+    }
   }
 
   const style = (): JSX.CSSProperties => ({
@@ -140,14 +141,8 @@ export function View(props: ViewProps) {
     'max-width': size(props.maxWidth),
     'min-height': size(props.minHeight),
     'max-height': size(props.maxHeight),
-    ...(typeof props.style === 'object' ? props.style : {})
+    ...props.style
   })
 
-  return (
-    <Element
-      {...rest}
-      class={[sprinkles(atoms()), props.borderColor && bordered, props.class]}
-      style={style()}
-    />
-  )
+  return <Element {...rest} class={[sprinkles(atoms()), props.class]} style={style()} />
 }

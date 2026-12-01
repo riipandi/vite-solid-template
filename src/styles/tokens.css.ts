@@ -1,5 +1,5 @@
 /**
- * Design tokens that are the same in light and dark mode, Reshaped structure:
+ * Design tokens that are the same in light and dark mode:
  * layers, units, radius, stroke, fonts and text styles, motion, z-index and
  * viewports. Colours and shadows live in colors.css.ts.
  *
@@ -14,7 +14,7 @@ import type { TextSize, TextStyle, TitleLevel } from './types.ts'
 /* Layers ------------------------------------------------------------------ */
 
 /**
- * Cascade layers for global CSS only, like Reshaped's `rs.reset`:
+ * Cascade layers for global CSS only:
  * reset → theme → base. Component, element and page styles stay unlayered, so
  * they win over resets and base element styles. Declared here because every
  * stylesheet imports this file first.
@@ -82,14 +82,12 @@ export const fontWeight = defineVars('font-weight', {
 /* Text styles ------------------------------------------------------------- */
 
 /**
- * Text styles. Names follow the design system (title, label, paragraph);
- * values follow Reshaped's font tokens:
- *   title.h1–h6   Reshaped featured-1–6 (title family, semibold)
- *   paragraph.*   Reshaped body-1–2 and caption-1–2 (regular), plus `large`
- *                 with featured-6 metrics
- *   label.*       Same sizes as paragraph in medium weight, as Reshaped uses
- *                 for buttons and other controls
- * Letter spacing stays `normal`, as in Reshaped.
+ * Text styles:
+ *   title.h1–h6   Headings (title family, semibold)
+ *   paragraph.*   Running text (body family, regular)
+ *   label.*       UI text: same sizes as paragraph in medium weight, for
+ *                 buttons and other controls
+ * Letter spacing stays `normal`.
  */
 
 const style = (
@@ -106,15 +104,15 @@ const style = (
 })
 
 const text = (weight: keyof typeof fontWeight): Record<TextSize, TextStyle> => ({
-  /** caption-2: 10/12 */
+  /** 10/12 */
   xxsmall: style('body', weight, '0.625rem', '0.75rem'),
-  /** caption-1: 12/16 */
+  /** 12/16 */
   xsmall: style('body', weight, '0.75rem', '1rem'),
-  /** body-2: 14/20 */
+  /** 14/20 */
   small: style('body', weight, '0.875rem', '1.25rem'),
-  /** body-1: 16/24 */
+  /** 16/24 */
   medium: style('body', weight, '1rem', '1.5rem'),
-  /** featured-6 metrics: 18/24 */
+  /** 18/24 */
   large: style('body', weight, '1.125rem', '1.5rem')
 })
 

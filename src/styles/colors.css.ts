@@ -1,5 +1,5 @@
 /**
- * Colour and shadow tokens, Reshaped structure. Light values are the
+ * Colour and shadow tokens. Light values are the
  * defaults on `:root`; dark mode overrides the same variables, so components
  * never branch on the colour scheme. Both modes are typed with the same shape,
  * so a token missing in one of them fails typecheck.

@@ -5,7 +5,11 @@ import { baseLayer, fontFamily, typography } from '#/styles/tokens.css.ts'
 globalStyle('html', {
   '@layer': {
     [baseLayer]: {
-      scrollBehavior: 'smooth'
+      '@media': {
+        '(prefers-reduced-motion: no-preference)': {
+          scrollBehavior: 'smooth'
+        }
+      }
     }
   }
 })
@@ -16,8 +20,6 @@ globalStyle('body', {
       backgroundColor: colors.background.page,
       color: colors.foreground.neutral,
       minHeight: '100vh',
-      fontStyle: 'normal',
-      padding: 0,
       ...typography.paragraph.medium
     }
   }

@@ -1,45 +1,51 @@
 # Design System
 
-The structure follows [Reshaped](https://reshaped.so): colour tokens named by
-role, and theme tokens for unit, radius, stroke, typography, shadow, motion,
-viewport and z-index.
+This document defines the colours, spacing, type, shadows and motion that
+every screen and component is built from, and the rules for using them.
+Designers and developers share it, so a name used here means the same value
+in a design file and in the interface.
 
-## Guide
+Every value is a token, a named value such as `background/page` or `unit/x4`.
+Choose a token by the job it does: secondary text uses
+`foreground/neutral-faded` whatever grey that resolves to. Components use
+tokens only, never raw hex values, so changing a token changes every screen
+that uses it.
 
-- **Colour tokens** name every colour by its role and hold a hex value for
-  light and dark mode. There is no separate palette layer.
-- **Theme tokens** (unit, radius, stroke, typography, motion, viewport,
-  z-index) are the same in both modes. Shadows change with the mode, like
-  colours.
-- **Components** use tokens only, never raw hex values.
+The system has a light and a dark mode. Colour and shadow tokens hold one
+value per mode; every other token has a single value. There is no separate
+palette layer: each colour token holds its hex values directly.
 
-### Naming
+## Naming
 
-Size scales use `xxsmall`, `xsmall`, `small`, `medium`, `large`, `xlarge`,
-`xxlarge`, lowercase without hyphens. Spacing uses Reshaped units: `x1` is one
-4px unit, `x4` is 16px.
+Token names are lowercase and read from general to specific, e.g.
+`background/primary-faded`. Size scales use `xxsmall`, `xsmall`, `small`,
+`medium`, `large`, `xlarge` and `xxlarge`, without hyphens. Spacing uses
+units: `x1` is one 4px unit, `x4` is 16px.
 
 ## Colour
 
-Every colour is named by its role. Hues: `neutral`, `primary`, `critical`,
-`warning`, `positive`.
-Each hue has the same set of variants:
+Colours are named by role, so a screen keeps its meaning when a value or the
+mode changes. There are five roles: `neutral` for everyday interface,
+`primary` for the main action, and `critical`, `warning` and `positive` for
+status. Each role has the same set of variants:
 
-| Variant                              | Use                                          |
-| ------------------------------------ | -------------------------------------------- |
-| `background/<hue>`                   | Solid fill, e.g. a primary button            |
-| `background/<hue>-faded`             | Subtle tinted fill, e.g. a badge or alert    |
-| `background/<hue>-highlighted`       | Hover and pressed state of the solid fill    |
-| `background/<hue>-highlighted-faded` | Hover and pressed state of the faded fill    |
-| `border/<hue>`                       | Border on the solid fill or a strong outline |
-| `border/<hue>-faded`                 | Border on the faded fill                     |
-| `foreground/<hue>`                   | Coloured text and icons on the page          |
-| `on-background/<hue>`                | Text and icons on the solid fill             |
+| Variant                               | Use                                          |
+| ------------------------------------- | -------------------------------------------- |
+| `background/<role>`                   | Solid fill, e.g. a primary button            |
+| `background/<role>-faded`             | Subtle tinted fill, e.g. a badge or alert    |
+| `background/<role>-highlighted`       | Hover and pressed state of the solid fill    |
+| `background/<role>-highlighted-faded` | Hover and pressed state of the faded fill    |
+| `border/<role>`                       | Border on the solid fill or a strong outline |
+| `border/<role>-faded`                 | Border on the faded fill                     |
+| `foreground/<role>`                   | Coloured text and icons on the page          |
+| `on-background/<role>`                | Text and icons on the solid fill             |
 
 ### background
 
-Fills. `page` is the canvas; `elevation-base`, `elevation-raised` and
-`elevation-overlay` are cards, popovers and modals.
+Fills for surfaces and controls. `page` is the canvas behind everything.
+`elevation-base`, `elevation-raised` and `elevation-overlay` are cards,
+popovers and modals, from lowest to highest. `disabled` fills a control that
+cannot be used.
 
 | Token                                   | Light     | Dark      |
 | --------------------------------------- | --------- | --------- |
@@ -73,7 +79,8 @@ Fills. `page` is the canvas; `elevation-base`, `elevation-raised` and
 
 ### border
 
-Borders and dividers.
+Borders, dividers and outlines. `neutral-faded` is the divider colour, and
+`neutral` is the stronger edge of outlined controls.
 
 | Token                   | Light     | Dark      |
 | ----------------------- | --------- | --------- |
@@ -91,7 +98,9 @@ Borders and dividers.
 
 ### foreground
 
-Text and icons on the page. `neutral-faded` is secondary text.
+Text and icons on the page and on faded fills. `neutral` is body text,
+`neutral-faded` is secondary text, and the coloured roles mark links and
+status.
 
 | Token                      | Light     | Dark      |
 | -------------------------- | --------- | --------- |
@@ -105,7 +114,9 @@ Text and icons on the page. `neutral-faded` is secondary text.
 
 ### on-background
 
-Text and icons on a solid `background/<hue>` fill.
+Text and icons on a solid `background/<role>` fill. Each value keeps
+contrast on its fill: white on the darker fills, near-black on the lighter
+ones.
 
 | Token                    | Light     | Dark      |
 | ------------------------ | --------- | --------- |
@@ -118,6 +129,8 @@ Text and icons on a solid `background/<hue>` fill.
 
 ### Brand, white and black
 
+Fixed colours outside the roles, with the same value in both modes.
+
 | Token   | Light     | Dark      | Use                                      |
 | ------- | --------- | --------- | ---------------------------------------- |
 | `brand` | `#E2664B` | `#E2664B` | Brand identity (logo, marketing accents) |
@@ -126,7 +139,8 @@ Text and icons on a solid `background/<hue>` fill.
 
 ## Unit
 
-Spacing and sizing use a 4px base unit.
+Spacing and sizing use a 4px base unit, so gaps, padding and control
+heights share one grid. `x0_5` and `x1_5` are half steps.
 
 | Token       | Value |
 | ----------- | ----- |
@@ -145,6 +159,9 @@ Spacing and sizing use a 4px base unit.
 
 ## Radius
 
+Corner rounding. Buttons use `small` at the small size and `medium` at the
+others. `circular` rounds a pill or an avatar fully.
+
 | Token             | Value  |
 | ----------------- | ------ |
 | `radius/small`    | 4px    |
@@ -154,6 +171,8 @@ Spacing and sizing use a 4px base unit.
 
 ## Stroke
 
+Line widths for edges and the focus outline.
+
 | Token          | Value | Use                                |
 | -------------- | ----- | ---------------------------------- |
 | `stroke/thin`  | 1px   | Borders and rings                  |
@@ -161,7 +180,8 @@ Spacing and sizing use a 4px base unit.
 
 ## Icon size
 
-Icons beside a label follow the control size.
+An icon beside a label takes its size from the control, so it scales with
+the text.
 
 | Control size | Icon |
 | ------------ | ---- |
@@ -172,9 +192,12 @@ Icons beside a label follow the control size.
 
 ## Typography
 
-Geom only; companies can't change the font. Code uses JetBrains Mono.
+Geom sets all interface text and JetBrains Mono sets code. Text takes one of the title,
+label or paragraph styles below instead of a free size.
 
 ### Font family
+
+`title` and `body` are separate tokens, so headings can take a different family without touching body text.
 
 | Token                   | Value                                                            |
 | ----------------------- | ---------------------------------------------------------------- |
@@ -183,6 +206,8 @@ Geom only; companies can't change the font. Code uses JetBrains Mono.
 | `font-family/monospace` | 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace |
 
 ### Font weight
+
+The text styles use `regular`, `medium` and `semibold`.
 
 | Token                   | Value |
 | ----------------------- | ----- |
@@ -195,47 +220,46 @@ Geom only; companies can't change the font. Code uses JetBrains Mono.
 
 ### Text styles
 
-Names follow this design system; sizes, line heights and weights follow
-Reshaped. Values are weight and size/line-height in px. Letter spacing is
-`normal` for every style.
+A style fixes weight, size and line height together. A spec reads as weight,
+then size/line-height in px. Letter spacing is `normal` in every style.
 
 #### Title
 
-Headings, from Reshaped's featured styles.
+Headings, from page titles (`h1`) down to small section headings (`h6`).
 
-| Style      | Spec           | Reshaped   |
-| ---------- | -------------- | ---------- |
-| `title/h1` | Semibold 40/44 | featured-1 |
-| `title/h2` | Semibold 32/36 | featured-2 |
-| `title/h3` | Semibold 28/32 | featured-3 |
-| `title/h4` | Semibold 24/32 | featured-4 |
-| `title/h5` | Semibold 20/28 | featured-5 |
-| `title/h6` | Semibold 18/24 | featured-6 |
+| Style      | Spec           |
+| ---------- | -------------- |
+| `title/h1` | Semibold 40/44 |
+| `title/h2` | Semibold 32/36 |
+| `title/h3` | Semibold 28/32 |
+| `title/h4` | Semibold 24/32 |
+| `title/h5` | Semibold 20/28 |
+| `title/h6` | Semibold 18/24 |
 
 #### Label
 
-UI text: buttons, inputs, navigation, tags. Same sizes as Paragraph in medium
-weight.
+Short, single-line UI text: buttons, inputs, navigation and tags. Same sizes
+as Paragraph in medium weight.
 
-| Style           | Spec         | Reshaped           |
-| --------------- | ------------ | ------------------ |
-| `label/xxsmall` | Medium 10/12 | caption-2          |
-| `label/xsmall`  | Medium 12/16 | caption-1          |
-| `label/small`   | Medium 14/20 | body-2             |
-| `label/medium`  | Medium 16/24 | body-1             |
-| `label/large`   | Medium 18/24 | featured-6 metrics |
+| Style           | Spec         |
+| --------------- | ------------ |
+| `label/xxsmall` | Medium 10/12 |
+| `label/xsmall`  | Medium 12/16 |
+| `label/small`   | Medium 14/20 |
+| `label/medium`  | Medium 16/24 |
+| `label/large`   | Medium 18/24 |
 
 #### Paragraph
 
-Running text.
+Running text that wraps over several lines. `medium` is the page body size.
 
-| Style               | Spec          | Reshaped           |
-| ------------------- | ------------- | ------------------ |
-| `paragraph/xxsmall` | Regular 10/12 | caption-2          |
-| `paragraph/xsmall`  | Regular 12/16 | caption-1          |
-| `paragraph/small`   | Regular 14/20 | body-2             |
-| `paragraph/medium`  | Regular 16/24 | body-1             |
-| `paragraph/large`   | Regular 18/24 | featured-6 metrics |
+| Style               | Spec          |
+| ------------------- | ------------- |
+| `paragraph/xxsmall` | Regular 10/12 |
+| `paragraph/xsmall`  | Regular 12/16 |
+| `paragraph/small`   | Regular 14/20 |
+| `paragraph/medium`  | Regular 16/24 |
+| `paragraph/large`   | Regular 18/24 |
 
 ## Shadow
 
@@ -255,6 +279,9 @@ edge.
 
 ## Motion
 
+Durations and easing curves for transitions. Hover and press transitions
+use `duration/fast` with `easing/standard`.
+
 | Token               | Value                      | Use                             |
 | ------------------- | -------------------------- | ------------------------------- |
 | `duration/rapid`    | 100ms                      |                                 |
@@ -267,6 +294,10 @@ edge.
 
 ## Viewport
 
+Breakpoints for responsive layout. Styles are written mobile first: the
+`small` layout is the default, and each larger viewport overrides it from
+its minimum width.
+
 | Token             | Min width |
 | ----------------- | --------- |
 | `viewport/small`  | 0         |
@@ -276,6 +307,9 @@ edge.
 
 ## Z-index
 
+Stacking order for overlapping layers. Name the layer instead of writing a
+number, so overlaps stay in a known order.
+
 | Token              | Value |
 | ------------------ | ----- |
 | `z-index/relative` | 10    |
@@ -284,11 +318,8 @@ edge.
 
 ## Rules
 
-What every screen follows.
-
 ### Colour
 
-- Components use colour tokens, never raw hex values.
 - Primary appears only on primary actions, links, selection and the focus ring.
 - The focus ring is a `stroke/focus` (1.5px) `border/primary` outline with a
   `stroke/focus` offset.
@@ -298,8 +329,8 @@ What every screen follows.
 ### Contrast
 
 - Text 4.5:1; icons and borders 3:1 (WCAG 2.2 AA).
-- Text on a solid fill uses `on-background/<hue>`; coloured text on the page uses
-  `foreground/<hue>`.
+- Text on a solid fill uses `on-background/<role>`. Coloured text on the
+  page uses `foreground/<role>`.
 - Status never relies on colour alone: always add an icon or a label.
 
 ### Elevation
@@ -319,3 +350,8 @@ What every screen follows.
 - Names are lowercase with hyphens: `search-field`, `task-card`.
 - Icons keep their library name: `lucide/search`.
 - Frames without a shadow never clip content.
+
+## Attribution
+
+The token structure, colour roles, units, text style metrics, shadows and
+component APIs are based on [Reshaped](https://reshaped.so).

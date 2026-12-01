@@ -11,7 +11,7 @@ describe('Button Component', () => {
     expect(button).toHaveAttribute('data-disabled')
   })
 
-  test('applies Reshaped props without forwarding them as attributes', () => {
+  test('applies visual props without forwarding them as attributes', () => {
     const { getByRole } = render(() => (
       <Button variant='outline' color='primary' size='large' rounded raised fullWidth>
         Cancel
@@ -50,5 +50,26 @@ describe('Button Component', () => {
     const { getByRole } = render(() => <Button href='/docs'>Docs</Button>)
 
     expect(getByRole('link', { name: 'Docs' })).toHaveAttribute('href', '/docs')
+  })
+
+  test('styles disabled from Kobalte state, but keeps colours while loading', () => {
+    const { getByRole } = render(() => (
+      <>
+        <Button color='primary'>Enabled</Button>
+        <Button color='primary' disabled>
+          Disabled
+        </Button>
+        <Button color='primary' loading loadingAriaLabel='Saving'>
+          Loading
+        </Button>
+      </>
+    ))
+    const background = (name: string | RegExp) =>
+      getComputedStyle(getByRole('button', { name })).backgroundColor
+
+    expect(background('Disabled')).not.toBe(background('Enabled'))
+    expect(
+      getComputedStyle(getByRole('status', { name: 'Saving' }).parentElement!).backgroundColor
+    ).toBe(background('Enabled'))
   })
 })
