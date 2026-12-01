@@ -80,6 +80,9 @@ The page uses the page background. Cards use the base elevation; popovers and me
 - **Alert.** A faded message box in five colours with a glyph, a title, actions, an inline layout, and a bleed that squares it off.
 - **Progress.** A bar in five colours plus media, two sizes, with an indeterminate state.
 - **Resizable.** Panels in a row or a column with draggable handles; the handle line is thin and always visible, or wider and shown only on hover, focus, or drag.
+- **Text field.** An outline, faded, or headless box in four sizes that is as tall as a Button of the same size, with a label, a description, and an error message; start and end glyphs, slots, and text affixes; a critical border when invalid. The multiline form is a three-row text area that can grow with its text.
+- **OTP field.** One square cell per character, as tall as a Button of its size, over a single transparent input that takes typing and paste; digits, letters, or both; the active cell and a blinking caret in primary.
+- **File field.** A dashed drop zone that turns primary while a file is dragged over it, an outline Button to choose files, an inline form with no box, and a list of the chosen files with size and a remove button.
 - **Theme toggle.** A ghost icon button that cycles system, dark, and light mode.
 
 Components built on Kobalte take their keyboard, focus, and ARIA behaviour from it; their look follows the Reshaped component of the same role.

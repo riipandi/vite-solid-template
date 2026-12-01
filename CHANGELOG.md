@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Icon, a component that sizes, colours, and labels a glyph, with [Keyline Icons](https://keylineicons.com) compiled to Solid components at build time by `unplugin-icons`.
 - Shared recipes for form control boxes, field labels and messages, raised and overlay panels (with an inverted variant), and menu rows, shown in Storybook under Styles.
 - Divider, Skeleton, Badge, Link, Image, Avatar, Card, Alert, Progress, and Resizable on their Kobalte primitives, with Reshaped's looks, tests, and Storybook stories.
+- TextField (with a multiline text area), OtpField, and FileField on Kobalte, with label, description, and error message parts, glyphs, slots and affixes, and a drop zone with a list of chosen files. A field and a Button of one size are one height.
 - Agent workflow: `AGENTS.md`, agent docs and skills in `.agents/`, and Claude Code settings and project agents in `.claude/`.
 
 ### Changed

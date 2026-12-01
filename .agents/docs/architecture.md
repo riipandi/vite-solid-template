@@ -167,7 +167,7 @@ Alternatives considered:
 
 Context: Reshaped's text field, select, and combobox share one box; its form controls share one label, description, and error message; its popover, card, dialog, and tooltip share one panel; its menus and pickers share one row. Building each inside its first consumer would move the code when the second one arrives. A tooltip also needs a panel in the other colour mode, but dark tokens are assigned only to `:root[data-theme="dark"]` and to `:root:not([data-theme])` under the OS preference, so a subtree cannot flip by attribute.
 
-Decision: four recipes in `src/styles/utils.css.ts` before any component that wears them (`styling.md`, "Shared recipes"). The inverted `surface` variant re-assigns the colour contract with `assignVars(colors, colorValues[opposite])` and three selectors (dark values by default; light values under `:root[data-theme="dark"]` and under `:root:not([data-theme])` with `prefers-color-scheme: dark`). The shadow keeps the page mode's value. Keyboard focus is `:focus-visible`, not a data attribute: Kobalte sets no `data-focus-visible` and `componentStateStyles` has no such key. A highlighted critical menu row uses `background.criticalFaded`, because the critical foreground is 3.6:1 on Reshaped's neutral highlight.
+Decision: four recipes in `src/styles/utils.css.ts` before any component that wears them (`styling.md`, "Shared recipes"). The inverted `surface` variant re-assigns the colour contract with `assignVars(colors, colorValues[opposite])` and three selectors (dark values by default; light values under `:root[data-theme="dark"]` and under `:root:not([data-theme])` with `prefers-color-scheme: dark`). The shadow keeps the page mode's value. Keyboard focus is `:focus-visible`, not a data attribute: Kobalte sets no `data-focus-visible` and `componentStateStyles` has no such key. A highlighted critical menu row uses `background.criticalFaded`, so the row reads as destructive (the critical foreground was 3.6:1 on the neutral highlight in the first palette; the Slate palette lifted it to 5.7:1 in light mode, and the tint stays by the owner's choice).
 
 Consequences:
 
@@ -195,3 +195,19 @@ Alternatives considered:
 
 - Hand-built Card on an Actionable look: rejected, Kobalte has a Card primitive.
 - Kobalte's Image for the plain `Image`: rejected, it renders no `<img>` until the picture has loaded, so it cannot keep a box or a server-rendered picture.
+
+### Text inputs keep Kobalte's anatomy and share size and variant through a context
+
+Context: Reshaped's TextField is one box with an optional label from a separate FormControl; Kobalte's TextField, OTPField, and FileField are anatomies of root, label, input, description, and error message, and the OTP field and file field have defects in their form wiring.
+
+Decision: the root takes `size` (and `variant`) and shares them with its parts, so the label, description, error message, and box agree; the part that holds the input draws the shared `control` box and takes the glyphs, slots, and affixes. Where Kobalte's wiring is wrong the wrapper fixes it locally (`plan-00002`, D20 and D21) and the defect is filed (`issues/issue-00002-kobalte-form-parts.md`).
+
+Consequences:
+
+- (positive) A field, an OTP cell, and a Button of one size are one height, checked in each component's test; label and error styles come from one `field` recipe.
+- (negative) The OTP and file field carry small workarounds that go when Kobalte fixes the ids; `TextField.Input` has two layers (the box and the `<input>`), so `class` styles the box.
+
+Alternatives considered:
+
+- A one-piece TextField with a `label` prop: rejected, it hides Kobalte's parts and their ARIA wiring.
+- A separate `TextArea` root: rejected, Kobalte's root already serves both inputs.

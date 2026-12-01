@@ -289,9 +289,9 @@ export type SurfaceVariants = NonNullable<RecipeVariants<typeof surface>>
  * combobox items. State comes from Kobalte's data attributes: `[data-highlighted]`
  * (pointer or keyboard), `[data-selected]` and `[data-checked]` (the chosen
  * item), and `[data-disabled]`. `color` sets how highlight and selection read:
- * `critical` tints a highlighted row's text on `criticalFaded` (the critical
- * foreground fails 4.5:1 on the neutral highlight, 3.6:1), `primary` tints a
- * selected row.
+ * `critical` tints a highlighted row's text on `criticalFaded` (a red wash, so the
+ * row reads as destructive; the critical foreground is above 4.5:1 on it and on
+ * the neutral highlight), `primary` tints a selected row.
  */
 
 const itemBackground = createVar()
