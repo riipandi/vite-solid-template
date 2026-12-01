@@ -177,3 +177,19 @@ Alternatives considered:
 - A second theme scope in `colors.css.ts`: rejected, it changes the token layer for one variant.
 - A `Theme` subtree component as in Reshaped: rejected, no subtree theme exists here.
 - Building each recipe inside its first consumer: rejected, the code moves when the second consumer arrives.
+
+### Wave-1 components follow their Kobalte primitive, and a Reshaped extra sits beside it
+
+Context: Kobalte 2.0 has primitives for Divider, Skeleton, Badge, Link, Image, Card, Alert, Progress, and Resizable; Reshaped's Avatar and Image map onto Kobalte's one Image primitive.
+
+Decision: each component wraps its primitive and keeps Kobalte's anatomy (`Card.Title`, `Resizable.Handle`). `Image` is a plain `<img>` with a fallback and `Avatar` is built on Kobalte's Image, both in `image/`. Visual props are Reshaped's (`raised`, `variant`, `color`, `size`); range and state props are Kobalte's (`minValue`, `maxValue`, `disabled`). A glyph prop takes a glyph component that `Icon` sizes.
+
+Consequences:
+
+- (positive) Kobalte's roles and ARIA wiring come for free (Alert and Badge roles, Card's labelling, the Resizable separator).
+- (negative) Kobalte's Resizable prints a reactivity diagnostic from library code (`issues/issue-00001-kobalte-resizable-strict-read.md`); a clickable Card is a link or a button, so it cannot hold other controls.
+
+Alternatives considered:
+
+- Hand-built Card on an Actionable look: rejected, Kobalte has a Card primitive.
+- Kobalte's Image for the plain `Image`: rejected, it renders no `<img>` until the picture has loaded, so it cannot keep a box or a server-rendered picture.

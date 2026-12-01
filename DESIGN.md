@@ -71,6 +71,15 @@ The page uses the page background. Cards use the base elevation; popovers and me
 - **View.** A layout box: direction, gap, alignment, padding, background, border, radius, and shadow from tokens, each settable per viewport.
 - **Text.** Applies a text style, weight, colour, alignment, line clamping, balanced wrapping, tabular figures, or monospace. Title styles render as headings.
 - **Icon.** Sizes and colours one glyph: a control size, a number of units, or a CSS length for the size, and a foreground colour token. It is hidden from assistive technology unless it has a label. Glyphs are Keyline Icons, imported one by one, so a page carries only the icons it uses.
+- **Divider.** A line with an optional label at the start, centre, or end; horizontal or vertical, in two colours, inset by units, or blank so it overlays a border.
+- **Skeleton.** A pulsing placeholder block with a width, a height, and a radius; the pulse stops under reduced motion.
+- **Badge.** A short status in five colours and two variants (solid, faded), three sizes, optional rounded corners, start and end glyphs, and a dismiss button; with no content it is a dot.
+- **Link.** An underlined or plain link in five colours with an optional leading glyph; a disabled link loses its underline and its href.
+- **Image and Avatar.** Image keeps its box with a width, height, aspect ratio, radius, and fit, and swaps to a fallback when the picture fails. Avatar shows a picture, initials, or a glyph in a circle or a rounded square, in five colours and two variants.
+- **Card.** A raised or flat box with padding, a radius, a hover wash when it is a link or a button, and a primary ring when selected; title, description, header action, and footer parts.
+- **Alert.** A faded message box in five colours with a glyph, a title, actions, an inline layout, and a bleed that squares it off.
+- **Progress.** A bar in five colours plus media, two sizes, with an indeterminate state.
+- **Resizable.** Panels in a row or a column with draggable handles; the handle line is thin and always visible, or wider and shown only on hover, focus, or drag.
 - **Theme toggle.** A ghost icon button that cycles system, dark, and light mode.
 
 Components built on Kobalte take their keyboard, focus, and ARIA behaviour from it; their look follows the Reshaped component of the same role.

@@ -1,7 +1,7 @@
 ---
 status: in-progress
 created: 2026-12-02T05:42:32+07:00
-updated: 2026-12-02T06:50:00+07:00
+updated: 2026-12-02T06:46:00+07:00
 phases:
   - id: 1
     title: Dependency audit and build order
@@ -13,8 +13,8 @@ phases:
     note: "Keyline compiles under `@solidjs/vite-plugin` and Solid 2.0 (the `Icon` tests and stories render the real glyphs), but `unplugin-icons/types/solid` types a glyph as `ComponentProps<'svg'>`, which Solid 2.0 rejects, so `src/icons.d.ts` declares `~icons/*` instead and `tsconfig.json` is unchanged. The recipe stories are one file, `src/styles/recipes.stories.tsx` (group Styles, added to `storySorts`). A highlighted critical `menuItem` uses `background.criticalFaded` (D13). Button keeps its own size table; a test asserts equal heights. `pnpm build` bundles no Keyline icon (the app imports none yet); the static Storybook holds exactly the 10 imported glyphs."
   - id: 3
     title: Wave 1, leaves (divider, skeleton, badge, link, image, card, alert, progress, resizable)
-    status: pending
-    note: none
+    status: committed (hash in the phase 4 commit)
+    note: 'Card is built on Kobalte Card with its parts (D18). Image is a plain `<img>` and Avatar sits on Kobalte Image (D5). Prop names settled in D17; `Resizable` allows one library diagnostic (D19, `issues/issue-00001-kobalte-resizable-strict-read.md`). Demo pictures come from `src/fixtures/pictures.ts`, since a named export in a stories file is read as a story.'
   - id: 4
     title: Wave 2, text inputs (text-field, otp-field, file-field)
     status: pending
@@ -121,6 +121,12 @@ Roadmap entry RI-1 (`roadmap/roadmap-00001-reshaped-parity.md`) asks for every K
 - **D13 (2026-12-02, phase 2): a highlighted critical menu row sits on `background.criticalFaded`.** Reshaped puts the critical foreground on the neutral highlight; here that pair is 3.6:1 in light mode, below the 4.5:1 the a11y gate demands. `criticalFaded` is 4.9:1 (light) and 8.3:1 (dark). No token is added. Rejected: the neutral highlight with an a11y opt-out, a known defect in every menu.
 - **D14 (2026-12-02, phase 2): `Icon` keeps Reshaped's names with the Solid conventions.** `svg` (a glyph component, not a node), `size` (a control size, a number of `unit.x1`, or a CSS length; default the text height), `color` (a foreground token, `neutralFaded` not `neutral-faded`, as `Text` writes it), `autoWidth`, `label` (a role `img` and a name; without it `aria-hidden`), `class`, `style`, and polymorphic `as`. Rejected: a `className`/`attributes` pair, Solid and styling.md use `class` and native props.
 
+- **D15 (2026-12-02, owner): D13 stands.** A highlighted critical menu row stays on `background.criticalFaded` (4.5:1 contrast); the owner did not object.
+- **D16 (2026-12-02, owner): popovers, dropdowns, and other floating surfaces use `background.elevationOverlay` with `shadow.overlay`**, as Reshaped and the `surface` default do. Rejected: `raised`, which would diverge from Reshaped. Phase 8 also updates the Elevation rule in `.storybook/stories/design-system.mdx` to match.
+- **D17 (2026-12-02, phase 3): prop names where the plan and the sources differ.** Card takes `raised`, not `elevated`: Reshaped 4.3.0 calls it `raised` (`Card.types.d.ts`) and Button already does. Progress takes Kobalte's `minValue` and `maxValue`, not `min` and `max` (D4: range is state, from Kobalte). Skeleton has no `variant`: Reshaped's Skeleton has `width`, `height`, and `borderRadius` only. Resizable takes `direction` (`row`, `column`) and maps it to Kobalte's `orientation`. Divider takes `inset` in units, as Reshaped does, because Kobalte's `inset` is a string that only sets `data-inset`. `icon`, `endIcon`, and Avatar's `icon` take a glyph component (`IconGlyph`), which `Icon` sizes and hides from assistive technology; Button's `icon` is a JSX element and predates this, so the two differ until Button is aligned (not done here: it is outside the phase). Reshaped features left out: Badge `hidden`, `href`/`onClick`, and `Badge.Container`; Image `outline`, `renderImage`, and responsive sizes. Rejected: copying every Reshaped prop, each adds API nobody asked for.
+- **D18 (2026-12-02, phase 3): Card is built on Kobalte's Card** (`Card.Header`, `HeaderAction`, `Title`, `Description`, `Footer`; the padded content layer is Kobalte's `Card.Content`, rendered by the root). The Title and Description wire `aria-labelledby` and `aria-describedby`. With `href` or `onClick` the root is Kobalte's Link or Button through `as`, since Kobalte documents no clickable card. Cost: a clickable card must not hold other interactive content. Rejected: a hand-built `<div>` with an Actionable look, it ignored the primitive.
+- **D19 (2026-12-02, phase 3): `Resizable` tolerates Kobalte's own `STRICT_READ_UNTRACKED`.** The library reads merged props in effect callbacks (`issues/issue-00001-kobalte-resizable-strict-read.md`). The test allows that one code and the stories opt out of the console gate with a comment; every other code still fails. Rejected: wrapping the reads in `untrack`, which the rules forbid and which cannot reach library code; dropping Resizable, the Reshaped component has a Kobalte primitive.
+
 ### Shape and enforcement points
 
 | What                 | Where                                                                        | The record                                                             |
@@ -137,6 +143,8 @@ Roadmap entry RI-1 (`roadmap/roadmap-00001-reshaped-parity.md`) asks for every K
 - **Atomic commit per phase**, authorized by the owner's per-phase go-ahead; each phase names its message. After the last phase the agent recommends the closing commit.
 - **Execution waits for "continue with phase N".** Phase 1 moved no component (D7), so phase 2 needs no order approval.
 - **Within a phase, components are built in the order listed**, since later ones may compose earlier ones.
+- **Owner grant (2026-12-02): the executor decides open design questions without asking and records each as a dated decision.** It still stops when a gate fails outside the phase's scope or a new dependency would be needed.
+- **Read the docs first**: Kobalte's `llms.txt` and component page, Solid's skills, Vanilla Extract's docs; `node_modules` wins on a conflict.
 - **Branch**: `solid-v2` unless the owner names another.
 - **No new dependency, no compatibility shim, no new token**: a component that needs one stops the phase and asks. The one exception is D3's `unplugin-icons` and `@iconify-json/keyline-icons`, installed in phase 2 and listed in `rules.md`, "Approved".
 - **Every component, the same contract**: its Kobalte primitive; tokens only; state from Kobalte data attributes via `componentStateStyles`; visual props as recipe variants that never reach the DOM; polymorphic root; props read, never destructured; `/** */` comments; sample data from Dan Brown or Harry Potter; the `TODO` doc block replaced by a doc block naming the Kobalte and Reshaped references.

@@ -1,1 +1,1 @@
-export default {}
+export { Skeleton, type SkeletonProps } from './skeleton'
