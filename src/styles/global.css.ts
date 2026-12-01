@@ -1,21 +1,11 @@
-import { globalLayer, globalStyle } from '@vanilla-extract/css'
-
-const base = globalLayer('base')
-const utilities = globalLayer('utilities')
-
-globalStyle('*, *::before, *::after', {
-  '@layer': {
-    [base]: {
-      boxSizing: 'border-box'
-    }
-  }
-})
+import { globalStyle } from '@vanilla-extract/css'
+import { baseLayer, utilitiesLayer } from './contract.ts'
+import './fonts.css.ts'
+import './reset.css.ts'
 
 globalStyle('html', {
   '@layer': {
-    [base]: {
-      WebkitFontSmoothing: 'antialiased',
-      MozOsxFontSmoothing: 'grayscale',
+    [baseLayer]: {
       scrollBehavior: 'smooth'
     }
   }
@@ -23,11 +13,9 @@ globalStyle('html', {
 
 globalStyle('body', {
   '@layer': {
-    [base]: {
+    [baseLayer]: {
       minHeight: '100vh',
-      margin: 0,
       padding: 0,
-      fontFamily: '"Geom Variable", system-ui, -apple-system, Roboto, Aptos, Helvetica, sans-serif',
       fontStyle: 'normal',
       fontWeight: 400
     }
@@ -36,7 +24,7 @@ globalStyle('body', {
 
 globalStyle('.debug', {
   '@layer': {
-    [utilities]: {
+    [utilitiesLayer]: {
       borderWidth: '1px',
       borderStyle: 'dashed',
       borderColor: '#f87171'

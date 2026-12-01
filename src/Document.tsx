@@ -11,16 +11,31 @@ export default function Document(props: ParentProps<{ nonce?: string }>) {
     <html lang='en'>
       <head>
         <meta charset='utf-8' />
-        <meta name='viewport' content='width=device-width, initial-scale=1' />
+        <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+
+        {/* Theme Color */}
         <meta name='color-scheme' content='light dark' />
+        <meta name='theme-color' media='(prefers-color-scheme: light)' content='#ffffff' />
+        <meta name='theme-color' media='(prefers-color-scheme: dark)' content='#0f172a' />
+
+        {/* Preload Fonts */}
         <link rel='preload' as='font' type='font/woff2' href={fontSans} crossorigin='anonymous' />
         <link rel='preload' as='font' type='font/woff2' href={fontMono} crossorigin='anonymous' />
-        <link rel='icon' href='/favicon.ico' />
+
+        {/* Favicon and Manifest */}
+        <link rel='manifest' href='/manifest.json' />
+        <link rel='shortcut icon' href='/favicon.ico' />
+        <link rel='icon' type='image/x-icon' href='/favicon.ico' />
+        <link rel='icon' type='image/svg+xml' href='/favicon.svg' />
+        <link rel='apple-touch-icon' sizes='180x180' href='/favicon.png' />
+
         <title>Solid App</title>
         <ThemeScript nonce={props.nonce} />
         <HydrationScript />
       </head>
-      <body>{props.children}</body>
+      <body>
+        <div id='root'>{props.children}</div>
+      </body>
     </html>
   )
 }

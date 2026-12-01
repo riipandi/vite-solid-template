@@ -1,4 +1,29 @@
-import { assignVars, createGlobalTheme, globalStyle } from '@vanilla-extract/css'
+import { assignVars, fallbackVar, globalStyle } from '@vanilla-extract/css'
+import { createTheme, createThemeContract } from '@vanilla-extract/css'
+import { themeLayer } from './contract.ts'
+import { fontSans, fontMono } from './fonts.css.ts'
+
+export const vars = createThemeContract({
+  color: {
+    accent: null,
+    accentHover: null,
+    accentSoft: null,
+    border: null,
+    canvas: null,
+    danger: null,
+    dangerHover: null,
+    muted: null,
+    surface: null,
+    text: null
+  },
+  radius: {
+    control: null
+  },
+  font: {
+    body: null,
+    mono: null
+  }
+})
 
 const lightTheme = {
   color: {
@@ -15,6 +40,10 @@ const lightTheme = {
   },
   radius: {
     control: '0.5rem'
+  },
+  font: {
+    body: fontSans,
+    mono: fontMono
   }
 }
 
@@ -33,19 +62,22 @@ const darkTheme = {
   },
   radius: {
     control: '0.5rem'
+  },
+  font: {
+    body: fontSans,
+    mono: fontMono
   }
 }
 
-export const vars = createGlobalTheme(':root', lightTheme)
+export const lightThemeClass = createTheme(vars, { '@layer': themeLayer, ...lightTheme })
+export const darkThemeClass = createTheme(vars, { '@layer': themeLayer, ...darkTheme })
 
-globalStyle(':root', { colorScheme: 'light' })
+globalStyle(`:root.${lightThemeClass}`, { colorScheme: 'light' })
+globalStyle(`:root.${darkThemeClass}`, { colorScheme: 'dark' })
 
-globalStyle(':root[data-theme="dark"]', {
-  vars: assignVars(vars, darkTheme),
-  colorScheme: 'dark'
-})
-
-globalStyle(':root:not([data-theme])', {
+globalStyle(`:root:not(.${lightThemeClass}):not(.${darkThemeClass})`, {
+  vars: assignVars(vars, lightTheme),
+  colorScheme: 'light',
   '@media': {
     '(prefers-color-scheme: dark)': {
       vars: assignVars(vars, darkTheme),
@@ -55,6 +87,11 @@ globalStyle(':root:not([data-theme])', {
 })
 
 globalStyle('body', {
-  backgroundColor: vars.color.canvas,
-  color: vars.color.text
+  backgroundColor: fallbackVar(vars.color.canvas, lightTheme.color.canvas),
+  color: fallbackVar(vars.color.text, lightTheme.color.text),
+  fontFamily: fallbackVar(vars.font.body, `${fontSans}, system-ui, sans-serif`)
+})
+
+globalStyle('code, kbd, samp, pre', {
+  fontFamily: fallbackVar(vars.font.mono, `${fontMono}, monospace`)
 })

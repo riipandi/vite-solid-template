@@ -1,5 +1,3 @@
-import '@fontsource-variable/geom'
-import '@fontsource-variable/jetbrains-mono'
 import { Title } from '@solidjs/meta'
 import { ThemeProvider, ThemeToggle } from '#/components/theme'
 import * as navigation from '#/styles/elements/navigation.css.ts'
