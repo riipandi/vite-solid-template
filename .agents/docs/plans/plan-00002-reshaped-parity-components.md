@@ -9,7 +9,7 @@ phases:
     note: 'The audit is `audit/audit-00001-component-dependencies.md`: the order stands, no component moves. Decisions D7 to D12 record the five open points; D2 and D3 are amended (no `[data-focus-visible]`; Keyline Icons replace hand-written glyphs).'
   - id: 2
     title: Shared foundations (Icon, control, field, surface, menu-item)
-    status: committed (hash recorded by the follow-up docs commit)
+    status: committed (caf1e70)
     note: "Keyline compiles under `@solidjs/vite-plugin` and Solid 2.0 (the `Icon` tests and stories render the real glyphs), but `unplugin-icons/types/solid` types a glyph as `ComponentProps<'svg'>`, which Solid 2.0 rejects, so `src/icons.d.ts` declares `~icons/*` instead and `tsconfig.json` is unchanged. The recipe stories are one file, `src/styles/recipes.stories.tsx` (group Styles, added to `storySorts`). A highlighted critical `menuItem` uses `background.criticalFaded` (D13). Button keeps its own size table; a test asserts equal heights. `pnpm build` bundles no Keyline icon (the app imports none yet); the static Storybook holds exactly the 10 imported glyphs."
   - id: 3
     title: Wave 1, leaves (divider, skeleton, badge, link, image, card, alert, progress, resizable)
