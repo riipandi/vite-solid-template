@@ -1,7 +1,6 @@
 import { Title } from "@solidjs/meta";
-import { Loading } from "solid-js";
 import { paths, Router } from "./router";
-import "./App.css";
+import "./assets/global.css";
 
 export default function App() {
   return (
@@ -13,7 +12,7 @@ export default function App() {
             <a href={paths()}>Home</a>
             <a href={paths.users()}>Users</a>
           </nav>
-          <Loading fallback={<main>Loading…</main>}>{props.children}</Loading>
+          {props.children}
         </>
       )}
     </Router>

@@ -1,6 +1,6 @@
 import { Title } from "@solidjs/meta";
 import Counter from "../components/Counter";
-import logo from "../logo.svg";
+import logo from "/images/logo.svg";
 
 export default function Home() {
   return (
