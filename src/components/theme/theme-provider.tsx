@@ -2,7 +2,6 @@ import { getRequestEvent } from '@solidjs/web'
 import { createContext, createEffect, createMemo } from 'solid-js'
 import { createSignal, onSettled, useContext } from 'solid-js'
 import type { Accessor, ParentProps } from 'solid-js'
-import { darkThemeClass, lightThemeClass } from '#/styles/token.css.ts'
 
 export type ThemeMode = 'system' | 'light' | 'dark'
 export type ResolvedTheme = 'light' | 'dark'
@@ -108,8 +107,6 @@ export function ThemeProvider(props: ParentProps<{ initialMode?: ThemeMode }>) {
     () => ({ mode: mode(), theme: theme() }),
     ({ mode: currentMode, theme: resolvedTheme }) => {
       if (typeof document !== 'undefined') {
-        document.documentElement.classList.toggle(lightThemeClass, resolvedTheme === 'light')
-        document.documentElement.classList.toggle(darkThemeClass, resolvedTheme === 'dark')
         document.documentElement.dataset.themeMode = currentMode
         document.documentElement.dataset.theme = resolvedTheme
       }

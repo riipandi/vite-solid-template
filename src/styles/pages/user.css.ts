@@ -1,100 +1,113 @@
 import { style } from '@vanilla-extract/css'
-import { vars } from '#/styles/token.css.ts'
+import { colors } from '#/styles/colors.css.ts'
+import {
+  duration,
+  easing,
+  label,
+  media,
+  paragraph,
+  title,
+  typography,
+  unit
+} from '#/styles/tokens.css.ts'
+import { focusRing } from '#/styles/utils.css.ts'
+
+const { foreground, border } = colors
+const divider = `1px solid ${border.neutralFaded}`
 
 export const page = style({
   maxWidth: '52rem',
   minHeight: 'calc(100vh - 4.5rem)',
   marginInline: 'auto',
-  padding: 'clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 2rem)'
+  paddingBlock: unit.x10,
+  paddingInline: unit.x4,
+  '@media': {
+    [media.medium]: { paddingBlock: `calc(${unit.x10} * 2)`, paddingInline: unit.x8 }
+  }
 })
 
-export const heading = style({
-  margin: '0 0 1.75rem',
-  color: vars.color.text,
-  fontSize: 'clamp(2.25rem, 5vw, 3.5rem)',
-  fontWeight: 700,
-  letterSpacing: '-0.03em',
-  lineHeight: 1.1
-})
+/** Title/H4 on small screens, Title/H2 from the medium viewport. */
+export const heading = style([
+  title.h4,
+  {
+    marginBottom: unit.x8,
+    color: foreground.neutral,
+    '@media': { [media.medium]: typography.title.h2 }
+  }
+])
 
 export const list = style({
   margin: 0,
   padding: 0,
   listStyle: 'none',
-  borderTop: `1px solid ${vars.color.border}`
+  borderTop: divider
 })
 
-export const userLink = style({
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  paddingBlock: '1.1rem',
-  borderBottom: `1px solid ${vars.color.border}`,
-  color: vars.color.text,
-  fontSize: '1rem',
-  fontWeight: 600,
-  textDecoration: 'none',
-  transition: 'color 150ms ease, padding 150ms ease',
-  selectors: {
-    '&:hover': {
-      paddingInline: '0.35rem',
-      color: vars.color.accent
-    },
-    '&:focus-visible': {
-      outline: `2px solid ${vars.color.accent}`,
-      outlineOffset: '2px'
+export const userLink = style([
+  label.medium,
+  {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingBlock: unit.x4,
+    borderBottom: divider,
+    color: foreground.neutral,
+    textDecoration: 'none',
+    transitionProperty: 'color, padding',
+    transitionDuration: duration.fast,
+    transitionTimingFunction: easing.standard,
+    selectors: {
+      '&:hover': { paddingInline: unit.x1_5, color: foreground.primary },
+      '&:focus-visible': focusRing
     }
   }
-})
+])
 
 export const profile = style({
   display: 'grid',
   gridTemplateColumns: 'auto minmax(0, 1fr)',
   alignItems: 'center',
-  gap: '1rem',
-  paddingBlock: '1.5rem',
-  borderTop: `1px solid ${vars.color.border}`,
-  borderBottom: `1px solid ${vars.color.border}`
+  gap: unit.x4,
+  paddingBlock: unit.x6,
+  borderTop: divider,
+  borderBottom: divider
 })
 
-export const userId = style({
-  minWidth: '2.5rem',
-  color: vars.color.muted,
-  fontSize: '0.875rem',
-  fontVariantNumeric: 'tabular-nums'
-})
-
-export const name = style({
-  margin: 0,
-  color: vars.color.text,
-  fontSize: 'clamp(1.5rem, 4vw, 2rem)',
-  fontWeight: 700,
-  letterSpacing: '-0.025em',
-  lineHeight: 1.2
-})
-
-export const role = style({
-  margin: '0.5rem 0 0',
-  color: vars.color.muted,
-  fontSize: '1rem',
-  lineHeight: 1.6
-})
-
-export const nextLink = style({
-  display: 'inline-block',
-  marginTop: '1.5rem',
-  color: vars.color.accent,
-  fontWeight: 600,
-  textDecoration: 'underline',
-  textUnderlineOffset: '0.2em',
-  transition: 'color 150ms ease',
-  selectors: {
-    '&:hover': {
-      color: vars.color.accentHover
-    },
-    '&:focus-visible': {
-      outline: `2px solid ${vars.color.accent}`,
-      outlineOffset: '3px'
-    }
+export const userId = style([
+  label.small,
+  {
+    minWidth: unit.x10,
+    color: foreground.neutralFaded,
+    fontVariantNumeric: 'tabular-nums'
   }
-})
+])
+
+/** Title/H5 on small screens, Title/H4 from the medium viewport. */
+export const name = style([
+  title.h5,
+  {
+    margin: 0,
+    color: foreground.neutral,
+    '@media': { [media.medium]: typography.title.h4 }
+  }
+])
+
+export const role = style([
+  paragraph.medium,
+  {
+    marginTop: unit.x2,
+    color: foreground.neutralFaded
+  }
+])
+
+export const nextLink = style([
+  label.medium,
+  {
+    display: 'inline-block',
+    marginTop: unit.x6,
+    color: foreground.primary,
+    textDecoration: 'underline',
+    textUnderlineOffset: '0.2em',
+    selectors: { '&:focus-visible': focusRing }
+  }
+])

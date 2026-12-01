@@ -1,5 +1,6 @@
 import { globalStyle } from '@vanilla-extract/css'
-import { resetLayer } from './contract.css'
+import { colors } from '#/styles/colors.css.ts'
+import { resetLayer } from '#/styles/tokens.css.ts'
 
 globalStyle(':where(*, *::before, *::after)', {
   '@layer': {
@@ -23,7 +24,6 @@ globalStyle(':where(html)', {
       lineHeight: 1.5,
       WebkitTextSizeAdjust: '100%',
       tabSize: 4,
-      colorScheme: 'light dark',
       WebkitTapHighlightColor: 'transparent'
     }
   }
@@ -178,7 +178,7 @@ globalStyle(':where(input::placeholder, textarea::placeholder)', {
   '@layer': {
     [resetLayer]: {
       opacity: 1,
-      color: 'var(--color-text-secondary, #9ca3af)'
+      color: colors.foreground.neutralFaded
     }
   }
 })
@@ -257,23 +257,5 @@ globalStyle(':where(:focus-visible)', {
         }
       }
     }
-  }
-})
-
-globalStyle(':where(html[data-theme="light"])', {
-  '@layer': {
-    [resetLayer]: { colorScheme: 'light' }
-  }
-})
-
-globalStyle(':where(html[data-theme="dark"])', {
-  '@layer': {
-    [resetLayer]: { colorScheme: 'dark' }
-  }
-})
-
-globalStyle(':where(html:not([data-theme]))', {
-  '@layer': {
-    [resetLayer]: { colorScheme: 'light dark' }
   }
 })

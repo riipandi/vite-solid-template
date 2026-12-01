@@ -1,23 +1,39 @@
 import { style } from '@vanilla-extract/css'
-import { vars } from '#/styles/token.css.ts'
+import { colors } from '#/styles/colors.css.ts'
+import {
+  label,
+  media,
+  paragraph,
+  radius,
+  title as titleStyle,
+  typography,
+  unit
+} from '#/styles/tokens.css.ts'
+import { focusRing } from '#/styles/utils.css.ts'
+
+const { foreground, background } = colors
 
 export const page = style({
   maxWidth: '72rem',
   minHeight: 'calc(100vh - 4.5rem)',
   marginInline: 'auto',
-  padding: 'clamp(3rem, 9vw, 7rem) clamp(1rem, 4vw, 2rem)'
+  paddingBlock: unit.x10,
+  paddingInline: unit.x4,
+  '@media': {
+    [media.medium]: { paddingBlock: `calc(${unit.x10} * 2)`, paddingInline: unit.x8 }
+  }
 })
 
 export const hero = style({
   display: 'grid',
-  gridTemplateColumns: 'minmax(0, 1.2fr) minmax(10rem, 0.8fr)',
+  gridTemplateColumns: '1fr',
   alignItems: 'center',
-  gap: 'clamp(2.5rem, 8vw, 7rem)',
-  paddingBlock: 'clamp(1.5rem, 4vw, 3rem)',
+  gap: unit.x8,
+  paddingBlock: unit.x6,
   '@media': {
-    'screen and (max-width: 46rem)': {
-      gridTemplateColumns: '1fr',
-      gap: '2rem'
+    [media.medium]: {
+      gridTemplateColumns: 'minmax(0, 1.2fr) minmax(10rem, 0.8fr)',
+      gap: `calc(${unit.x10} * 2)`
     }
   }
 })
@@ -26,30 +42,33 @@ export const content = style({
   maxWidth: '38rem'
 })
 
-export const title = style({
-  maxWidth: '11ch',
-  margin: 0,
-  color: vars.color.text,
-  fontSize: 'clamp(3rem, 7.5vw, 5.75rem)',
-  fontWeight: 700,
-  letterSpacing: '-0.04em',
-  lineHeight: 0.98
-})
+/** Title/H3 on small screens, Title/H1 from the medium viewport. */
+export const title = style([
+  titleStyle.h3,
+  {
+    maxWidth: '11ch',
+    margin: 0,
+    color: foreground.neutral,
+    '@media': { [media.medium]: typography.title.h1 }
+  }
+])
 
-export const description = style({
-  maxWidth: '54ch',
-  margin: '1.5rem 0 0',
-  color: vars.color.muted,
-  fontSize: '1.05rem',
-  lineHeight: 1.65
-})
+export const description = style([
+  paragraph.large,
+  {
+    maxWidth: '54ch',
+    marginTop: unit.x6,
+    color: foreground.neutralFaded
+  }
+])
 
 export const code = style({
-  padding: '0.1em 0.3em',
-  borderRadius: '0.25rem',
-  backgroundColor: vars.color.accentSoft,
-  color: vars.color.accent,
-  fontSize: '0.88em',
+  paddingInline: unit.x1,
+  borderRadius: radius.small,
+  backgroundColor: background.primaryFaded,
+  color: foreground.primary,
+  /** Monospace runs larger than the body font, so inline code sits a step smaller. */
+  fontSize: '0.875em',
   overflowWrap: 'anywhere'
 })
 
@@ -57,28 +76,21 @@ export const actions = style({
   display: 'flex',
   alignItems: 'center',
   flexWrap: 'wrap',
-  gap: '0.75rem 1rem',
-  marginTop: '1.75rem'
+  gap: `${unit.x3} ${unit.x4}`,
+  marginTop: unit.x8
 })
 
-export const learnLink = style({
-  display: 'inline-flex',
-  alignItems: 'center',
-  color: vars.color.accent,
-  fontWeight: 600,
-  textDecoration: 'underline',
-  textUnderlineOffset: '0.2em',
-  transition: 'color 150ms ease',
-  selectors: {
-    '&:hover': {
-      color: vars.color.accentHover
-    },
-    '&:focus-visible': {
-      outline: `2px solid ${vars.color.accent}`,
-      outlineOffset: '3px'
-    }
+export const learnLink = style([
+  label.medium,
+  {
+    display: 'inline-flex',
+    alignItems: 'center',
+    color: foreground.primary,
+    textDecoration: 'underline',
+    textUnderlineOffset: '0.2em',
+    selectors: { '&:focus-visible': focusRing }
   }
-})
+])
 
 export const artwork = style({
   display: 'grid',

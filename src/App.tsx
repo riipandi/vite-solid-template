@@ -1,4 +1,5 @@
 import { Title } from '@solidjs/meta'
+import { View } from '#/components/extra/view/index.ts'
 import { ThemeProvider, ThemeToggle } from '#/components/theme'
 import * as navigation from '#/styles/elements/navigation.css.ts'
 import { paths, Router } from './router'
@@ -15,17 +16,17 @@ export default function App() {
               <a class={navigation.brand} href={paths()}>
                 Solid App
               </a>
-              <div class={navigation.controls}>
-                <div class={navigation.links}>
+              <View direction='row' align='center' gap={{ small: 2, medium: 4 }}>
+                <View direction='row' align='center' gap={1}>
                   <a class={navigation.link} href={paths()}>
                     Home
                   </a>
                   <a class={navigation.link} href={paths.users()}>
                     Users
                   </a>
-                </div>
+                </View>
                 <ThemeToggle />
-              </div>
+              </View>
             </nav>
             {props.children}
           </>

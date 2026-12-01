@@ -3,9 +3,12 @@ import fontMono from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-l
 import { HydrationScript } from '@solidjs/web'
 import type { ParentProps } from 'solid-js'
 import { ThemeScript } from '#/components/theme/theme-script'
+import { colorValues } from '#/styles/colors.css.ts'
 
-// This document shell replaces index.html and renders the full HTML document.
-// HydrationScript is stripped in client mode and activates when `ssr: true`.
+/**
+ * This document shell replaces index.html and renders the full HTML document.
+ * HydrationScript is stripped in client mode and activates when `ssr: true`.
+ */
 export default function Document(props: ParentProps<{ nonce?: string }>) {
   return (
     <html lang='en'>
@@ -15,8 +18,16 @@ export default function Document(props: ParentProps<{ nonce?: string }>) {
 
         {/* Theme Color */}
         <meta name='color-scheme' content='light dark' />
-        <meta name='theme-color' media='(prefers-color-scheme: light)' content='#ffffff' />
-        <meta name='theme-color' media='(prefers-color-scheme: dark)' content='#0f172a' />
+        <meta
+          name='theme-color'
+          media='(prefers-color-scheme: light)'
+          content={colorValues.light.background.page}
+        />
+        <meta
+          name='theme-color'
+          media='(prefers-color-scheme: dark)'
+          content={colorValues.dark.background.page}
+        />
 
         {/* Preload Fonts */}
         <link rel='preload' as='font' type='font/woff2' href={fontSans} crossorigin='anonymous' />

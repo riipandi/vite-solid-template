@@ -9,14 +9,46 @@ describe('Button Component', () => {
 
     expect(button).toBeDisabled()
     expect(button).toHaveAttribute('data-disabled')
-    expect(button.className).toBeTruthy()
   })
 
-  test('applies the requested visual variant without forwarding it as an attribute', () => {
-    const { getByRole } = render(() => <Button variant='outline'>Cancel</Button>)
+  test('applies Reshaped props without forwarding them as attributes', () => {
+    const { getByRole } = render(() => (
+      <Button variant='outline' color='primary' size='large' rounded raised fullWidth>
+        Cancel
+      </Button>
+    ))
     const button = getByRole('button', { name: 'Cancel' })
 
-    expect(button).not.toHaveAttribute('variant')
+    for (const attribute of ['variant', 'color', 'size', 'rounded', 'raised', 'fullWidth']) {
+      expect(button).not.toHaveAttribute(attribute)
+    }
     expect(button.className).toContain('button')
+  })
+
+  test('renders an icon-only button labelled through aria-label', () => {
+    const { getByRole } = render(() => (
+      <Button aria-label='Close' icon={<svg viewBox='0 0 24 24' />} />
+    ))
+
+    expect(getByRole('button', { name: 'Close' })).toBeInTheDocument()
+  })
+
+  test('shows a loader and blocks interaction while loading', () => {
+    const { getByRole } = render(() => (
+      <Button loading loadingAriaLabel='Saving'>
+        Save
+      </Button>
+    ))
+    const button = getByRole('button')
+
+    expect(button).toBeDisabled()
+    expect(button).toHaveAttribute('aria-busy', 'true')
+    expect(getByRole('status', { name: 'Saving' })).toBeInTheDocument()
+  })
+
+  test('renders a link when href is set', () => {
+    const { getByRole } = render(() => <Button href='/docs'>Docs</Button>)
+
+    expect(getByRole('link', { name: 'Docs' })).toHaveAttribute('href', '/docs')
   })
 })

@@ -53,4 +53,34 @@ Runs the test suite in headless Chromium.
 
 Deploy the `dist/client` folder to any static host provider (netlify, surge, now, etc.)
 
+## Vanilla Extract Docs
+
+- <https://vanilla-extract.style/documentation/api/create-theme-contract>
+- <https://vanilla-extract.style/documentation/theming>
+- <https://vanilla-extract.style/documentation/style-composition>
+- <https://vanilla-extract.style/documentation/test-environments>
+- <https://vanilla-extract.style/documentation/api/style>
+- <https://vanilla-extract.style/documentation/api/style-variants>
+- <https://vanilla-extract.style/documentation/api/create-var>
+- <https://vanilla-extract.style/documentation/api/fallback-var>
+- <https://vanilla-extract.style/documentation/api/create-theme>
+- <https://vanilla-extract.style/documentation/api/create-theme-contract>
+- <https://vanilla-extract.style/documentation/api/assign-vars>
+- <https://vanilla-extract.style/documentation/api/font-face>
+- <https://vanilla-extract.style/documentation/api/keyframes>
+- <https://vanilla-extract.style/documentation/api/create-container>
+- <https://vanilla-extract.style/documentation/api/layer>
+- <https://vanilla-extract.style/documentation/api/create-view-transition>
+- <https://vanilla-extract.style/documentation/global-api/global-style>
+- <https://vanilla-extract.style/documentation/global-api/create-global-theme>
+- <https://vanilla-extract.style/documentation/global-api/create-global-theme-contract>
+- <https://vanilla-extract.style/documentation/global-api/global-font-face>
+- <https://vanilla-extract.style/documentation/global-api/create-global-var>
+- <https://vanilla-extract.style/documentation/global-api/global-keyframes>
+- <https://vanilla-extract.style/documentation/global-api/global-layer>
+- <https://vanilla-extract.style/documentation/packages/sprinkles>
+- <https://vanilla-extract.style/documentation/packages/recipes>
+- <https://vanilla-extract.style/documentation/packages/dynamic>
+- <https://vanilla-extract.style/documentation/packages/css-utils>
+
 ## This project was created with the [Solid CLI](https://github.com/solidjs-community/solid-cli)

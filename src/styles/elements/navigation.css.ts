@@ -1,54 +1,49 @@
 import { style } from '@vanilla-extract/css'
-import { vars } from '#/styles/token.css.ts'
+import { colors } from '#/styles/colors.css.ts'
+import { duration, easing, label, media, radius, unit } from '#/styles/tokens.css.ts'
+import { focusRing } from '#/styles/utils.css.ts'
+
+const { foreground, background, border } = colors
 
 export const nav = style({
   display: 'flex',
   minHeight: '4.5rem',
   alignItems: 'center',
   justifyContent: 'space-between',
-  gap: '1rem',
+  gap: unit.x4,
   maxWidth: '72rem',
   marginInline: 'auto',
-  paddingInline: 'clamp(1rem, 4vw, 2rem)',
-  borderBottom: `1px solid ${vars.color.border}`
+  paddingInline: unit.x4,
+  borderBottom: `1px solid ${border.neutralFaded}`,
+  '@media': { [media.medium]: { paddingInline: unit.x8 } }
 })
 
-export const brand = style({
-  color: vars.color.text,
-  fontSize: '1rem',
-  fontWeight: 700,
-  letterSpacing: '-0.02em',
-  textDecoration: 'none'
-})
+export const brand = style([
+  label.medium,
+  {
+    color: foreground.neutral,
+    textDecoration: 'none',
+    selectors: { '&:focus-visible': focusRing }
+  }
+])
 
-export const links = style({
-  display: 'flex',
-  alignItems: 'center',
-  gap: '0.25rem'
-})
-
-export const controls = style({
-  display: 'flex',
-  alignItems: 'center',
-  gap: '1rem'
-})
-
-export const link = style({
-  padding: '0.5rem 0.75rem',
-  borderRadius: vars.radius.control,
-  color: vars.color.muted,
-  fontSize: '0.925rem',
-  fontWeight: 550,
-  textDecoration: 'none',
-  transition: 'background-color 150ms ease, color 150ms ease',
-  selectors: {
-    '&:hover': {
-      backgroundColor: vars.color.accentSoft,
-      color: vars.color.accent
-    },
-    '&:focus-visible': {
-      outline: `2px solid ${vars.color.accent}`,
-      outlineOffset: '2px'
+export const link = style([
+  label.small,
+  {
+    paddingBlock: unit.x2,
+    paddingInline: unit.x3,
+    borderRadius: radius.medium,
+    color: foreground.neutralFaded,
+    textDecoration: 'none',
+    transitionProperty: 'background-color, color',
+    transitionDuration: duration.fast,
+    transitionTimingFunction: easing.standard,
+    selectors: {
+      '&:hover': {
+        backgroundColor: background.neutralFaded,
+        color: foreground.neutral
+      },
+      '&:focus-visible': focusRing
     }
   }
-})
+])
