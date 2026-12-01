@@ -172,17 +172,17 @@ describe('surface recipe', () => {
     ))
     const background = (id: string) => getComputedStyle(getByTestId(id)).backgroundColor
 
-    /** Light page: the inverted surface wears dark tokens (`#3B3A38`, text `#F3F1EC`). */
+    /** Light page: the inverted surface wears dark tokens (`#1D1D1D`, text `#F2F2F2`). */
     expect(background('plain')).toBe('rgb(255, 255, 255)')
-    expect(background('inverted')).toBe('rgb(59, 58, 56)')
-    expect(getComputedStyle(getByTestId('inverted-text')).color).toBe('rgb(243, 241, 236)')
+    expect(background('inverted')).toBe('rgb(29, 29, 29)')
+    expect(getComputedStyle(getByTestId('inverted-text')).color).toBe('rgb(242, 242, 242)')
 
     document.documentElement.dataset.theme = 'dark'
 
     /** Dark page: the inverted surface wears light tokens. */
-    expect(background('plain')).toBe('rgb(59, 58, 56)')
+    expect(background('plain')).toBe('rgb(29, 29, 29)')
     expect(background('inverted')).toBe('rgb(255, 255, 255)')
-    expect(getComputedStyle(getByTestId('inverted-text')).color).toBe('rgb(31, 30, 28)')
+    expect(getComputedStyle(getByTestId('inverted-text')).color).toBe('rgb(31, 31, 31)')
   })
 })
 

@@ -22,6 +22,11 @@ The system has a light and a dark mode. Colour and shadow tokens hold one
 value per mode; every other token has a single value. There is no separate
 palette layer: each colour token holds its hex values directly.
 
+The colour values are Reshaped's default theme (Slate), converted from OKLCH
+to sRGB hex. A few tokens are translucent and use eight-digit hex, where the
+last two digits are the alpha: `#00000008` is black at 3%. They tint whatever
+sits under them, so the same token reads correctly on the page and on a card.
+
 ## Naming
 
 Token names are lowercase and read from general to specific, e.g.
@@ -54,54 +59,54 @@ Fills for surfaces and controls. `page` is the canvas behind everything.
 popovers and modals, from lowest to highest. `disabled` fills a control that
 cannot be used.
 
-| Token                                   | Light     | Dark      |
-| --------------------------------------- | --------- | --------- |
-| `background/neutral`                    | `#DAD6CD` | `#535250` |
-| `background/neutral-faded`              | `#EFEBE2` | `#3B3A38` |
-| `background/neutral-highlighted`        | `#C1BDB5` | `#6D6C69` |
-| `background/neutral-highlighted-faded`  | `#DAD6CD` | `#535250` |
-| `background/primary`                    | `#3A4FD1` | `#3A4FD1` |
-| `background/primary-faded`              | `#F4F7FF` | `#10175F` |
-| `background/primary-highlighted`        | `#3245AC` | `#3245AC` |
-| `background/primary-highlighted-faded`  | `#E4EBFE` | `#202E84` |
-| `background/critical`                   | `#C23B3B` | `#C23B3B` |
-| `background/critical-faded`             | `#FEF4F3` | `#4A0107` |
-| `background/critical-highlighted`       | `#912727` | `#912727` |
-| `background/critical-highlighted-faded` | `#FFE4E1` | `#6D1216` |
-| `background/warning`                    | `#E0A23A` | `#E0A23A` |
-| `background/warning-faded`              | `#FFF5E8` | `#332001` |
-| `background/warning-highlighted`        | `#E5B46C` | `#E5B46C` |
-| `background/warning-highlighted-faded`  | `#FFE7C7` | `#503400` |
-| `background/positive`                   | `#5B7457` | `#5B7457` |
-| `background/positive-faded`             | `#EBFDE8` | `#1A2818` |
-| `background/positive-highlighted`       | `#445941` | `#445941` |
-| `background/positive-highlighted-faded` | `#DEF2DB` | `#2E402C` |
-| `background/disabled`                   | `#D9D7D2` | `#3B3A38` |
-| `background/disabled-faded`             | `#EDEBE6` | `#1F1E1C` |
-| `background/page`                       | `#F3F1EC` | `#1F1E1C` |
-| `background/page-faded`                 | `#EDEBE6` | `#3B3A38` |
-| `background/elevation-base`             | `#FFFFFF` | `#252420` |
-| `background/elevation-raised`           | `#FFFFFF` | `#27241D` |
-| `background/elevation-overlay`          | `#FFFFFF` | `#3B3A38` |
+| Token                                   | Light       | Dark        |
+| --------------------------------------- | ----------- | ----------- |
+| `background/neutral`                    | `#EBEBEB`   | `#333333`   |
+| `background/neutral-faded`              | `#00000008` | `#FFFFFF0A` |
+| `background/neutral-highlighted`        | `#E2E2E2`   | `#3D3D3D`   |
+| `background/neutral-highlighted-faded`  | `#00000008` | `#FFFFFF0D` |
+| `background/primary`                    | `#1860FA`   | `#2F68DF`   |
+| `background/primary-faded`              | `#F5F9FF`   | `#1A1F29`   |
+| `background/primary-highlighted`        | `#014CE7`   | `#3C76EF`   |
+| `background/primary-highlighted-faded`  | `#1860FA0F` | `#2F68DF14` |
+| `background/critical`                   | `#DC3246`   | `#CA4951`   |
+| `background/critical-faded`             | `#FFF6F6`   | `#271C1C`   |
+| `background/critical-highlighted`       | `#C71335`   | `#D9565D`   |
+| `background/critical-highlighted-faded` | `#DC32460F` | `#CA495114` |
+| `background/warning`                    | `#FDB500`   | `#F9B300`   |
+| `background/warning-faded`              | `#FFF7EB`   | `#241E16`   |
+| `background/warning-highlighted`        | `#DC9D00`   | `#D99B00`   |
+| `background/warning-highlighted-faded`  | `#FDB5000F` | `#F9B30014` |
+| `background/positive`                   | `#238649`   | `#357C4C`   |
+| `background/positive-faded`             | `#EFFDF2`   | `#1C211D`   |
+| `background/positive-highlighted`       | `#02763A`   | `#448A59`   |
+| `background/positive-highlighted-faded` | `#2386490F` | `#357C4C14` |
+| `background/disabled`                   | `#EEEEEE`   | `#292929`   |
+| `background/disabled-faded`             | `#F8F8F8`   | `#1C1C1C`   |
+| `background/page`                       | `#FFFFFF`   | `#0D0D0D`   |
+| `background/page-faded`                 | `#F8F8F8`   | `#121212`   |
+| `background/elevation-base`             | `#FFFFFF`   | `#161616`   |
+| `background/elevation-raised`           | `#FFFFFF`   | `#191919`   |
+| `background/elevation-overlay`          | `#FFFFFF`   | `#1D1D1D`   |
 
 ### border
 
 Borders, dividers and outlines. `neutral-faded` is the divider colour, and
 `neutral` is the stronger edge of outlined controls.
 
-| Token                   | Light     | Dark      |
-| ----------------------- | --------- | --------- |
-| `border/neutral`        | `#C1BDB5` | `#6D6C69` |
-| `border/neutral-faded`  | `#DAD6CD` | `#535250` |
-| `border/primary`        | `#3A4FD1` | `#3A4FD1` |
-| `border/primary-faded`  | `#C9D6FE` | `#202E84` |
-| `border/critical`       | `#C23B3B` | `#C23B3B` |
-| `border/critical-faded` | `#FFC8C3` | `#6D1216` |
-| `border/warning`        | `#E0A23A` | `#E0A23A` |
-| `border/warning-faded`  | `#FCD090` | `#503400` |
-| `border/positive`       | `#5B7457` | `#5B7457` |
-| `border/positive-faded` | `#CADFC6` | `#2E402C` |
-| `border/disabled`       | `#D9D7D2` | `#535250` |
+| Token                   | Light       | Dark        |
+| ----------------------- | ----------- | ----------- |
+| `border/neutral`        | `#0000001F` | `#FFFFFF1F` |
+| `border/neutral-faded`  | `#00000014` | `#FFFFFF14` |
+| `border/primary`        | `#0752EC`   | `#4E89FF`   |
+| `border/primary-faded`  | `#E4ECF9`   | `#292E38`   |
+| `border/critical`       | `#CE1F3B`   | `#ED696E`   |
+| `border/critical-faded` | `#F8E6E5`   | `#362B2A`   |
+| `border/warning`        | `#EDAA00`   | `#FFDCA2`   |
+| `border/warning-faded`  | `#FAE9CE`   | `#332D24`   |
+| `border/positive`       | `#0E7A3E`   | `#549A68`   |
+| `border/positive-faded` | `#E2EFE5`   | `#2A2F2B`   |
+| `border/disabled`       | `#0000000F` | `#FFFFFF0F` |
 
 ### foreground
 
@@ -111,28 +116,28 @@ status.
 
 | Token                      | Light     | Dark      |
 | -------------------------- | --------- | --------- |
-| `foreground/neutral`       | `#1F1E1C` | `#F3F1EC` |
-| `foreground/neutral-faded` | `#4F5359` | `#B9BEC6` |
-| `foreground/primary`       | `#3A4FD1` | `#A5BBFF` |
-| `foreground/critical`      | `#C23B3B` | `#FFA099` |
-| `foreground/warning`       | `#6F4A03` | `#E5B46C` |
-| `foreground/positive`      | `#445941` | `#AEC5AB` |
-| `foreground/disabled`      | `#9DA2A9` | `#6B6F76` |
+| `foreground/neutral`       | `#1F1F1F` | `#F2F2F2` |
+| `foreground/neutral-faded` | `#6F6F6F` | `#ABABAB` |
+| `foreground/primary`       | `#0C55EF` | `#82ADFF` |
+| `foreground/critical`      | `#C30A32` | `#FF8385` |
+| `foreground/warning`       | `#896100` | `#E1A100` |
+| `foreground/positive`      | `#147D41` | `#76C28B` |
+| `foreground/disabled`      | `#8F8F8F` | `#555555` |
 
 ### on-background
 
 Text and icons on a solid `background/<role>` fill. Each value keeps
-contrast on its fill: white on the darker fills, near-black on the lighter
-ones.
+contrast on its fill: white on the darker fills, black on the lighter ones
+(the warning fill, and the neutral fill in light mode).
 
 | Token                    | Light     | Dark      |
 | ------------------------ | --------- | --------- |
-| `on-background/neutral`  | `#1F1E1C` | `#F3F1EC` |
+| `on-background/neutral`  | `#000000` | `#FFFFFF` |
 | `on-background/primary`  | `#FFFFFF` | `#FFFFFF` |
 | `on-background/critical` | `#FFFFFF` | `#FFFFFF` |
-| `on-background/warning`  | `#1F1E1C` | `#1F1E1C` |
+| `on-background/warning`  | `#000000` | `#000000` |
 | `on-background/positive` | `#FFFFFF` | `#FFFFFF` |
-| `on-background/brand`    | `#1F1E1C` | `#1F1E1C` |
+| `on-background/brand`    | `#FFFFFF` | `#FFFFFF` |
 
 ### Brand, white and black
 
@@ -140,7 +145,7 @@ Fixed colours outside the roles, with the same value in both modes.
 
 | Token   | Light     | Dark      | Use                                      |
 | ------- | --------- | --------- | ---------------------------------------- |
-| `brand` | `#E2664B` | `#E2664B` | Brand identity (logo, marketing accents) |
+| `brand` | `#1860FA` | `#1860FA` | Brand identity (logo, marketing accents) |
 | `white` | `#FFFFFF` | `#FFFFFF` | Pure white                               |
 | `black` | `#000000` | `#000000` | Pure black, shadow colour                |
 

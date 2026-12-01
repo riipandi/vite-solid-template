@@ -38,11 +38,11 @@ Consequences:
 - (positive) Typed CSS variables, recipes for component variants, and sprinkles for layout, all extracted at build time.
 - (negative) Style code must live in `.css.ts` files, which export only serialisable values.
 
-### The design system follows Reshaped's structure, with this project's own values
+### The design system follows Reshaped's structure and colour values
 
 Context: the components need a consistent token set and component API to aim at.
 
-Decision: Reshaped's structure (colour roles with faded and highlighted variants, 4px units, radius, shadows, motion, viewports, z-index) and its component props, with the project's own hex values, the Geom font, and the title, label, and paragraph text style names. Reshaped is credited on the Design System page (`.storybook/stories/design-system.mdx`).
+Decision: Reshaped's structure (colour roles with faded and highlighted variants, 4px units, radius, shadows, motion, viewports, z-index) and its component props, with Reshaped's colour values (amended 2026-12-02, below), the Geom font, and the title, label, and paragraph text style names. Reshaped is credited on the Design System page (`.storybook/stories/design-system.mdx`).
 
 Consequences:
 
@@ -53,6 +53,8 @@ Alternatives considered:
 
 - A palette layer (Foundations to Tokens): rejected, colour tokens hold hex values directly; a palette added indirection without a second consumer.
 - OKLCH values: rejected, Figma stores sRGB hex, so hex keeps the sync exact.
+
+Amendment (2026-12-02, owner request): colour values follow Reshaped 4.3.0's default theme, Slate (`dist/themes/slate/theme.css`), converted from OKLCH to sRGB hex in `src/styles/colors.css.ts`. Out-of-gamut values are mapped by reducing chroma at fixed lightness and hue (CSS Color 4 gamut mapping); Reshaped's translucent values keep their alpha as eight-digit hex (`#00000008`). `onBackground.brand` maps to Reshaped's `on-brand`, and `brand` becomes Slate's blue, equal to `background.primary`. Shadows and every non-colour token are unchanged. Rejected: keeping the warm custom palette, which diverges from the parity target; OKLCH in code, rejected above. Cost: a visible re-colour of every screen; a component contrast check made against the old palette is redone.
 
 ### Tokens are TypeScript values with CSS variable names from their path
 
