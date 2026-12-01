@@ -1,14 +1,14 @@
 ---
-status: awaiting-approval
+status: in-progress
 created: 2026-12-02T05:42:32+07:00
-updated: 2026-12-02T06:12:32+07:00
+updated: 2026-12-02T06:30:00+07:00
 phases:
   - id: 1
     title: Dependency audit and build order
-    status: pending
-    note: none (plan-00001 is done)
+    status: committed (hash recorded by the phase 2 commit)
+    note: 'The audit is `audit/audit-00001-component-dependencies.md`: the order stands, no component moves. Decisions D7 to D12 record the five open points; D2 and D3 are amended (no `[data-focus-visible]`; Keyline Icons replace hand-written glyphs).'
   - id: 2
-    title: Shared foundations (glyphs, control, field, surface, menu-item)
+    title: Shared foundations (Icon, control, field, surface, menu-item)
     status: pending
     note: none
   - id: 3
@@ -61,76 +61,83 @@ Roadmap entry RI-1 (`roadmap/roadmap-00001-reshaped-parity.md`) asks for every K
 - **Reference implementation**: Button (`src/components/core/button/`): recipe with `createVar` sizes and colours, per-size `paddingBlock`/`paddingInline`/`gap` from `unit` (`button.css.ts:109-144`), Kobalte `Button`/`Link` with Reshaped props, tests on role, attribute leakage, and icon-only labelling (`button.test.tsx`).
 - **Shared styling**: `focusRing` and `glyphSize` in `src/styles/utils.css.ts:14-28`; the header says a recipe moves there when a second component needs it (`utils.css.ts:6-9`). No control, field, surface, or menu-item recipe exists.
 - **Kobalte**: `@kobalte/core@2.0.0`, `@kobalte/vanilla-extract@0.5.0` (`pnpm-lock.yaml:587,599`). Gaps against Reshaped: no checkbox group (`node_modules/@kobalte/core/dist/checkbox/index.js:1`); `image` is `Root/Img/Fallback`, an avatar primitive (`image/index.js:1`); `alert` is only `Root` (`alert/index.js:1`); `drawer` re-exports Dialog parts (`drawer/index.js:1`); `accordion` imports `collapsible`; `toggle-group` imports `toggle-button`.
-- **No icon source**: `package.json` has no icon package.
+- **No icon source**: `package.json` has no icon package; D3 adds Keyline Icons through `unplugin-icons`.
 - **Storybook**: set up by `plan-00001-storybook-setup.md` (`.storybook/`, `pnpm storybook`); Button, View, Text, and ThemeToggle have stories, and the 54 placeholder stories are deleted. A component's story lands with the component.
-- **Dependency audit (researcher, 2026-12-02)**: Reshaped's composition read from `reshaped@4.3.0` (MIT) `dist/components/*`, Kobalte's from `node_modules/@kobalte/core/dist/*`. Its graph is the order below; phase 1 re-verifies it and records it.
+- **Dependency audit (researcher, 2026-12-02)**: Reshaped's composition read from `reshaped@4.3.0` (MIT) `dist/components/*`, Kobalte's from `node_modules/@kobalte/core/dist/*`. Its graph is the order below; phase 1 re-verified it against the sources and recorded the result in `audit/audit-00001-component-dependencies.md`.
 
-### Dependency graph (input to phase 1)
+### Dependency graph (verified by `audit-00001`, with its corrections applied)
 
-| Component     | Composes (Reshaped)                                                | Needs from foundations                     |
-| ------------- | ------------------------------------------------------------------ | ------------------------------------------ |
-| divider       | Text label                                                         | none                                       |
-| skeleton      | View                                                               | none                                       |
-| badge         | Icon (Close), Text                                                 | glyphs                                     |
-| link          | Icon                                                               | none                                       |
-| image         | none (Avatar uses Kobalte `image`)                                 | none                                       |
-| card          | View, actionable                                                   | none                                       |
-| alert         | Icon, Text, View                                                   | none                                       |
-| progress      | none                                                               | none                                       |
-| resizable     | View                                                               | none                                       |
-| text-field    | FormControl, Icon                                                  | control, field                             |
-| otp-field     | FormControl, Text                                                  | control, field                             |
-| file-field    | View                                                               | field                                      |
-| checkbox      | FormControl, Icon (Checkmark)                                      | field, glyphs                              |
-| radio-group   | FormControl, Text                                                  | field                                      |
-| switch        | FormControl, Text                                                  | field                                      |
-| slider        | FormControl, Text                                                  | field                                      |
-| toggle-button | Button                                                             | none                                       |
-| collapsible   | Expandable                                                         | none                                       |
-| accordion     | collapsible, Icon (ChevronDown)                                    | glyphs                                     |
-| tabs          | Icon (scroll chevrons)                                             | glyphs                                     |
-| breadcrumbs   | Button, Link, Icon (ChevronRight, DotsHorizontal)                  | glyphs                                     |
-| pagination    | Button, Icon (ChevronLeft/Right)                                   | glyphs                                     |
-| number-field  | text-field, Icon (ChevronUp/Down, Plus, Minus)                     | control, field, glyphs                     |
-| toggle-group  | toggle-button                                                      | none                                       |
-| calendar      | Button, Icon (ChevronLeft/Right)                                   | glyphs                                     |
-| popover       | Flyout, Dismissible (Button + Close)                               | surface, glyphs                            |
-| tooltip       | Flyout, inverted surface                                           | surface                                    |
-| dialog        | Overlay, Text                                                      | surface                                    |
-| drawer        | dialog                                                             | surface                                    |
-| toast         | Button, Icon, View, Text                                           | surface                                    |
-| dropdown-menu | Popover look, MenuItem, Icon (ChevronRight)                        | surface, menu-item, glyphs                 |
-| context-menu  | dropdown-menu                                                      | surface, menu-item                         |
-| select        | DropdownMenu items, FormControl, Icon (Checkmark, ChevronVertical) | control, field, surface, menu-item, glyphs |
-| combobox      | DropdownMenu, TextField                                            | control, field, surface, menu-item         |
+| Component     | Composes (Reshaped)                                                       | Needs from foundations                   |
+| ------------- | ------------------------------------------------------------------------- | ---------------------------------------- |
+| divider       | Text label                                                                | none                                     |
+| skeleton      | View                                                                      | none                                     |
+| badge         | Actionable, Icon (Close), Text                                            | Icon                                     |
+| link          | Actionable, Icon                                                          | Icon                                     |
+| image         | none (Avatar: Icon, Image, View; built on Kobalte `image`)                | Icon                                     |
+| card          | View, Actionable                                                          | surface                                  |
+| alert         | Icon, Text, View                                                          | Icon                                     |
+| progress      | none                                                                      | none                                     |
+| resizable     | View                                                                      | none                                     |
+| text-field    | FormControl, Icon                                                         | control, field                           |
+| otp-field     | FormControl, Text, View                                                   | control, field                           |
+| file-field    | View                                                                      | field                                    |
+| checkbox      | FormControl, HiddenInput, Icon (Checkmark)                                | field, Icon                              |
+| radio-group   | FormControl, Text                                                         | field                                    |
+| switch        | FormControl, Text                                                         | field                                    |
+| slider        | FormControl, Text, inverted theme (value label)                           | field, surface (inverted)                |
+| toggle-button | Button                                                                    | none                                     |
+| collapsible   | Expandable                                                                | none                                     |
+| accordion     | collapsible, Actionable, Icon (ChevronDown), View                         | Icon                                     |
+| tabs          | Actionable, HiddenInput, Icon (scroll chevrons), Text                     | Icon                                     |
+| breadcrumbs   | Button, Link, Icon (ChevronRight, DotsHorizontal)                         | Icon                                     |
+| pagination    | Button, Icon (ChevronLeft/Right)                                          | Icon                                     |
+| number-field  | text-field styles (not the component), Icon (ChevronUp/Down, Plus, Minus) | control, field, Icon                     |
+| toggle-group  | toggle-button                                                             | none                                     |
+| calendar      | Button, Icon (ChevronLeft/Right)                                          | Icon                                     |
+| popover       | Flyout, Dismissible (Button + Close)                                      | surface, Icon                            |
+| tooltip       | Flyout, inverted surface                                                  | surface                                  |
+| dialog        | Overlay, Text                                                             | surface, Icon (Close)                    |
+| drawer        | dialog                                                                    | surface                                  |
+| toast         | Button, Icon, View, Text                                                  | surface, Icon                            |
+| dropdown-menu | Popover look (style), MenuItem, Icon (ChevronRight)                       | surface, menu-item, Icon                 |
+| context-menu  | dropdown-menu                                                             | surface, menu-item                       |
+| select        | DropdownMenu items, FormControl, Icon (Checkmark, ChevronVertical)        | control, field, surface, menu-item, Icon |
+| combobox      | DropdownMenu and TextField looks (styles)                                 | control, field, surface, menu-item       |
 
 ### Decisions
 
 - **D1 (2026-12-02): build in waves from the dependency graph, after an audit phase.** Wave 1 holds leaves; wave 2 needs only the foundations; wave 3 composes a wave-2 component (number-field on text-field, toggle-group on toggle-button, accordion on collapsible); wave 4 adds overlays; wave 5 the menus and pickers. Phase 1 re-verifies the graph and fixes the order before any code. The cost: one audit phase before the first component. Rejected: grouping by family alone, it put pickers before the surface they need (the previous draft of this plan).
-- **D2 (2026-12-02): five shared foundations land before any component**, in `src/styles/utils.css.ts` unless named otherwise: `control` (box height, padding, border, radius per `ControlSize`, from Button's units), `field` (label, description, and error message styles for Kobalte's form-control parts), `surface` (raised and overlay background, border, shadow, radius; an inverted variant for tooltip), `menuItem` (shared by select, combobox, dropdown-menu, context-menu), and the glyphs. State comes from `componentStateStyles` (`[data-invalid]`, `[data-disabled]`, `[data-highlighted]`, `[data-focus-visible]`). The surface and menu-item recipes break the picker-to-menu dependency: it becomes a style dependency, not a component one. Rejected: building them inside the first consumer, which moves code later.
-- **D3 (2026-12-02): glyphs are inline SVG components in `src/components/extra/icon/`**, with an `Icon` wrapper at Reshaped Icon parity (`svg`, `size`, `color`, `autoWidth`). Set: ChevronDown, ChevronUp, ChevronLeft, ChevronRight, ChevronVertical, Checkmark, Minus (checkbox indeterminate, number-field), Plus, Close, DotsHorizontal. This takes Icon out of RI-2. Alert and Toast take a user-supplied `icon`. Rejected: an icon package, a new dependency.
+- **D2 (2026-12-02): five shared foundations land before any component**, in `src/styles/utils.css.ts` unless named otherwise: `control` (box height, padding, border, radius per `ControlSize`, from Button's units), `field` (label, description, and error message styles for Kobalte's form-control parts), `surface` (raised and overlay background, border, shadow, radius; an inverted variant for tooltip), `menuItem` (shared by select, combobox, dropdown-menu, context-menu), and the `Icon` wrapper (D3). State comes from `componentStateStyles` (`[data-invalid]`, `[data-disabled]`, `[data-highlighted]`, `[data-selected]`, `[data-checked]`); keyboard focus is `:focus-visible` (`:focus-within` on a wrapper around an input), because Kobalte sets no `data-focus-visible` and `componentStateStyles` has no such key (audit F-02, amended 2026-12-02). The surface and menu-item recipes break the picker-to-menu dependency: it becomes a style dependency, not a component one; the same holds for number-field on text-field and combobox on text-field and dropdown-menu, since Kobalte's number-field, combobox, and select import neither (audit F-05). Rejected: building them inside the first consumer, which moves code later.
+- **D3 (2026-12-02, revised the same day by the owner): glyphs are Keyline Icons through `unplugin-icons`, wrapped by an `Icon` component in `src/components/extra/icon/`.** Keyline ships no Solid package; its documented Solid path is `unplugin-icons` with `Icons({ compiler: 'solid', scale: 1 })`, imported as `import IconChevronDown from '~icons/keyline-icons/chevron-down'`. The Vite config of the app (which the `unit` Vitest project extends) and `.storybook/vite.config.ts` (which the `storybook` project extends) carry the plugin. `Icon` takes the glyph as `svg` and sizes and colours it at Reshaped Icon parity (`svg`, `size`, `color`, `autoWidth`; a number `size` is a multiple of `unit.x1`, as in Reshaped's height resolver), and hides it from assistive technology unless it is given a label. Components import the Keyline icons they need directly; no glyph set is re-exported. Names verified in `@iconify-json/keyline-icons@1.2.27` (24×24, stroke 2): `chevron-down`, `chevron-up`, `chevron-left`, `chevron-right`, `chevrons-up-down` (the vertical chevron), `check`, `minus`, `plus`, `x` (close), `more-horizontal` (dots). The cost: two development dependencies, `unplugin-icons` and `@iconify-json/keyline-icons`, approved for this purpose only (`rules.md`, "Approved"); a virtual module the type checker needs a declaration for (`unplugin-icons/types/solid`). This takes Icon out of RI-2. Alert and Toast take a user-supplied `icon`. Rejected: the original D3, hand-written inline SVG components, which copied icon shapes by hand; a runtime icon component (`@iconify/...`) or another icon family, they add a runtime dependency or a second style; hand-copying Keyline's SVG into the tree, which the owner ruled out.
 - **D4 (2026-12-02): behaviour and state props from Kobalte, visual props from Reshaped.** State and events keep Kobalte's names (`open`/`onOpenChange`, `value`/`defaultValue`/`onChange`, `checked`, `disabled`, `validationState`); visual props take Reshaped's (`size`, `variant`, `color`, `position`, `padding`, `elevated`, `rounded`). Multi-part components export Kobalte's anatomy as a namespace (`Tabs.List`, `Tabs.Trigger`, `Tabs.Content`), each part polymorphic. Rejected: Reshaped state names over Kobalte, a translation layer that hides Kobalte's docs.
 - **D5 (2026-12-02): export names follow the Kobalte folder** (`Dialog`, `Drawer`, `Collapsible`, `Combobox`, `FileField`, `OtpField`, `Progress`); Reshaped extras live beside their primitive: `CheckboxGroup` in `checkbox/` (hand-built over Kobalte `Checkbox`, since Kobalte has no group), `Avatar` in `image/` (on Kobalte `image`, while `Image` is a plain `<img>` wrapper), `TextArea` in `text-field/`.
 - **D6 (2026-12-02): every component lands with its stories** (`<name>.stories.tsx`: a `Playground` with controls, one story per visual prop, a `play` for its keyboard path), which replaces a showcase route.
 
+- **D7 (2026-12-02, phase 1): the wave order stands.** `audit-00001` found no back edge: link (phase 3) precedes breadcrumbs (6), toggle-button (5) precedes toggle-group (7), collapsible precedes accordion in phase 6, dialog precedes drawer in phase 8, dropdown-menu precedes context-menu in phase 9. Several rows of the graph were incomplete (audit F-01, F-03) and are corrected above; none moves a component. Rejected: moving number-field earlier, it needs text-field's stylesheet.
+- **D8 (2026-12-02, phase 1): the checkbox indeterminate mark is the `minus` glyph in `Checkbox.Indicator`**, styled from `[data-indeterminate]`. Kobalte mounts the Indicator while checked or indeterminate and sets the input's native `indeterminate`; Reshaped's `.dash` span is the same dash. Rejected: a custom dash element, it duplicates the glyph.
+- **D9 (2026-12-02, phase 1): the tooltip keeps Kobalte's group mechanism with Reshaped's timings.** Kobalte's tooltip has a module-level skip timer (open delay 700, close delay 300, skip delay 300); Reshaped's cooldown is 600 ms to open and 500 ms to skip. The Tooltip sets `openDelay` 600 and `skipDelayDuration` 500 and keeps Kobalte's `closeDelay`. Phase 8 checks that touch hover does not open it (Reshaped's `disableTouchTrigger`). Rejected: a tooltip-group component, Kobalte already shares the timer.
+- **D10 (2026-12-02, phase 1): the inverted surface re-assigns the colour contract.** Dark tokens exist only on `:root[data-theme="dark"]` and under the OS preference when `data-theme` is absent, so a subtree cannot flip by attribute. The `surface` inverted variant assigns `assignVars(colors, colorValues[opposite])` with three selectors (default: dark values; `:root[data-theme="dark"] &` and `:root:not([data-theme]) &` under `prefers-color-scheme: dark`: light values). The shadow keeps the current mode's value, since the per-mode shadow values are not exported. Tooltip and the slider's value label use it. Rejected: a second theme scope in `colors.css.ts`, a token change for one variant; a `Theme` component, no subtree theme exists.
+- **D11 (2026-12-02, phase 1): the Calendar's first weekday follows the locale.** Kobalte takes it from `UIProvider`'s locale (or the `locale` prop) through `Intl` week info; there is no `firstWeekDay` prop. Reshaped's `range`, `min`, and `max` become Kobalte's `selectionMode`, `minValue`, and `maxValue` (D4). Rejected: a `firstWeekDay` prop, it would override the locale with a number Kobalte does not read.
+- **D12 (2026-12-02, phase 1): the menus use `dismissable-layer`**, so Escape closes the top-most layer first (a sub-menu before its menu), as do popover, tooltip, dialog, select, and combobox. No menu-specific dismissal code is written; phase 9 asserts the order.
+
 ### Shape and enforcement points
 
-| What                 | Where                                                         | The record                                                  |
-| -------------------- | ------------------------------------------------------------- | ----------------------------------------------------------- |
-| Build order (D1)     | `audit/audit-00001-…` (phase 1); this plan's phases           | The verified graph and waves.                               |
-| Foundations (D2, D3) | `styling.md`, "Tokens" and "Kobalte"; `.storybook/stories/design-system.mdx` | Control box, field, surface, menu item, glyph set.          |
-| Prop split (D4, D5)  | `styling.md`, "Kobalte"; `architecture.md`, Kobalte record    | State from Kobalte, visuals from Reshaped, Kobalte anatomy. |
-| Components           | `DESIGN.md`, "Components"; `CHANGELOG.md`, "Unreleased"       | One line per component, in the phase that lands it.         |
-| Roadmap              | `roadmap-00001`, RI-1 and RI-2                                | RI-1 `taken (plan-00002)`, then `landed`; Icon leaves RI-2. |
+| What                 | Where                                                                        | The record                                                             |
+| -------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Build order (D1)     | `audit/audit-00001-…` (phase 1); this plan's phases                          | The verified graph and waves.                                          |
+| Foundations (D2, D3) | `styling.md`, "Tokens" and "Kobalte"; `.storybook/stories/design-system.mdx` | Control box, field, surface, menu item, `Icon` and its Keyline source. |
+| Prop split (D4, D5)  | `styling.md`, "Kobalte"; `architecture.md`, Kobalte record                   | State from Kobalte, visuals from Reshaped, Kobalte anatomy.            |
+| Components           | `DESIGN.md`, "Components"; `CHANGELOG.md`, "Unreleased"                      | One line per component, in the phase that lands it.                    |
+| Roadmap              | `roadmap-00001`, RI-1 and RI-2                                               | RI-1 `taken (plan-00002)`, then `landed`; Icon leaves RI-2.            |
 
 ### Execution rules
 
 - **Starts after `plan-00001-storybook-setup.md` is `done`** (it is; the plan is in `archive/`).
 - **Atomic commit per phase**, authorized by the owner's per-phase go-ahead; each phase names its message. After the last phase the agent recommends the closing commit.
-- **Execution waits for "continue with phase N".** Phase 1 may move a component between phases; the owner approves the changed order before phase 2.
+- **Execution waits for "continue with phase N".** Phase 1 moved no component (D7), so phase 2 needs no order approval.
 - **Within a phase, components are built in the order listed**, since later ones may compose earlier ones.
 - **Branch**: `solid-v2` unless the owner names another.
-- **No new dependency, no compatibility shim, no new token**: a component that needs one stops the phase and asks.
+- **No new dependency, no compatibility shim, no new token**: a component that needs one stops the phase and asks. The one exception is D3's `unplugin-icons` and `@iconify-json/keyline-icons`, installed in phase 2 and listed in `rules.md`, "Approved".
 - **Every component, the same contract**: its Kobalte primitive; tokens only; state from Kobalte data attributes via `componentStateStyles`; visual props as recipe variants that never reach the DOM; polymorphic root; props read, never destructured; `/** */` comments; sample data from Dan Brown or Harry Potter; the `TODO` doc block replaced by a doc block naming the Kobalte and Reshaped references.
 - **Every component, the same checks**: `<name>.test.tsx` (role and accessible name, prop leakage, one state transition after `flush()`, `expectNoDiagnostics` on an interaction) and `<name>.stories.tsx` (D6), green under the Storybook a11y gate.
 - **Riskiest phase is 8 (overlays)**: portals, focus trap, scroll lock. Undo: revert the phase commit; phase 9 waits for phase 8 to be green.
@@ -138,13 +145,13 @@ Roadmap entry RI-1 (`roadmap/roadmap-00001-reshaped-parity.md`) asks for every K
 ### Phases
 
 1. **Dependency audit and build order**: re-verify the graph above against `reshaped@4.3.0` source and Kobalte 2.0 dist; settle the open points (Reshaped Checkbox's indeterminate mark, Tooltip group delays against Kobalte tooltip, the tooltip surface inversion, Calendar's first weekday from `UIProvider`'s locale, whether Kobalte menus use `dismissable-layer`); write `audit/audit-00001-component-dependencies.md` with the verified waves. Validation: every row cites `file:line`; the waves have no back edge (each dependency sits in an earlier phase). _Commit: `docs: audit component dependencies and fix the build order`._
-2. **Shared foundations**: `control`, `field`, `surface`, `menuItem` in `utils.css.ts` (D2); `src/components/extra/icon/` with `Icon` and the D3 glyphs; stories for Icon and a story per recipe. Validation: matrix; `grep -cE "export const (control|field|surface|menuItem)" src/styles/utils.css.ts` is 4. _Commit: `feat(styles): add control, field, surface, and menu item recipes with the icon set`._
+2. **Shared foundations**: install `unplugin-icons` and `@iconify-json/keyline-icons` and add `Icons({ compiler: 'solid', scale: 1 })` to `vite.config.ts` and `.storybook/vite.config.ts` (D3); `control`, `field`, `surface` (with the inverted variant, D10), `menuItem` in `utils.css.ts` (D2); `src/components/extra/icon/` with `Icon` (D3); stories for Icon and a story per recipe; the Keyline credit in `README.md` and `DESIGN.md`. Validation: matrix; `grep -cE "export const (control|field|surface|menuItem)" src/styles/utils.css.ts` is 4; `pnpm build` bundles only the icons used; a Button and a `control` box of each size have equal heights. _Commit: `feat(styles): add control, field, surface, and menu item recipes with the icon set`._
 3. **Wave 1, leaves**: Divider (`vertical`, `blank`, label), Skeleton (`variant`, `width`, `height`, `borderRadius`), Badge (variants, colours, sizes, `rounded`, `icon`, `onDismiss`), Link (`variant`, `color`, `icon`), Image (`width`, `height`, `aspectRatio`, `borderRadius`, `fallback`) and Avatar (`src`, `initials`, `icon`, `size`, `color`, `variant`, `squared`), Card (`padding`, `elevated`, `selected`, `href`, `onClick`), Alert (`color`, `icon`, `title`, `actionsSlot`, `inline`, `bleed`), Progress (`value`, `min`, `max`, `size`, `color`), Resizable (handle look, `direction`). _Commit: `feat(components): add divider, skeleton, badge, link, image, card, alert, progress, and resizable`._
 4. **Wave 2, text inputs**: TextField and TextArea (`size`, `variant` outline/faded/headless, `icon`, `endIcon`, `startSlot`, `endSlot`, `prefix`, `suffix`), OtpField (`valueLength`, `size`, `mode`), FileField (drop zone, `inline`). Validation adds: a TextField and a Button of each size have equal heights (`getBoundingClientRect`); `[data-invalid]` shows the critical border. _Commit: `feat(components): add text-field, otp-field, and file-field`._
 5. **Wave 2, choice controls**: Checkbox and CheckboxGroup (`size`, indeterminate), RadioGroup (`size`, `direction`), Switch (`size`), Slider (`range`, `step`, `size`, value labels), ToggleButton (Button looks with `[data-pressed]`). Validation adds: `Space` and arrow keys change each control. _Commit: `feat(components): add checkbox, radio-group, switch, slider, and toggle-button`._
 6. **Disclosure and navigation**: Collapsible (height animation, none under reduced motion), then Accordion on it, Tabs (`variant` bordered/pills/pills-elevated/borderless, `size`, `direction`, `itemWidth`), Breadcrumbs (`separator`, `color`, collapsed items), Pagination (`total`, `previousAriaLabel`, `nextAriaLabel`). Validation adds: arrow keys switch tabs and accordion items. _Commit: `feat(components): add collapsible, accordion, tabs, breadcrumbs, and pagination`._
-7. **Wave 3, composites**: NumberField on TextField (stepper buttons), ToggleGroup on ToggleButton (`selectionMode`, `orientation`), Calendar (`range`, `min`, `max`, first weekday). _Commit: `feat(components): add number-field, toggle-group, and calendar`._
-8. **Wave 4, overlays**: Popover (`position`, `width`, `padding`, `variant`), Tooltip (`position`, `text`), Dialog (Modal centred: `size`, `padding`), Drawer (Modal sides: `position`, `size`), Toast (`color`, `icon`, `title`, `actionsSlot`, region `position`, `timeout`); z-index from `zIndex`, motion from `duration`/`easing`, none under reduced motion. Validation adds: a Dialog traps focus, closes on `Escape`, returns focus to its trigger, and locks page scroll. Undo: revert the commit. _Commit: `feat(components): add popover, tooltip, dialog, drawer, and toast`._
+7. **Wave 3, composites**: NumberField on TextField (stepper buttons), ToggleGroup on ToggleButton (`selectionMode`, `orientation`), Calendar (`selectionMode`, `minValue`, `maxValue`; first weekday from the locale, D11). _Commit: `feat(components): add number-field, toggle-group, and calendar`._
+8. **Wave 4, overlays**: Popover (`position`, `width`, `padding`, `variant`), Tooltip (`position`, `text`; D9), Dialog (Modal centred: `size`, `padding`), Drawer (Modal sides: `position`, `size`), Toast (`color`, `icon`, `title`, `actionsSlot`, region `position`, `timeout`); z-index from `zIndex`, motion from `duration`/`easing`, none under reduced motion. Validation adds: a Dialog traps focus, closes on `Escape`, returns focus to its trigger, and locks page scroll. Undo: revert the commit. _Commit: `feat(components): add popover, tooltip, dialog, drawer, and toast`._
 9. **Wave 5, menus and pickers**: DropdownMenu (items, sections, separators, sub-menus, checkbox and radio items, `size`), ContextMenu on its stylesheet, Select (`control` trigger, `placeholder`, `startSlot`), Combobox (Autocomplete look). Validation adds: a Select opens with `ArrowDown`, picks "Sophie Neveu", closes with focus on the trigger; `Escape` closes a sub-menu first; `grep -rl "TODO: Reshaped parity, phase 1." src/components/core` returns nothing. _Commit: `feat(components): add dropdown-menu, context-menu, select, and combobox`._
 10. **Docs sync, ledger close, handover**: the rows in "Shape and enforcement points"; `README.md` features; roadmap RI-1 to `landed (<hash>)`; this plan to `done` and `archive/`; index rows; a handover. Validation: every export and path the docs name resolves; index statuses match the status lines. _Commit: `docs: record the Reshaped parity components and close plan-00002`._
 11. **Final validation**: the matrix over the tree. _Commit: none if green._
