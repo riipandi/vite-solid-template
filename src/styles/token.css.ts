@@ -1,6 +1,6 @@
 import { assignVars, fallbackVar, globalStyle } from '@vanilla-extract/css'
 import { createTheme, createThemeContract } from '@vanilla-extract/css'
-import { themeLayer } from './contract.ts'
+import { themeLayer } from './contract.css.ts'
 import { fontSans, fontMono } from './fonts.css.ts'
 
 export const vars = createThemeContract({

@@ -1,5 +1,5 @@
 import { globalStyle } from '@vanilla-extract/css'
-import { resetLayer } from './contract'
+import { resetLayer } from './contract.css'
 
 globalStyle(':where(*, *::before, *::after)', {
   '@layer': {

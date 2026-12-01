@@ -1,5 +1,5 @@
 import { globalStyle } from '@vanilla-extract/css'
-import { baseLayer, utilitiesLayer } from './contract.ts'
+import { baseLayer, utilitiesLayer } from './contract.css.ts'
 import './fonts.css.ts'
 import './reset.css.ts'
 
