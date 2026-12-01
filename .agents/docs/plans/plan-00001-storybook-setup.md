@@ -1,16 +1,17 @@
 ---
-status: awaiting-approval
+status: in-progress
 created: 2026-12-02T06:05:00+07:00
-updated: 2026-12-02T06:05:00+07:00
+updated: 2026-12-02T06:30:00+07:00
 phases:
   - id: 1
     title: Dependencies and the Vitest project split
-    status: pending
-    note: none
+    status: committed (19f2261)
+    note: '`.storybook/main.ts` landed here: `storybookTest()` loads the Storybook config when Vitest reads `vite.config.ts`, so `--project unit` fails without it. `remark-gfm` needs no `minimumReleaseAgeExclude` entry (4.0.1 is old enough).'
   - id: 2
     title: Storybook config, theme toolbar, and gates
-    status: pending
-    note: none
+    status: in-progress
+    note: '`addon-mcp` starts with the Solid framework (dev server ready on 6006). `docs-container.ts` replaces `docs-container.tsx`: a React container cannot be written without a React dependency, so it calls `DocsContainer` as a function. `--no-open` was removed in Storybook 11 (opening is opt-in), so the script drops it.'
+
   - id: 3
     title: Stories for the built components and the catalog pages
     status: pending

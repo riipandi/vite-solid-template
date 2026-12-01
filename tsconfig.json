@@ -36,6 +36,6 @@
             "#/*": ["./src/*"]
         }
     },
-    "include": ["**/*.ts", "**/*.tsx"],
+    "include": ["**/*.ts", "**/*.tsx", ".storybook/**/*.ts", ".storybook/**/*.tsx"],
     "exclude": [".output", ".tanstack", ".wrangler", "build", "dist", "public", "temp"]
 }
