@@ -15,6 +15,11 @@ minimumReleaseAgeExclude:
   - solid-js
   - "@solidjs/*"
   - filesystem-routing
+  # Storybook 11 shipped on 2026-12-01 and its Solid framework is a prerelease
+  # build; exclude them until the release-age window has passed.
+  - storybook
+  - "@storybook/*"
+  - storybook-solidjs-vite
   - "@oxlint/binding-android-arm-eabi@1.96.0"
   - "@oxlint/binding-android-arm64@1.96.0"
   - "@oxlint/binding-darwin-arm64@1.96.0"

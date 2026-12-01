@@ -1,4 +1,5 @@
 import solid from '@solidjs/vite-plugin'
+import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin'
 import { playwright } from '@vitest/browser-playwright'
 import { fileRoutes } from 'filesystem-routing/vite'
@@ -26,13 +27,34 @@ export default defineConfig(({ mode }) => ({
   server: { port: 3000 },
   preview: { port: 3000 },
   test: {
-    globals: false,
-    setupFiles: ['./vitest-setup.ts'],
-    browser: {
-      enabled: true,
-      provider: playwright(),
-      headless: true,
-      instances: [{ browser: 'chromium' }]
-    }
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'unit',
+          globals: false,
+          setupFiles: ['./vitest-setup.ts'],
+          browser: {
+            enabled: true,
+            provider: playwright(),
+            headless: true,
+            instances: [{ browser: 'chromium' }]
+          }
+        }
+      },
+      {
+        extends: './.storybook/vite.config.ts',
+        plugins: [storybookTest({ configDir: './.storybook' })],
+        test: {
+          name: 'storybook',
+          browser: {
+            enabled: true,
+            provider: playwright(),
+            headless: true,
+            instances: [{ browser: 'chromium' }]
+          }
+        }
+      }
+    ]
   }
 }))
