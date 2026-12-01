@@ -9,16 +9,16 @@
  * </I18nProvider>
  */
 
-import { I18nProvider } from "@kobalte/core/i18n";
-import type { JSX } from "@solidjs/web";
+import { I18nProvider } from '@kobalte/core/i18n'
+import type { JSX } from '@solidjs/web'
 
 export interface UIProviderProps {
   /** Contents that should have the locale applied. */
-  children?: JSX.Element;
+  children?: JSX.Element
   /** The locale to apply to the children. */
-  locale?: string;
+  locale?: string
 }
 
 export function UIProvider(props: UIProviderProps) {
-  return <I18nProvider locale={props.locale}>{props.children}</I18nProvider>;
+  return <I18nProvider locale={props.locale}>{props.children}</I18nProvider>
 }
