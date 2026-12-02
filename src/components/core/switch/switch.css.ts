@@ -67,7 +67,7 @@ export const switchControl = recipe({
       boxSizing: 'border-box',
       width,
       height,
-      border: `2px solid transparent`,
+      border: `${unit.x0_5} solid transparent`,
       borderRadius: radius.circular,
       backgroundColor: background.neutral,
       cursor: 'pointer',

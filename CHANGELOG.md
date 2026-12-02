@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Divider, Skeleton, Badge, Link, Image, Avatar, Card, Alert, Progress, and Resizable on their Kobalte primitives, with Reshaped's looks, tests, and Storybook stories.
 - TextField (with a multiline text area), OtpField, and FileField on Kobalte, with label, description, and error message parts, glyphs, slots and affixes, and a drop zone with a list of chosen files. A field and a Button of one size are one height.
 - Checkbox (with CheckboxGroup), RadioGroup, Switch, Slider, and ToggleButton on Kobalte, with Reshaped's looks: three sizes, label, description, and error message parts, indeterminate and invalid states, a range slider with value labels, and Button's looks with a pressed fill. Tests and Storybook stories cover the keyboard paths.
+- Collapsible, Accordion, Tabs, Breadcrumbs, and Pagination on Kobalte, with Reshaped's looks: a height animation on opening that stops under reduced motion, four tab variants with a sliding indicator, collapsing breadcrumbs, and page buttons with ellipses. Tests and Storybook stories cover the arrow-key, Home, End, Space, and Enter paths.
 - Agent workflow: `AGENTS.md`, agent docs and skills in `.agents/`, and Claude Code settings and project agents in `.claude/`.
 
 ### Changed

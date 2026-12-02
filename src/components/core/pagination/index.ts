@@ -1,1 +1,1 @@
-export default {}
+export { Pagination, type PaginationProps } from './pagination'

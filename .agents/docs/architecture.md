@@ -1,6 +1,6 @@
 # Architecture
 
-updated: 2026-12-02T07:35:00+07:00
+updated: 2026-12-02T08:15:00+07:00
 
 The architecture and the reasoning behind it. The layout lives in `shape.md`; the binding rules derived from these decisions live in `rules.md`, `solid.md`, and `styling.md`. This file keeps the why, so a settled decision is not re-litigated.
 

@@ -88,6 +88,11 @@ The page uses the page background. Cards use the base elevation; popovers and me
 - **Switch.** A pill with a sliding thumb in three sizes, primary when on; a checked switch that is disabled stays recognisably on at 40% strength. The pill can come after the label.
 - **Slider.** A bar with a primary fill and one round thumb per value, so two values make a range, in three sizes; a value label (an inverted panel) rises above a thumb on hover, press, or keyboard focus. The label and the current value share a row above the bar.
 - **Toggle button.** A Button that stays on or off: every Button variant, colour, and size, with a stronger fill when pressed.
+- **Collapsible.** A ghost Button that opens and closes its content, which slides open by height with a fade, closes at once, and holds still under reduced motion.
+- **Accordion.** Sections separated by hairlines; each title is a full-width row with a chevron at the end (or the start) that turns while the section is open. One section at a time, or several.
+- **Tabs.** A row or a column of triggers in four looks: bordered and borderless underlines, pills, and raised pills; three sizes; the indicator slides to the selected trigger, and the triggers can share the list's width.
+- **Breadcrumbs.** The path to the current page as links with chevron, text, or glyph separators in neutral or primary; the current page is plain text, and a long trail collapses behind a button.
+- **Pagination.** Previous and next icon buttons around small page buttons, the current page a solid primary button, with ellipses on a long list.
 - **Theme toggle.** A ghost icon button that cycles system, dark, and light mode.
 
 Components built on Kobalte take their keyboard, focus, and ARIA behaviour from it; their look follows the Reshaped component of the same role.

@@ -1,14 +1,14 @@
 ---
 status: open
 created: 2026-12-02T07:30:00+07:00
-updated: 2026-12-02T07:30:00+07:00
-summary: 'Kobalte 2.0 Slider never lets a thumb change its value, nests a focusable input in the thumb, and prints reactivity diagnostics on mount; RadioGroup.Label prints a perf diagnostic. The wrappers work around the first two and the tests and stories allow the codes. The count matches the items listed.'
-count: 4
+updated: 2026-12-02T08:10:00+07:00
+summary: 'Kobalte 2.0 Slider never lets a thumb change its value, nests a focusable input in the thumb, and prints reactivity diagnostics on mount; RadioGroup.Label and Tabs print perf diagnostics; the Collapsible unmounts its content at once on close. The wrappers work around the first two and the tests and stories allow the codes. The count matches the items listed.'
+count: 6
 ---
 
-# Kobalte Slider and RadioGroup defects
+# Kobalte Slider, RadioGroup, Tabs, and Collapsible defects
 
-> Found while building `src/components/core/slider` and `radio-group`; all evidence is in `node_modules/@kobalte/core@2.0.0/dist`. Not filed upstream: the owner decides.
+> Found while building `src/components/core/slider`, `radio-group`, `tabs`, and `collapsible`; all evidence is in `node_modules/@kobalte/core@2.0.0/dist`. Not filed upstream: the owner decides.
 
 ## No slider thumb is ever editable, so no key or pointer moves a value
 
@@ -41,3 +41,19 @@ count: 4
   summary: `RadioGroup.Label` renders a `span`, but `FormControlLabel` starts its tag-name signal at `label` and corrects it to `span` in an effect (`polymorphic/index.jsx:10`, owner `<FormControlLabel>`), which reports `EFFECT_WRITES_OWN_SOURCE` ("label" to "span", three flushes to settle) once per group. `radio-group.test.tsx` allows that one code; no story fails, since it is an info-level code.
   plan: `plan-00002-reshaped-parity-components.md`, phase 5 (D29)
   trigger: a Kobalte release that derives the tag name without a write; then the allowance in the test goes.
+
+## Tabs report EFFECT_RELAY_TEAR when the selection changes
+
+- status: open
+  area: `src/components/core/tabs`
+  summary: Selecting a tab (a click or an arrow key) reports `EFFECT_RELAY_TEAR` three times: a memo in `KTabs.Trigger` and an effect in `KTabs.List` relay the selection through a signal one flush late (`tabs/Dn2G3nR3.jsx`, selection state and trigger). A plain `@kobalte/core/tabs` with no wrapper reports the same three codes on `ArrowRight`. `tabs.test.tsx` allows that one code, and `tabs.stories.tsx` sets `parameters.consoleErrors: 'off'` at the meta level.
+  plan: `plan-00002-reshaped-parity-components.md`, phase 6 (D32)
+  trigger: a Kobalte release that derives the selected tab without a relay; then the allowance goes.
+
+## Collapsible content unmounts at once on close, so no exit animation plays
+
+- status: open
+  area: `src/components/core/collapsible`, `src/components/core/accordion`, and every Kobalte part that mounts through `createPresence`
+  summary: `CollapsibleContent` mounts through `createPresence(() => context.shouldMount() || void 0, { transitionDuration: 0 })` (`collapsible/DEHVPALT.jsx:23`), and its comment says the presence turns false "on animation end (so when close finishes)". `@solid-primitives/presence` waits for animations only when `options.animations` is set and otherwise waits `exitDuration` (here 0, `presence/dist/index.js`, `createPresenceBase`), so the content is gone within one frame of the close and a close keyframe never runs (a probe sampled the content height: 36px, then unmounted 39ms later). The open animation works. The same call shape appears in the accordion item and, by the audit, in popover, dialog, tooltip, and the menus, so phase 8 can expect the same.
+  plan: `plan-00002-reshaped-parity-components.md`, phase 6 (D31)
+  trigger: a Kobalte release that passes `animations: true` (or an exit duration) to `createPresence`; then a close keyframe goes back into `collapsible.css.ts`.
