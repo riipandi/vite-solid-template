@@ -69,7 +69,7 @@ function Characters(
 }
 
 const meta = preview.meta({
-  title: 'Core/Combobox',
+  title: 'Core Components/Combobox',
   component: Characters,
   tags: ['autodocs', 'unstable'],
   /** An open list floats over the page, so the docs page shows each story in its own frame. */

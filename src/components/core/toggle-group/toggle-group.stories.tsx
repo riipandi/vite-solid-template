@@ -14,7 +14,7 @@ const variants = ['outline', 'solid', 'ghost'] as const
 const houses = ['Gryffindor', 'Hufflepuff', 'Ravenclaw', 'Slytherin']
 
 const meta = preview.meta({
-  title: 'Core/ToggleGroup',
+  title: 'Core Components/ToggleGroup',
   component: ToggleGroup,
   tags: ['autodocs'],
   argTypes: {

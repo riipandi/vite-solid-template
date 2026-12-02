@@ -8,7 +8,7 @@ import type { SwitchProps, SwitchSize } from './switch'
 const sizes: SwitchSize[] = ['small', 'medium', 'large']
 
 const meta = preview.meta({
-  title: 'Core/Switch',
+  title: 'Core Components/Switch',
   component: Switch,
   tags: ['autodocs'],
   argTypes: {

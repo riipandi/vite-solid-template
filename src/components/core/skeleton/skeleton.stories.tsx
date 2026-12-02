@@ -7,7 +7,7 @@ import { Skeleton } from './skeleton'
 const radii = ['small', 'medium', 'large', 'circular'] as const
 
 const meta = preview.meta({
-  title: 'Core/Skeleton',
+  title: 'Core Components/Skeleton',
   component: Skeleton,
   tags: ['autodocs'],
   args: { 'aria-label': 'Loading the Dan Brown shelf' },

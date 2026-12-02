@@ -20,7 +20,7 @@ function LocalTheme(props: ParentProps) {
 }
 
 const meta = preview.meta({
-  title: 'Theme/ThemeToggle',
+  title: 'Foundations/ThemeToggle',
   component: ThemeToggle,
   decorators: [
     createJSXDecorator((Story) => (

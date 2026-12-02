@@ -18,7 +18,7 @@ const passage =
   'Robert Langdon followed the Rose Line beneath the Louvre, certain that the Priory of Sion had hidden the truth where only a symbologist would think to look.'
 
 const meta = preview.meta({
-  title: 'Extra/Text',
+  title: 'Extra Components/Text',
   component: Text,
   tags: ['autodocs'],
   args: { children: 'Hermione Granger reads in the Hogwarts library' },

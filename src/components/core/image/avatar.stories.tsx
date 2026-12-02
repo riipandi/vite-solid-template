@@ -12,7 +12,7 @@ const sizes = [6, 9, 12, 16, 24]
 const portrait = picture('firebrick', 'goldenrod')
 
 const meta = preview.meta({
-  title: 'Core/Avatar',
+  title: 'Core Components/Avatar',
   component: Avatar,
   tags: ['autodocs'],
   args: { initials: 'SN' },

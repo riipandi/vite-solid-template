@@ -42,7 +42,7 @@ function Library(
 }
 
 const meta = preview.meta({
-  title: 'Core/Drawer',
+  title: 'Core Components/Drawer',
   component: Library,
   tags: ['autodocs'],
   /** An open drawer is modal, so the docs page shows each story in its own frame. */

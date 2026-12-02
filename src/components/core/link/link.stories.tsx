@@ -11,7 +11,7 @@ const colors: LinkColor[] = ['primary', 'critical', 'positive', 'warning', 'inhe
 const variants: LinkVariant[] = ['underline', 'plain']
 
 const meta = preview.meta({
-  title: 'Core/Link',
+  title: 'Core Components/Link',
   component: Link,
   tags: ['autodocs'],
   args: { href: 'https://hogwarts.test/library', children: 'Visit the Restricted Section' },

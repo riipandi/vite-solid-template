@@ -9,7 +9,7 @@ const term = new Date(1992, 8, 1)
 const focused = new Date(1992, 8, 15)
 
 const meta = preview.meta({
-  title: 'Core/Calendar',
+  title: 'Core Components/Calendar',
   component: Calendar,
   tags: ['autodocs', 'unstable'],
   argTypes: {

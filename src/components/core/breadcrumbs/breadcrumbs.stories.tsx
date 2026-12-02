@@ -6,7 +6,7 @@ import { Breadcrumbs } from './breadcrumbs'
 import type { BreadcrumbsProps } from './breadcrumbs'
 
 const meta = preview.meta({
-  title: 'Core/Breadcrumbs',
+  title: 'Core Components/Breadcrumbs',
   component: Breadcrumbs,
   tags: ['autodocs'],
   argTypes: { color: { control: 'inline-radio', options: ['neutral', 'primary'] } }

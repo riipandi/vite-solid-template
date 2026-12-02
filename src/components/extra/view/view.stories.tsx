@@ -8,7 +8,7 @@ import { View } from './view'
 const fills = [...Object.keys(colors.background), 'brand', 'white', 'black']
 
 const meta = preview.meta({
-  title: 'Extra/View',
+  title: 'Extra Components/View',
   component: View,
   tags: ['autodocs'],
   argTypes: {

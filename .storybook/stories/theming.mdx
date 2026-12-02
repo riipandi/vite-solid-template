@@ -7,20 +7,49 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # Theming
 
-The interface has a light and a dark mode. Colour and shadow tokens hold one value per mode; every other token has a single value.
+The interface has a light and a dark mode. Colour and shadow tokens hold one value per mode and every other token has a single value, so a component never checks which mode is active: it reads a token and the mode decides the value.
 
-## How the app switches mode
+## In the app
 
-- Light is the default, set on `:root`. `[data-theme="dark"]` overrides it, and without a `data-theme` attribute the operating system's preference decides.
-- `ThemeScript` sets `data-theme` and `data-theme-mode` on `<html>` before the first paint, from a cookie, so the page never flashes the wrong mode.
-- `ThemeProvider` keeps the mode (`system`, `light`, or `dark`) in a signal and writes the `theme-preference` cookie when the visitor changes it. `ThemeToggle` cycles the three modes.
+Light is the default and sits on `:root`. `[data-theme="dark"]` overrides it, and without a `data-theme` attribute the operating system's preference decides. Three pieces keep the attribute right:
 
-## How this Storybook switches mode
+- `ThemeScript` goes in the document `<head>` and sets `data-theme` and `data-theme-mode` on `<html>` before first paint, from the `theme-preference` cookie, so the page never flashes the wrong mode.
+- `ThemeProvider` wraps the app. It keeps the mode (`system`, `light`, or `dark`) in a signal, follows the operating system while the mode is `system`, and writes the cookie when the visitor changes it.
+- `ThemeToggle` is a button that cycles the three modes. Its accessible name says which mode a press switches to.
 
-The **Theme** toolbar menu sets `data-theme` and `data-theme-mode` on the canvas `<html>` directly and never writes the cookie, so browsing here cannot change the app's saved preference. `system` follows the operating system and updates when it changes. The sidebar and docs pages follow the same menu.
+```tsx
+import { ThemeProvider, ThemeToggle } from '#/components/theme'
+
+export function Shell() {
+  return (
+    <ThemeProvider>
+      <ThemeToggle />
+    </ThemeProvider>
+  )
+}
+```
+
+### ThemeProvider
+
+| Prop          | Description                                                                                                              |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `initialMode` | `system`, `light`, or `dark`. The mode before the visitor picks one. Without it the saved choice decides, then `system`. |
+
+`ThemeContext` gives a component under the provider `mode` (the chosen mode), `theme` (the mode in effect, `light` or `dark`), and `setTheme`. On the server the provider reads the cookie from the request, so the first render already has the right mode.
+
+### On the root element
+
+| On `<html>`       | Meaning                                                                          |
+| ----------------- | -------------------------------------------------------------------------------- |
+| `data-theme`      | `light` or `dark`. Colour and shadow tokens switch on it.                        |
+| `data-theme-mode` | `system`, `light`, or `dark`. The visitor's choice, which `data-theme` resolves. |
+
+## In this Storybook
+
+The **Theme** toolbar menu sets `data-theme` and `data-theme-mode` on the canvas `<html>` directly and never writes the cookie, so browsing here cannot change the app's saved preference. `system` follows the operating system and updates when it changes. The sidebar and the docs pages follow the same menu.
 
 The `ThemeToggle` story is wrapped in a stand-in provider for the same reason: its label cycles, and the canvas colours stay with the toolbar.
 
 ## Checking both modes
 
-Open a story and flip the menu. The **Matrix** story on Button lists every variant and colour together, which makes a contrast or token mistake visible at a glance. The test run checks contrast with axe in the mode the toolbar names.
+Open a story and flip the menu. The Matrix story on Button lists every variant and colour together, so a contrast or token mistake shows up at a glance. The test run checks contrast with axe in the mode the toolbar names.

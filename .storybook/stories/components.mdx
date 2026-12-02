@@ -5,22 +5,107 @@ import { Meta } from '@storybook/addon-docs/blocks'
   parameters={{ viewMode: 'docs', previewTabs: { canvas: { hidden: true } } }}
 />
 
-# Built components
+# Components
 
-| Group  | Components                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Core   | [Button](?path=/docs/core-button--docs), [Divider](?path=/docs/core-divider--docs), [Skeleton](?path=/docs/core-skeleton--docs), [Badge](?path=/docs/core-badge--docs), [Link](?path=/docs/core-link--docs), [Image](?path=/docs/core-image--docs), [Avatar](?path=/docs/core-avatar--docs), [Card](?path=/docs/core-card--docs), [Alert](?path=/docs/core-alert--docs), [Progress](?path=/docs/core-progress--docs), [Resizable](?path=/docs/core-resizable--docs), [TextField](?path=/docs/core-textfield--docs), [OtpField](?path=/docs/core-otpfield--docs) _(unstable)_, [FileField](?path=/docs/core-filefield--docs) _(unstable)_, [Checkbox](?path=/docs/core-checkbox--docs), [CheckboxGroup](?path=/docs/core-checkboxgroup--docs), [RadioGroup](?path=/docs/core-radiogroup--docs), [Switch](?path=/docs/core-switch--docs), [Slider](?path=/docs/core-slider--docs) _(unstable)_, [ToggleButton](?path=/docs/core-togglebutton--docs), [Collapsible](?path=/docs/core-collapsible--docs), [Accordion](?path=/docs/core-accordion--docs), [Tabs](?path=/docs/core-tabs--docs), [Breadcrumbs](?path=/docs/core-breadcrumbs--docs), [Pagination](?path=/docs/core-pagination--docs), [NumberField](?path=/docs/core-numberfield--docs) _(unstable)_, [ToggleGroup](?path=/docs/core-togglegroup--docs), [Calendar](?path=/docs/core-calendar--docs) _(unstable)_, [Popover](?path=/docs/core-popover--docs) _(unstable)_, [Tooltip](?path=/docs/core-tooltip--docs), [Dialog](?path=/docs/core-dialog--docs), [Drawer](?path=/docs/core-drawer--docs), [Toast](?path=/docs/core-toast--docs) _(unstable)_, [DropdownMenu](?path=/docs/core-dropdownmenu--docs) _(unstable)_, [ContextMenu](?path=/docs/core-contextmenu--docs) _(unstable)_, [Select](?path=/docs/core-select--docs), [Combobox](?path=/docs/core-combobox--docs) _(unstable)_ |
-| Extra  | [View](?path=/docs/extra-view--docs), [Text](?path=/docs/extra-text--docs), [Icon](?path=/docs/extra-icon--docs)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| Styles | [Recipes](?path=/story/styles-recipes--control): the shared control, field, surface, and menu item looks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| Theme  | [ThemeToggle](?path=/docs/theme-themetoggle--docs)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+The catalogue of `src/components`. Check it before you write a component, and extend an existing one when it already does the job. Each name opens that component's page: examples, props, and controls. Components marked _(unstable)_ are explained [below](#unstable-components).
+
+## Conventions
+
+- Imports. A component is a folder under `src/components/core/` or `src/components/extra/`, imported with the `#/` alias: `#/components/core/button`, `#/components/extra/text`. A part hangs off its root: `Breadcrumbs.Item`.
+- Layout. A component folder holds `<name>.tsx`, `<name>.css.ts`, `<name>.test.tsx`, `<name>.stories.tsx`, and `index.ts`. A new, renamed, or removed component updates this page in the same change.
+- Styling. Vanilla Extract with tokens from `#/styles/`, never raw values. A component takes `class` and merges it after its own classes, so yours wins. See [Styling](?path=/docs/styling--docs).
+- Color and fill. `color` is the role: `neutral`, `primary`, `critical`, `warning`, or `positive`. `variant` is the fill: Button takes `solid`, `outline`, and `ghost`, and Badge takes `solid` and `faded`. Text-entry controls use `variant` for the box: `outline`, `faded`, or `headless`.
+- Size. Controls take `size`: `small`, `medium` (the default), `large`, and `xlarge`. A Button and a text control of the same size share one height, so a row of mixed controls lines up. Checkbox, Radio Group, Switch, Slider, and Badge stop at `large`.
+- Built-in text. The accessible names a component draws itself are props, such as `loadingAriaLabel` on Button and `previousAriaLabel` on Pagination.
+- Native attributes. `type`, `aria-label`, `onClick`, and the rest pass through to the element, and a component keeps its Kobalte primitive's props and events. There is no `attributes` prop.
+- Playground. Each component's `Playground` story is where its props can be tried: the Controls panel shows only there.
+
+## Choosing between look-alikes
+
+- Popover, Dialog, or Drawer. Popover is interactive content anchored to its trigger. Dialog is a modal popup over the page, and the page behind it is inert. Drawer slides in from an edge, for navigation, settings, or a touch panel with snap points.
+- Tooltip or Popover. Tooltip names a control on hover or focus and holds nothing interactive. Popover holds interactive content and opens from a trigger.
+- Dropdown Menu or Context Menu. Dropdown Menu opens from a button. Context Menu opens at the pointer on right click. They share their rows.
+- Select or Combobox. Select picks from a short list. Combobox filters a longer list as you type.
+- Switch, Checkbox, or Toggle Button. Switch is a setting that takes effect at once. Checkbox is a choice submitted with a form, alone or in a Checkbox Group. Toggle Button stays pressed, such as bold in a toolbar.
+- Radio Group, Toggle Group, or Tabs. Radio Group is one choice from a few options, submitted with a form. Toggle Group is a row of toggles that act on content. Tabs switch which panel shows.
+- Accordion or Collapsible. Accordion is a stack of headings that each open a panel. Collapsible is one panel with its own trigger.
+- Number Field, Slider, or Text Field. Number Field is a typed number with steppers. Slider picks a value or a range by dragging. Text Field is free text.
+- Alert or Toast. Alert is a notice that stays in the page. Toast is a message that appears for a moment and leaves.
+- Progress or Skeleton. Progress shows how far a task has got. Skeleton holds the place of content that is still loading.
+- Link or Button with `href`. A link inside a sentence is a Link. A link that looks like a button is a Button with `href`.
+- Image or Avatar. Image is a content picture with a ratio and a fallback box. Avatar is a person, with initials or an icon as its fallback.
+- View or Text. View is a layout box between elements. Text applies a text style to what it holds.
+
+## Catalogue
+
+### Core Components
+
+Built on Kobalte primitives. Import from `#/components/core/<folder>`. `UIProvider` (`#/components/core/provider`) sets the locale once at the root.
+
+| Component                                                                    | What it is                                                                                             |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [Accordion](?path=/docs/core-components-accordion--docs)                     | Headings that each open and close a panel; the icon sits at the start or the end.                      |
+| [Alert](?path=/docs/core-components-alert--docs)                             | A notice with a title, a description, and optional actions, in a colour role.                          |
+| [Badge](?path=/docs/core-components-badge--docs)                             | A compact status label with a `solid` or `faded` fill. It can show icons, a dot, and a dismiss button. |
+| [Breadcrumbs](?path=/docs/core-components-breadcrumbs--docs)                 | The path to the current page, with custom separators and a collapsed form.                             |
+| [Button](?path=/docs/core-components-button--docs)                           | `variant` is the fill and `color` is the role. `loading` blocks input, and `href` renders a link.      |
+| [Calendar](?path=/docs/core-components-calendar--docs) _(unstable)_          | A month grid for picking one date, several dates, or a range.                                          |
+| [Card](?path=/docs/core-components-card--docs)                               | A surface with header and content parts. It can act as a button or a link.                             |
+| [Checkbox](?path=/docs/core-components-checkbox--docs)                       | A checkbox with an indeterminate state.                                                                |
+| [Checkbox Group](?path=/docs/core-components-checkboxgroup--docs)            | Checkboxes that share one value, in a row or a column.                                                 |
+| [Collapsible](?path=/docs/core-components-collapsible--docs)                 | One expandable panel with its own trigger.                                                             |
+| [Combobox](?path=/docs/core-components-combobox--docs) _(unstable)_          | A select that filters its options as you type.                                                         |
+| [Context Menu](?path=/docs/core-components-contextmenu--docs) _(unstable)_   | A menu at the pointer on right click. Its rows are the Dropdown Menu's.                                |
+| [Dialog](?path=/docs/core-components-dialog--docs)                           | A modal popup the user can dismiss. Focus stays inside it.                                             |
+| [Divider](?path=/docs/core-components-divider--docs)                         | A line, plain or with a label, horizontal or vertical.                                                 |
+| [Drawer](?path=/docs/core-components-drawer--docs)                           | A panel that slides in from the `start`, `end`, `top`, or `bottom` edge, with optional snap points.    |
+| [Dropdown Menu](?path=/docs/core-components-dropdownmenu--docs) _(unstable)_ | An action menu opened by a trigger, with submenus and checkable rows.                                  |
+| [File Field](?path=/docs/core-components-filefield--docs) _(unstable)_       | A file picker as a dropzone, inline, or headless control.                                              |
+| [Image](?path=/docs/core-components-image--docs)                             | A picture with an aspect ratio, a border radius, and a fallback when it fails to load.                 |
+| [Avatar](?path=/docs/core-components-avatar--docs)                           | A person or a team: an image with initials or an icon as the fallback.                                 |
+| [Link](?path=/docs/core-components-link--docs)                               | A text link, underlined or plain, in a colour role.                                                    |
+| [Number Field](?path=/docs/core-components-numberfield--docs) _(unstable)_   | A typed number with steppers, limits, and formatting.                                                  |
+| [OTP Field](?path=/docs/core-components-otpfield--docs) _(unstable)_         | A one-time code, one cell per character: numeric, alphabetic, or alphanumeric.                         |
+| [Pagination](?path=/docs/core-components-pagination--docs)                   | Page links with previous and next buttons.                                                             |
+| [Popover](?path=/docs/core-components-popover--docs) _(unstable)_            | Interactive content in a floating panel opened by a trigger.                                           |
+| [Progress](?path=/docs/core-components-progress--docs)                       | How far one task has got, determinate or indeterminate.                                                |
+| [Radio Group](?path=/docs/core-components-radiogroup--docs)                  | One choice from a few options, in a row or a column.                                                   |
+| [Resizable](?path=/docs/core-components-resizable--docs)                     | Panes the user can resize, bordered or borderless, in a row or a column.                               |
+| [Select](?path=/docs/core-components-select--docs)                           | One value, or several, from a list.                                                                    |
+| [Skeleton](?path=/docs/core-components-skeleton--docs)                       | A placeholder block while content loads.                                                               |
+| [Slider](?path=/docs/core-components-slider--docs) _(unstable)_              | A value or a range along a track.                                                                      |
+| [Switch](?path=/docs/core-components-switch--docs)                           | An on or off setting that takes effect at once.                                                        |
+| [Tabs](?path=/docs/core-components-tabs--docs)                               | Content split into panels; `bordered`, `borderless`, `pills`, or `pills-raised`.                       |
+| [Text Field](?path=/docs/core-components-textfield--docs)                    | A single-line text input, and `TextArea` for several lines.                                            |
+| [Toast](?path=/docs/core-components-toast--docs) _(unstable)_                | A notification that appears for a moment and leaves by itself.                                         |
+| [Toggle Button](?path=/docs/core-components-togglebutton--docs)              | A button that stays pressed or unpressed.                                                              |
+| [Toggle Group](?path=/docs/core-components-togglegroup--docs)                | Toggles that share one state.                                                                          |
+| [Tooltip](?path=/docs/core-components-tooltip--docs)                         | A hint for a control, on hover or focus.                                                               |
+
+The other folders under `src/components/core/` are placeholders waiting for their Reshaped counterpart. They have no stories yet.
+
+### Extra Components
+
+Components with no Kobalte primitive. Import from `#/components/extra/<folder>`.
+
+| Component                                       | What it is                                                                                           |
+| ----------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| [View](?path=/docs/extra-components-view--docs) | The layout box: direction, gap, alignment, and padding take token units, each settable per viewport. |
+| [Text](?path=/docs/extra-components-text--docs) | Applies a title, label, or paragraph text style. `as` picks the element.                             |
+| [Icon](?path=/docs/extra-components-icon--docs) | Sizes and colours one Keyline glyph.                                                                 |
+
+### Foundations
+
+| Page                                                     | What it is                                                                           |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| [Recipes](?path=/story/foundations-recipes--control)     | The shared control, field, surface, and menu item looks.                             |
+| [ThemeToggle](?path=/docs/foundations-themetoggle--docs) | A button that cycles system, dark, and light mode. Import from `#/components/theme`. |
 
 ## Unstable components
 
-A component marked _(unstable)_ in the table above is built around a known defect in Kobalte, the library underneath: Slider, Popover, Toast, DropdownMenu, ContextMenu, Combobox, Calendar, NumberField, OtpField, and FileField. It works today, with the gaps patched, but its props or behaviour will change when Kobalte fixes the defect. A missing close animation or a console diagnostic alone does not earn the mark.
+A component marked _(unstable)_ in the catalogue is built around a known defect in Kobalte, the library underneath: Slider, Popover, Toast, DropdownMenu, ContextMenu, Combobox, Calendar, NumberField, OtpField, and FileField. It works today with the gaps patched, but its props or behaviour will change once Kobalte fixes the defect. A missing close animation or a console diagnostic alone does not earn the mark.
 
 In the sidebar, open the filter menu and tick `unstable` to list only these components, or choose Exclude beside it to hide them. Their stories carry the `unstable` tag.
-
-The other folders under `src/components/core/` are placeholders waiting for their Reshaped counterpart; they have no stories yet.
 
 ## Writing a story
 
@@ -30,7 +115,11 @@ A story file sits beside its component as `<name>.stories.tsx` and uses Storyboo
 import preview from '../../../../.storybook/preview.tsx'
 import { Button } from './button'
 
-const meta = preview.meta({ title: 'Core/Button', component: Button, tags: ['autodocs'] })
+const meta = preview.meta({
+  title: 'Core Components/Button',
+  component: Button,
+  tags: ['autodocs']
+})
 
 export const Playground = meta.story({
   args: { children: 'Decode the cryptex' },
@@ -38,11 +127,11 @@ export const Playground = meta.story({
 })
 ```
 
-- **One `Playground`** turns the controls on for the component's visual props; every other story pins one prop, so the page reads as a catalogue.
-- **A `play` function** covers behaviour: focus, a click handler, a disabled state.
-- **Sample text** names people and places from Dan Brown's novels or Harry Potter.
+- One `Playground` story turns the controls on for the component's visual props. Every other story pins a single prop, so the page reads as a catalogue.
+- A `play` function covers behaviour: focus, a click handler, a disabled state.
+- Sample text uses names and places from Dan Brown's novels or Harry Potter.
 
-## What every story is checked for
+## Story checks
 
 | Check               | Fails the story when                                                 | Opt out with                                      |
 | ------------------- | -------------------------------------------------------------------- | ------------------------------------------------- |

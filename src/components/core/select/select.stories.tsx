@@ -65,7 +65,7 @@ function Characters(
 }
 
 const meta = preview.meta({
-  title: 'Core/Select',
+  title: 'Core Components/Select',
   component: Characters,
   tags: ['autodocs'],
   /** An open list floats over the page, so the docs page shows each story in its own frame. */

@@ -5,7 +5,7 @@ import preview from '../../../../.storybook/preview.tsx'
 import { Pagination } from './pagination'
 
 const meta = preview.meta({
-  title: 'Core/Pagination',
+  title: 'Core Components/Pagination',
   component: Pagination,
   tags: ['autodocs'],
   args: { count: 10 },

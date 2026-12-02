@@ -9,7 +9,7 @@ const sizes: OtpFieldSize[] = ['small', 'medium', 'large', 'xlarge']
 const modes: OtpFieldMode[] = ['numeric', 'alphabetic', 'alphanumeric']
 
 const meta = preview.meta({
-  title: 'Core/OtpField',
+  title: 'Core Components/OtpField',
   component: OtpField,
   tags: ['autodocs', 'unstable'],
   args: { maxLength: 6 },

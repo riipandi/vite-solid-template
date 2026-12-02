@@ -11,7 +11,7 @@ import type { TooltipProps } from './tooltip'
 const positions: FloatingPosition[] = ['top', 'bottom', 'start', 'end', 'top-start', 'bottom-end']
 
 const meta = preview.meta({
-  title: 'Core/Tooltip',
+  title: 'Core Components/Tooltip',
   component: Tooltip,
   tags: ['autodocs'],
   argTypes: {

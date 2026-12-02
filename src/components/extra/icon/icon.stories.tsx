@@ -34,7 +34,7 @@ const glyphs: Record<string, IconGlyph> = {
 const sizes = ['small', 'medium', 'large', 'xlarge'] as const
 
 const meta = preview.meta({
-  title: 'Extra/Icon',
+  title: 'Extra Components/Icon',
   /** `svg` is required for the component and set for every story by `args`. */
   component: Icon as Component<Partial<IconProps>>,
   tags: ['autodocs'],

@@ -11,7 +11,7 @@ import type { AlertColor } from './alert'
 const colors: AlertColor[] = ['neutral', 'primary', 'critical', 'warning', 'positive']
 
 const meta = preview.meta({
-  title: 'Core/Alert',
+  title: 'Core Components/Alert',
   component: Alert,
   tags: ['autodocs'],
   args: { title: 'Vault 713', children: 'The goblins have moved the Philosopher’s Stone.' },

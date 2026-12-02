@@ -9,7 +9,7 @@ import type { DividerContentPosition } from './divider'
 const positions: DividerContentPosition[] = ['start', 'center', 'end']
 
 const meta = preview.meta({
-  title: 'Core/Divider',
+  title: 'Core Components/Divider',
   component: Divider,
   tags: ['autodocs'],
   argTypes: {

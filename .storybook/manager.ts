@@ -29,6 +29,17 @@ const managerThemes = {
 }
 
 /**
+ * Each group is a sidebar root, collapsed on first load except Core Components.
+ * `collapsedRoots` takes root ids (the slugged title), not titles. A story opened
+ * by URL still expands its own group.
+ */
+addons.setConfig({
+  /** The addon panel (Controls, Interactions, Accessibility) starts closed; the `A` key opens it. */
+  layout: { showPanel: false },
+  sidebar: { showRoots: true, collapsedRoots: ['extra-components', 'foundations'] }
+})
+
+/**
  * Syncs Storybook's own chrome (sidebar, toolbar, panels) with the `theme`
  * toolbar global that drives the component theme in the preview.
  */
