@@ -55,9 +55,9 @@ status. Each role has the same set of variants:
 ### background
 
 Fills for surfaces and controls. `page` is the canvas behind everything.
-`elevation-base`, `elevation-raised` and `elevation-overlay` are cards,
-popovers and modals, from lowest to highest. `disabled` fills a control that
-cannot be used.
+`elevation-base`, `elevation-raised` and `elevation-overlay` are cards, raised
+cards, and floating surfaces (popovers, menus, tooltips, modals), from lowest
+to highest. `disabled` fills a control that cannot be used.
 
 | Token                                   | Light       | Dark        |
 | --------------------------------------- | ----------- | ----------- |
@@ -296,8 +296,8 @@ Running text that wraps over several lines. `medium` is the page body size.
 ## Shadow
 
 Shadows go with the elevation backgrounds: `outline` for flat surfaces,
-`raised` for cards and popovers, `overlay` for modals. The `-intense` variant
-doubles the opacity. Dark mode uses a white top highlight instead of a dark
+`raised` for raised cards, `overlay` for popovers, menus, tooltips, and modals.
+The `-intense` variant doubles the opacity. Dark mode uses a white top highlight instead of a dark
 edge.
 
 | Token                    | Light                                                                                 | Dark                                                                                  |
@@ -368,9 +368,9 @@ number, so overlaps stay in a known order.
 ### Elevation
 
 - The page uses `background/page`.
-- Cards use `background/elevation-base`; popovers and menus use
-  `background/elevation-raised` with `shadow/raised`; modals use
-  `background/elevation-overlay` with `shadow/overlay`.
+- Cards use `background/elevation-base`; raised cards use
+  `background/elevation-raised` with `shadow/raised`; popovers, menus, tooltips,
+  and modals use `background/elevation-overlay` with `shadow/overlay`.
 
 ### Type
 

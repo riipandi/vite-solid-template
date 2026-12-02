@@ -114,7 +114,7 @@ const subjects = [
 ]
 
 /**
- * A list wider than its container scrolls sideways inside itself, without a
+ * A list wider than its container scrolls sideways inside itself under a thin
  * scrollbar; the page does not. The arrow keys scroll the focused tab into view
  * and the indicator follows it.
  */

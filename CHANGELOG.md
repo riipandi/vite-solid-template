@@ -24,10 +24,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Checkbox (with CheckboxGroup), RadioGroup, Switch, Slider, and ToggleButton on Kobalte, with Reshaped's looks: three sizes, label, description, and error message parts, indeterminate and invalid states, a range slider with value labels, and Button's looks with a pressed fill. Tests and Storybook stories cover the keyboard paths.
 - Collapsible, Accordion, Tabs, Breadcrumbs, and Pagination on Kobalte, with Reshaped's looks: a height animation on opening that stops under reduced motion, four tab variants with a sliding indicator, collapsing breadcrumbs, and page buttons with ellipses. Tests and Storybook stories cover the arrow-key, Home, End, Space, and Enter paths.
 - NumberField, ToggleGroup, and Calendar on Kobalte, with Reshaped's looks: a number input with stepper buttons that become minus and plus on a touch screen, joined toggle buttons in a row or a column, and a month grid that selects a date, several dates, or a range with the locale's first weekday. Tests and Storybook stories cover the arrow, Page, Home, and End keys. A Tabs list wider than its container now scrolls sideways inside itself.
+- Popover, Tooltip, Dialog, Drawer, and Toast on Kobalte, with Reshaped's looks: a popover and a dialog that keep focus inside and give it back, a tooltip that opens on hover and focus and never on touch, a drawer that drags and slides out, and toasts at six places of the window with a swipe to dismiss. They open with an animation that stops under reduced motion and close at once, because Kobalte unmounts their content. Tests and Storybook stories cover focus, `Escape`, scroll lock, and the toast announcement.
 - Agent workflow: `AGENTS.md`, agent docs and skills in `.agents/`, and Claude Code settings and project agents in `.claude/`.
 
 ### Changed
 
+- A Tabs list that scrolls sideways shows a thin scrollbar, so a mouse without a wheel can reach every tab.
+- Popovers, menus, and tooltips use the overlay elevation in the design system's Elevation rule, as the shared surface recipe already did.
 - Button's `icon` and `endIcon` take a glyph component (`icon={IconX}`), as every other component does, instead of a JSX element. The theme toggle uses Keyline's monitor, moon, and sun.
 - A disabled field's description stays readable instead of taking the disabled colour.
 - Each unit test starts on an empty page, so focus and the tab order carry no leftovers.

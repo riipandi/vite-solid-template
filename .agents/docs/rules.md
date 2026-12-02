@@ -1,6 +1,6 @@
 # Rules
 
-updated: 2026-12-02T06:45:00+07:00
+updated: 2026-12-02T13:10:00+07:00
 
 The cross-area rules behind `AGENTS.md`. Solid code contracts: `solid.md`. Styling contracts: `styling.md`. Reasoning and decisions: `architecture.md`. Read the section a change touches before touching it.
 
@@ -49,6 +49,7 @@ Every built component has a `<name>.stories.tsx` beside it, in Storybook's CSF 4
   - a `console.error`, or a Solid `[CODE]` diagnostic printed with `console.warn` (`parameters.consoleErrors: 'off'` opts out);
   - a page wider than the viewport (`parameters.overflow: 'allowed'` opts out).
     An opt-out names the finding in a comment beside it.
+- A story that opens a modal or fixes itself to the window (popover, dialog, drawer, toast) sets `parameters.docs.story: { inline: false, iframeHeight }` on its meta, so the docs page shows it in a frame instead of locking the page.
 - The Theme toolbar sets `data-theme` and `data-theme-mode` on `<html>` and never writes the `theme-preference` cookie, so Storybook cannot change the app's saved mode. A story that needs `ThemeContext` supplies its own value instead of mounting `ThemeProvider`, which writes the cookie.
 - Story text follows "Sample data". A colour that is not meant to be read as text (`disabled`, `media`) is not shown on a page background; `media` goes on a dark backdrop.
 

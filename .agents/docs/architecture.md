@@ -1,6 +1,6 @@
 # Architecture
 
-updated: 2026-12-02T12:06:00+07:00
+updated: 2026-12-02T13:10:00+07:00
 
 The architecture and the reasoning behind it. The layout lives in `shape.md`; the binding rules derived from these decisions live in `rules.md`, `solid.md`, and `styling.md`. This file keeps the why, so a settled decision is not re-litigated.
 
@@ -228,3 +228,22 @@ Alternatives considered:
 - A number field built on the text field component: rejected, Kobalte's number field has its own input, label, and form wiring.
 - A hand-built month and year picker for the calendar: rejected, a feature Kobalte lacks, outside the plan's scope.
 - A `firstWeekDay` prop on the calendar: rejected, it would override the locale with a number Kobalte does not read (D11).
+
+### Overlays render their own portal, open with an animation, and close at once, except the drawer
+
+Context: Reshaped's Popover, Tooltip, Modal, and Toast open with a short scale or slide and close with the reverse. Kobalte 2.0 mounts the content of its popover, dialog, tooltip, and toast through `createPresence` with no exit duration, so the content is gone a frame after the close and a close keyframe never runs (`issues/issue-00003-kobalte-choice-controls.md`, kobaltedev/kobalte#813). Kobalte's non-modal popover has no focus management, its toast region hotkey is never attached, and its toast renders `li role="status"`, which axe rejects (`issues/issue-00005-kobalte-overlays.md`). Its Drawer is a separate primitive that keeps its panel mounted through a closing state.
+
+Decision: each content part wraps Kobalte's Portal (and the dialog's backdrop and scrolling positioner), so a caller writes the trigger and the content. Open animations use `duration` and `easing` tokens and stop under reduced motion; no exit animation is faked, and the Drawer, whose close transition Kobalte runs, slides out. A Popover is modal by default so that focus moves in, stays, and returns; the toast and its list render as `div`, and the region re-hands Kobalte its hotkey after mounting. A popover or tooltip floats on the overlay surface (`background.elevationOverlay`, `shadow.overlay`; the tooltip inverted), a dialog and a drawer on the same surface over a 70% black backdrop, and a toast on a solid role fill or the overlay surface. Layers: popover, tooltip, dialog, and drawer on `zIndex.fixed` (DOM order decides between them), the toast region one above. D41 to D49 of `plans/plan-00002-reshaped-parity-components.md` carry the details.
+
+Consequences:
+
+- (positive) A dialog, drawer, popover, tooltip, and toast take focus, scroll lock, `Escape`, the outside press, and the focus return from Kobalte, and each is asserted in a unit test and a story; opening is animated and a phone with reduced motion sees none.
+- (negative) A dialog, popover, tooltip, and toast vanish at once until Kobalte fixes the presence call; an open popover is modal, so the page behind it is inert; the toast's list semantics are plain `div`s; a few workarounds go when Kobalte fixes the defects.
+
+Alternatives considered:
+
+- A faked exit animation (a clone, or a delayed unmount): rejected, it fights Kobalte's unmount and breaks focus return.
+- `forceMount` with an own close animation: rejected, Kobalte measures once when `present` flips (D31).
+- Kobalte's separate Portal and Overlay parts on the wrapper: rejected, a missing portal puts a modal in the page flow.
+- A non-modal popover with a focus effect of our own: rejected, a hack on a part Kobalte wires.
+- Reshaped's floating side panel for the drawer: rejected, Kobalte's inline `translate3d(100%)` would leave a sliver of the closing panel on screen.

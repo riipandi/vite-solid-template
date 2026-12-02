@@ -13,9 +13,10 @@ import { focusRing } from '#/styles/utils.css.ts'
  * sets the trigger's padding, radius, and type; the trigger text stays neutral
  * and the indicator shows the selection.
  *
- * A row wider than its container scrolls sideways, with the scrollbar hidden:
- * the triggers are focusable and the roving arrow keys scroll the focused one
- * into view, so the list stays reachable by keyboard. The indicator is
+ * A row wider than its container scrolls sideways under a thin scrollbar, so a
+ * mouse without a wheel can reach every tab; the triggers are also focusable and
+ * the roving arrow keys scroll the focused one into view. A phone draws the bar
+ * as an overlay, so it shifts nothing there. The indicator is
  * positioned in the scrolled content, so it follows its trigger. The bordered
  * baseline is an inset shadow because a pseudo-element would scroll away, and
  * the focus ring sits inside the trigger because the scroll box clips outside it.
@@ -58,7 +59,8 @@ export const list = recipe({
         alignItems: 'center',
         verticalAlign: 'top',
         overflowX: 'auto',
-        scrollbarWidth: 'none'
+        scrollbarWidth: 'thin',
+        scrollbarColor: `${colors.border.neutral} transparent`
       },
       column: { display: 'flex', flexDirection: 'column', vars: { [gap]: unit.x1 } }
     },

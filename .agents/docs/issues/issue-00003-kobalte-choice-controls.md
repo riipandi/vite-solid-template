@@ -1,8 +1,8 @@
 ---
 status: open
 created: 2026-12-02T07:30:00+07:00
-updated: 2026-12-02T12:02:38+07:00
-summary: 'Kobalte 2.0 Slider never lets a thumb change its value, nests a focusable input in the thumb, and prints reactivity diagnostics on mount; RadioGroup.Label and Tabs print perf diagnostics; the Collapsible unmounts its content at once on close. The wrappers work around the first two and the tests and stories allow the codes. The count matches the items listed.'
+updated: 2026-12-02T13:10:00+07:00
+summary: 'Kobalte 2.0 Slider never lets a thumb change its value, nests a focusable input in the thumb, and prints reactivity diagnostics on mount; RadioGroup.Label and Tabs print perf diagnostics; the Collapsible, Popover, Dialog, Tooltip, and Toast unmount their content at once on close. The wrappers work around the first two and the tests and stories allow the codes. The count matches the items listed.'
 count: 6
 ---
 
@@ -59,7 +59,7 @@ count: 6
 
 - status: open
   area: `src/components/core/collapsible`, `src/components/core/accordion`, and every Kobalte part that mounts through `createPresence`
-  summary: `CollapsibleContent` mounts through `createPresence(() => context.shouldMount() || void 0, { transitionDuration: 0 })` (`collapsible/DEHVPALT.jsx:23`), and its comment says the presence turns false "on animation end (so when close finishes)". `@solid-primitives/presence` waits for animations only when `options.animations` is set and otherwise waits `exitDuration` (here 0, `presence/dist/index.js`, `createPresenceBase`), so the content is gone within one frame of the close and a close keyframe never runs (a probe sampled the content height: 36px, then unmounted 39ms later). The open animation works. The same call shape appears in the accordion item and, by the audit, in popover, dialog, tooltip, and the menus, so phase 8 can expect the same.
-  plan: `plan-00002-reshaped-parity-components.md`, phase 6 (D31)
+  summary: `CollapsibleContent` mounts through `createPresence(() => context.shouldMount() || void 0, { transitionDuration: 0 })` (`collapsible/DEHVPALT.jsx:23`), and its comment says the presence turns false "on animation end (so when close finishes)". `@solid-primitives/presence` waits for animations only when `options.animations` is set and otherwise waits `exitDuration` (here 0, `presence/dist/index.js`, `createPresenceBase`), so the content is gone within one frame of the close and a close keyframe never runs (a probe sampled the content height: 36px, then unmounted 39ms later). The open animation works. The same call shape appears in the accordion item and, confirmed in phase 8, in the popover (`popover/DNth4B1F.js:223`), the dialog's overlay and content (`dialog/DLFAJcy-.js:227-228`), the tooltip (`tooltip/DGjwfedO.js:141`), and each toast (`toast/QvDfQEx2.js:296`), so none of them can play an exit animation; the menus are expected to match. The Drawer is the exception: it passes the Dialog its own transition-aware `open` and keeps the panel mounted through a `closing` state, so its close transition runs. The wrappers animate the opening only and stop it under reduced motion, and do not fake a close.
+  plan: `plan-00002-reshaped-parity-components.md`, phase 6 (D31) and phase 8 (D45)
   trigger: a Kobalte release that passes `animations: true` (or an exit duration) to `createPresence`; then a close keyframe goes back into `collapsible.css.ts`.
   upstream: https://github.com/kobaltedev/kobalte/issues/813 (filed 2026-12-02)

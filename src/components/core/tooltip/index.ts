@@ -1,1 +1,1 @@
-export default {}
+export { Tooltip, type TooltipProps } from './tooltip'
