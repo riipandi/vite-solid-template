@@ -185,9 +185,6 @@ importers:
 
   .:
     dependencies:
-      '@fontsource-variable/geom':
-        specifier: ^5.3.0
-        version: 5.3.0
       '@fontsource-variable/jetbrains-mono':
         specifier: ^5.3.0
         version: 5.3.0
@@ -212,6 +209,9 @@ importers:
       '@vanilla-extract/sprinkles':
         specifier: ^1.7.1
         version: 1.7.1(@vanilla-extract/css@1.21.3)
+      allo-font:
+        specifier: ^1.1.1
+        version: 1.1.1
       solid-js:
         specifier: ^2.0.4
         version: 2.0.4
@@ -597,9 +597,6 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
-
-  '@fontsource-variable/geom@5.3.0':
-    resolution: {integrity: sha512-VMvM0kofrOn6FJ4GVCrPWHaFQwd2X84v74wgAPjYCngEAEDUSozQszFGHuJ9qL794J2mu9ucSe+lKvPMJjLAAQ==}
 
   '@fontsource-variable/jetbrains-mono@5.3.0':
     resolution: {integrity: sha512-F32xpS2NsGYoQi2ADSkKTgpJj7ozajsGgDJ8woTnqjmIB+dxDIqImjl4pXZVEExu8UFZ2ndhmX18EBS/hdz3Lw==}
@@ -2212,6 +2209,9 @@ packages:
     engines: {node: '>=0.4.0'}
     hasBin: true
 
+  allo-font@1.1.1:
+    resolution: {integrity: sha512-DLDG6KM2GWzaPm8MHY0hSHsTUJqElLQUhtyhMb+QmDZaGxK1H5ceM3uOsYd1YeyWj8w5h6t+xosNiPOHfhewhQ==}
+
   ansi-regex@5.0.1:
     resolution: {integrity: sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ==}
     engines: {node: '>=8'}
@@ -3663,8 +3663,6 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@fontsource-variable/geom@5.3.0': {}
-
   '@fontsource-variable/jetbrains-mono@5.3.0': {}
 
   '@iconify-json/keyline-icons@1.2.27':
@@ -4892,6 +4890,8 @@ snapshots:
       typescript: 7.0.2
 
   acorn@8.19.0: {}
+
+  allo-font@1.1.1: {}
 
   ansi-regex@5.0.1: {}
 

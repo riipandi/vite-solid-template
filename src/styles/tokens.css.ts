@@ -65,8 +65,8 @@ export const stroke = defineVars('stroke', { thin: '1px', focus: '1.5px' })
 /* Typography -------------------------------------------------------------- */
 
 export const fontFamily = defineVars('font-family', {
-  title: 'Geom, ui-sans-serif, system-ui, sans-serif',
-  body: 'Geom, ui-sans-serif, system-ui, sans-serif',
+  title: 'Allo, ui-sans-serif, system-ui, sans-serif',
+  body: 'Allo, ui-sans-serif, system-ui, sans-serif',
   monospace: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
 })
 

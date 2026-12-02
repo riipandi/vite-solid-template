@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The sans font is Allo (`allo-font`) instead of Geom. Geom stays as a commented alternative in `src/styles/global/fonts.css.ts`.
+
 ## [0.2.0] - 2026-12-02
 
 Marks the components that work around open Kobalte defects as unstable in Storybook.

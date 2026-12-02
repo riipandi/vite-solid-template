@@ -27,7 +27,7 @@ colors:
     positive: '#5B7457'
     brand: '#E2664B'
 typography:
-  sans: Geom
+  sans: Allo
   mono: JetBrains Mono
 layout:
   unit: 4px
@@ -55,7 +55,7 @@ The frontmatter lists the main roles for each mode; the full set has background,
 
 ## Typography
 
-Geom sets all interface text and JetBrains Mono sets code. Text uses three groups of styles: title (`h1` to `h6`, semibold) for headings, label (medium) for UI text, and paragraph (regular) for running text, each from `xxsmall` to `large`. Letter spacing stays normal.
+Allo sets all interface text and JetBrains Mono sets code. Text uses three groups of styles: title (`h1` to `h6`, semibold) for headings, label (medium) for UI text, and paragraph (regular) for running text, each from `xxsmall` to `large`. Letter spacing stays normal.
 
 ## Layout
 
