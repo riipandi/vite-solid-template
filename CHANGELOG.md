@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A viewport size and left-to-right or right-to-left indicator in the corner of each Storybook story canvas. The size names the breakpoint the layout uses (S, M, L, XL), and the button switches the document direction.
+
 ### Changed
 
 - The Storybook docs pages are rewritten: the Introduction, Components, Styling, and Theming pages follow one structure, the components page lists every built component with a short description, and the docs body text is 15px.
