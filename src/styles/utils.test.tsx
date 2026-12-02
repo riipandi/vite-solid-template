@@ -227,6 +227,12 @@ describe('menuItem recipe', () => {
         <div class={menuItem({ color: 'critical' })} data-highlighted data-testid='critical'>
           Critical
         </div>
+        <div class={menuItem()} data-checked data-testid='checked'>
+          Checked
+        </div>
+        <div class={menuItem()} data-checked data-highlighted data-testid='checked-highlighted'>
+          Checked and highlighted
+        </div>
         <div class={menuItem()} data-disabled data-testid='disabled'>
           Disabled
         </div>
@@ -245,6 +251,10 @@ describe('menuItem recipe', () => {
     expect(style('critical').color).toBe(resolved('color', colors.foreground.critical))
     expect(style('critical').backgroundColor).toBe(
       resolved('backgroundColor', colors.background.criticalFaded)
+    )
+    expect(style('checked').backgroundColor).toBe('rgba(0, 0, 0, 0)')
+    expect(style('checked-highlighted').backgroundColor).toBe(
+      resolved('backgroundColor', colors.background.neutralHighlightedFaded)
     )
     expect(style('disabled').color).toBe(resolved('color', colors.foreground.disabled))
   })

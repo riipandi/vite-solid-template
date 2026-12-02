@@ -1,6 +1,6 @@
 # Styling
 
-updated: 2026-12-02T14:30:00+07:00
+updated: 2026-12-02T13:59:41+07:00
 
 Contracts and traps for Vanilla Extract, the design system, and Kobalte. Human reference: the Design System page, `.storybook/stories/design-system.mdx`. Decisions: `architecture.md`.
 
@@ -20,7 +20,7 @@ Contracts and traps for Vanilla Extract, the design system, and Kobalte. Human r
 - **`control`**: the box of a form control (`size` small to xlarge, `variant` outline, faded, or headless). Its height, padding, and radius equal Button's per size, and `utils.test.tsx` fails if they drift. Invalid and disabled come from `[data-invalid]` and `[data-disabled]` on the element or on the Kobalte root around it.
 - **`field`**: the label, description, and error message of Kobalte's form-control parts, as `field.label.medium`, `field.label.large`, and so on; `field.root.<size>` carries the gap and goes on the Kobalte `Root`. A `data-required` label gets a critical `*`, hidden from assistive technology. A disabled field's description stays `neutralFaded`: help text carries meaning when the control is off, and the disabled token fails the 4.5:1 gate.
 - **`surface`**: the background, border, shadow, and radius of a raised or overlay panel (`elevation` base, raised, overlay; `rounded`; `inverted`). A floating panel (popover, tooltip, dialog, drawer, menu, select list) keeps the `overlay` default, `background.elevationOverlay` with `shadow.overlay`; only a card chooses `base` or `raised`. `inverted` draws the panel in the other colour mode by re-assigning the colour variables from `colorValues`, because dark tokens exist only on `:root`; the shadow keeps the page mode's value.
-- **`menuItem`**: a row of a menu or listbox (`size` small to large, `color` neutral, critical, or primary). It reads `[data-highlighted]`, `[data-selected]`, `[data-checked]`, and `[data-disabled]`. A highlighted critical row sits on `background.criticalFaded`, so the row reads as destructive; both pairs pass 4.5:1 (5.8:1 on `criticalFaded`, 5.7:1 on the neutral highlight in light mode).
+- **`menuItem`**: a row of a menu or listbox (`size` small to large, `color` neutral, critical, or primary). It reads `[data-highlighted]`, `[data-selected]` (a chosen option: filled), `[data-checked]` (a checked checkbox or radio row: its indicator shows it and the row keeps no fill, so several checked rows do not all look highlighted), and `[data-disabled]`. A highlighted critical row sits on `background.criticalFaded`, so the row reads as destructive; both pairs pass 4.5:1 (5.8:1 on `criticalFaded`, 5.7:1 on the neutral highlight in light mode).
 - Checkbox, radio, and switch share the grid and the box in `checkbox/checkbox.css.ts` (`choiceLayout`, `choiceRoot`, `choiceControl`); a component that needs them imports that stylesheet, as the radio and the switch do. Their input comes before the control in the markup, so the ring is `input:focus-visible + control`.
 - Keyboard focus is `:focus-visible` (or `:has(:focus-visible)` on a wrapper). Kobalte sets no `data-focus-visible`, and `componentStateStyles` has no such key.
 

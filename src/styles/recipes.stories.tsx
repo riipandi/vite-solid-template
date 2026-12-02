@@ -134,7 +134,7 @@ export const Surface = meta.story({
   )
 })
 
-/** A menu row per size and colour, with highlighted, selected, and disabled rows. */
+/** A menu row per size and colour, with highlighted, selected, checked, and disabled rows. */
 export const MenuItem = meta.story({
   render: () => (
     <View gap={4}>
@@ -148,13 +148,16 @@ export const MenuItem = meta.story({
               <div role='menuitem' class={menuItem({ size })} data-highlighted=''>
                 Highlighted by pointer or keyboard
               </div>
+              <div role='menuitem' class={menuItem({ size, color: 'primary' })} data-selected=''>
+                Selected option: Gryffindor
+              </div>
               <div
                 role='menuitemradio'
                 aria-checked='true'
-                class={menuItem({ size, color: 'primary' })}
+                class={menuItem({ size })}
                 data-checked=''
               >
-                Selected: Gryffindor
+                Checked row: no fill, the indicator shows it
               </div>
               <div
                 role='menuitem'

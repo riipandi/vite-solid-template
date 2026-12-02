@@ -288,8 +288,10 @@ export type SurfaceVariants = NonNullable<RecipeVariants<typeof surface>>
 /**
  * One row of a menu or a listbox, for dropdown menu, context menu, select, and
  * combobox items. State comes from Kobalte's data attributes: `[data-highlighted]`
- * (pointer or keyboard), `[data-selected]` and `[data-checked]` (the chosen
- * item), and `[data-disabled]`. `color` sets how highlight and selection read:
+ * (pointer or keyboard), `[data-selected]` (the chosen option, filled), `[data-checked]`
+ * (a checked checkbox or radio row: the indicator shows it, the row keeps no fill, so
+ * several checked rows do not all look highlighted), and `[data-disabled]`. `color`
+ * sets how highlight and selection read:
  * `critical` tints a highlighted row's text on `criticalFaded` (a red wash, so the
  * row reads as destructive; the critical foreground is above 4.5:1 on it and on
  * the neutral highlight), `primary` tints a selected row.
@@ -303,12 +305,6 @@ const itemSelectedColor = createVar()
 const itemPaddingBlock = createVar()
 const itemPaddingInline = createVar()
 const itemRadius = createVar()
-
-const selectedItem = {
-  backgroundColor: itemSelectedBackground,
-  color: itemSelectedColor,
-  cursor: 'default'
-}
 
 export const menuItem = recipe({
   base: [
@@ -335,8 +331,12 @@ export const menuItem = recipe({
         vars: { [itemBackground]: itemHighlightBackground },
         color: itemHighlightColor
       },
-      selected: selectedItem,
-      checked: selectedItem,
+      selected: {
+        backgroundColor: itemSelectedBackground,
+        color: itemSelectedColor,
+        cursor: 'default'
+      },
+      checked: { color: itemSelectedColor, cursor: 'default' },
       disabled: {
         cursor: 'not-allowed',
         color: colors.foreground.disabled,
