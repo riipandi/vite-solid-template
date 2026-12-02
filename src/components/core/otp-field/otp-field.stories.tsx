@@ -11,7 +11,7 @@ const modes: OtpFieldMode[] = ['numeric', 'alphabetic', 'alphanumeric']
 const meta = preview.meta({
   title: 'Core/OtpField',
   component: OtpField,
-  tags: ['autodocs'],
+  tags: ['autodocs', 'unstable'],
   args: { maxLength: 6 },
   argTypes: {
     size: { control: 'inline-radio', options: sizes },

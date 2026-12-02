@@ -1,6 +1,6 @@
 # Architecture
 
-updated: 2026-12-02T13:59:41+07:00
+updated: 2026-12-02T15:00:00+07:00
 
 The architecture and the reasoning behind it. The layout lives in `shape.md`; the binding rules derived from these decisions live in `rules.md`, `solid.md`, and `styling.md`. This file keeps the why, so a settled decision is not re-litigated.
 
@@ -266,3 +266,35 @@ Alternatives considered:
 - A separate stylesheet and parts for the context menu: rejected, Kobalte's two menus share their parts.
 - Forking the field parts per picker: rejected, they would drift.
 - A Reshaped-style one-piece Select with `renderTrigger`: rejected, it hides Kobalte's `Select.Value` render prop and its ARIA wiring.
+
+### A component is `unstable` in Storybook when its wrapper works around an open Kobalte defect that changes behaviour or accessibility
+
+Context: the wrappers sit on Kobalte 2.0, whose open defects (`issues/issue-00001` to `issue-00006`) differ in weight: some only print a reactivity diagnostic, others break a key, a focus path, or an accessible name, and the wrapper patches them. A reader of the catalog cannot tell a solid component from one whose API or behaviour will change when Kobalte fixes the defect. Storybook 11's sidebar filter menu lists every tag the stories carry, so a plain tag needs no configuration.
+
+Decision: a component carries `tags: ['unstable']` on its stories' meta (beside `autodocs`) when its wrapper works around an open Kobalte defect that changes behaviour or accessibility, or when it ships with a known missing behaviour. A diagnostics-only defect, and the missing close animation (kobaltedev/kobalte#813), alone do not qualify. The tag shows in the sidebar's tag filter, and `.storybook/stories/components.mdx` marks each such component in its table and explains the mark. The tag leaves with the workaround, when the issue item closes.
+
+The list, with the item each hangs on:
+
+- Slider: `issue-00003`, thumb never editable (`EditableThumb`) and the nested focusable input (`inert`).
+- Popover: `issue-00005`, no focus management when non-modal (modal by default).
+- Toast: `issue-00005`, the Alt + T hotkey never attached and the `li role="status"` axe finding (`as='div'`).
+- DropdownMenu: `issue-00006`, a keyboard open leaves the first row unfocused (`skipContentFocus`) and a modal menu leaves its trigger tabbable (`MenuOpenContext`).
+- ContextMenu: `issue-00006`, the same keyboard-open defect (`skipContentFocus`).
+- Combobox: `issue-00006`, the count announcement is empty for two or more options (the `translations` constant).
+- Calendar: `issue-00004`, the header is a banner landmark (`as='div'`).
+- NumberField: `issue-00004`, a controlled `rawValue` is never applied, so it is left out of the props.
+- OtpField: `issue-00002`, the input has no accessible name (ids registered by the wrapper).
+- FileField: `issue-00002`, the root and the input share an id and the dropzone nests a button (own id, plain group).
+
+Consequences:
+
+- (positive) A reader sees which components may change; the criterion is checkable against an issue item, so the list stays honest.
+- (negative) The tag is set by hand and can drift from the issues; the marker in `components.mdx` is a second place to edit; the sidebar shows no badge, only the filter.
+
+Alternatives considered:
+
+- Every component with any Kobalte issue: rejected, diagnostics-only items (Resizable, Tabs, RadioGroup, Tooltip, Select, Collapsible and Accordion) change nothing a consumer sees, so the badge would mean nothing.
+- ToggleGroup: rejected, its `undefined`-prop defect shows only when a caller forwards `undefined`, and the wrapper applies its own defaults.
+- TextField: rejected, no open item touches it.
+- `storybook-addon-tag-badges` for a badge in the sidebar and toolbar: tried on 2026-12-02 and rejected. Versions 4.0.0 to 4.1.0 import `getPrintHole` from `storybook/open-service`, which Storybook 11.0.0 does not export (the manager build fails with `NoMatchingExportError`), and 3.1.0, which avoids it, imports `WithTooltip` from `storybook/internal/components`, also missing, and declares `storybook ^10.3.0`. Reopen when an addon release builds on the Storybook version in `package.json`; then the badge goes in `.storybook/manager.ts` ahead of the addon's defaults, and the owner approves the dependency again.
+- A prefix tag such as `status:unstable`: rejected, a plain tag is the shortest to write and filter by.

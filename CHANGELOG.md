@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- An `unstable` tag on the Storybook stories of Slider, Popover, Toast, DropdownMenu, ContextMenu, Combobox, Calendar, NumberField, OtpField, and FileField, whose behaviour or API will change when the Kobalte defects they work around are fixed. The sidebar's tag filter lists it, and the components page marks each of them.
+
 ## [0.1.0] - 2026-12-02
 
 The first release: Solid 2.0 with Kobalte and Vanilla Extract, a design system and about 40 components modelled on Reshaped, and Storybook with tested stories.

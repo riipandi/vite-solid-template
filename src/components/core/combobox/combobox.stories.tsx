@@ -71,7 +71,7 @@ function Characters(
 const meta = preview.meta({
   title: 'Core/Combobox',
   component: Characters,
-  tags: ['autodocs'],
+  tags: ['autodocs', 'unstable'],
   /** An open list floats over the page, so the docs page shows each story in its own frame. */
   parameters: { docs: { story: { inline: false, iframeHeight: '380px' } } },
   argTypes: {

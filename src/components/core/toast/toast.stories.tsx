@@ -21,7 +21,7 @@ const colors: ToastColor[] = ['neutral', 'primary', 'critical', 'warning', 'posi
 const meta = preview.meta({
   title: 'Core/Toast',
   component: Toast,
-  tags: ['autodocs'],
+  tags: ['autodocs', 'unstable'],
   /** Toasts are fixed to the window, so the docs page shows each story in its own frame. */
   parameters: { docs: { story: { inline: false, iframeHeight: '420px' } } },
   argTypes: {
