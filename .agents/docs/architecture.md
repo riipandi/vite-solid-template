@@ -1,6 +1,6 @@
 # Architecture
 
-updated: 2026-12-02T08:15:00+07:00
+updated: 2026-12-02T12:06:00+07:00
 
 The architecture and the reasoning behind it. The layout lives in `shape.md`; the binding rules derived from these decisions live in `rules.md`, `solid.md`, and `styling.md`. This file keeps the why, so a settled decision is not re-litigated.
 
@@ -211,3 +211,20 @@ Alternatives considered:
 
 - A one-piece TextField with a `label` prop: rejected, it hides Kobalte's parts and their ARIA wiring.
 - A separate `TextArea` root: rejected, Kobalte's root already serves both inputs.
+
+### Composites reuse a sibling's look and Kobalte's behaviour: number field on the text field, toggle group on the toggle button, one-piece calendar
+
+Context: Reshaped's NumberField is a TextField with stepper controls, its ToggleButtonGroup is a Button group around ToggleButtons, and its Calendar is one component with a month and year picker view. Kobalte's number field, toggle group, and calendar are anatomies that import neither the text field nor the toggle button, and Kobalte 2.0 has defects in each (`issues/issue-00004-kobalte-number-calendar-toggle-group.md`).
+
+Decision: the number field imports the text field's stylesheet (the shared `control` box, input, and affixes) and adds the stepper column; the toggle group renders Kobalte's `ToggleGroup.Item` as Button (`as={Button}`), as the toggle button does, and joins the items with CSS; the calendar draws the header and the months by default and exports its parts for another layout. State keeps Kobalte's names and shapes (`multiple`, `selectionMode`, native `Date` values, the formatted `value` of the number field), visual props are Reshaped's. A defect is worked around in the wrapper (the calendar header is a `div`, the number field leaves out `rawValue`) and filed (`plan-00002`, D37 to D40).
+
+Consequences:
+
+- (positive) A number field and a Button of one size are one height, and the steppers swap to minus and plus on a touch screen; a toggle group is one tab stop with Kobalte's arrow keys; the calendar follows the locale's first weekday and direction with no weekday prop.
+- (negative) The calendar has no month and year picker view, since Kobalte has none; the number field cannot be controlled by a number, only by its formatted string; a tab list that scrolls has no visible scrollbar (D36).
+
+Alternatives considered:
+
+- A number field built on the text field component: rejected, Kobalte's number field has its own input, label, and form wiring.
+- A hand-built month and year picker for the calendar: rejected, a feature Kobalte lacks, outside the plan's scope.
+- A `firstWeekDay` prop on the calendar: rejected, it would override the locale with a number Kobalte does not read (D11).

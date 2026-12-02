@@ -12,6 +12,13 @@ import { focusRing } from '#/styles/utils.css.ts'
  * (`bordered`, `borderless`) or a filled block (`pills`, `pills-raised`). Size
  * sets the trigger's padding, radius, and type; the trigger text stays neutral
  * and the indicator shows the selection.
+ *
+ * A row wider than its container scrolls sideways, with the scrollbar hidden:
+ * the triggers are focusable and the roving arrow keys scroll the focused one
+ * into view, so the list stays reachable by keyboard. The indicator is
+ * positioned in the scrolled content, so it follows its trigger. The bordered
+ * baseline is an inset shadow because a pseudo-element would scroll away, and
+ * the focus ring sits inside the trigger because the scroll box clips outside it.
  */
 
 const { background, border, foreground } = colors
@@ -20,6 +27,9 @@ const gap = createVar()
 const paddingBlock = createVar()
 const paddingInline = createVar()
 const cornerRadius = createVar()
+
+/** The row's trigger ring and the padding that keeps it clear of the text. */
+const ringInset = `calc(${stroke.focus} * 2)`
 
 export const list = recipe({
   base: {
@@ -46,7 +56,9 @@ export const list = recipe({
         display: 'inline-flex',
         flexWrap: 'nowrap',
         alignItems: 'center',
-        verticalAlign: 'top'
+        verticalAlign: 'top',
+        overflowX: 'auto',
+        scrollbarWidth: 'none'
       },
       column: { display: 'flex', flexDirection: 'column', vars: { [gap]: unit.x1 } }
     },
@@ -55,17 +67,12 @@ export const list = recipe({
   compoundVariants: [
     {
       variants: { variant: 'bordered', direction: 'row' },
-      style: {
-        '::after': {
-          content: '""',
-          position: 'absolute',
-          insetBlockEnd: 0,
-          insetInline: 0,
-          height: stroke.thin,
-          backgroundColor: border.neutralFaded
-        }
-      }
+      style: { boxShadow: `inset 0 -${stroke.thin} 0 0 ${border.neutralFaded}` }
     },
+    ...(['bordered', 'borderless'] as const).map((variant) => ({
+      variants: { variant, direction: 'row' as const },
+      style: { vars: { [gap]: `calc(${unit.x5} - ${ringInset} * 2)` } }
+    })),
     {
       variants: { variant: 'bordered', direction: 'column' },
       style: {
@@ -141,18 +148,17 @@ export const trigger = recipe({
       ]
     },
     variant: { bordered: {}, borderless: {}, pills: {}, 'pills-raised': {} },
-    direction: { row: {}, column: { textAlign: 'start' } },
+    direction: {
+      row: { selectors: { '&:focus-visible': { outlineOffset: `calc(${stroke.focus} * -1)` } } },
+      column: { textAlign: 'start' }
+    },
     itemWidth: { equal: { flexGrow: 1, flexBasis: 0, minWidth: 0 }, auto: {} }
   },
   compoundVariants: [
-    {
-      variants: { variant: 'bordered', direction: 'row' },
-      style: { paddingInline: 0, marginBlockEnd: unit.x1 }
-    },
-    {
-      variants: { variant: 'borderless', direction: 'row' },
-      style: { paddingInline: 0, marginBlockEnd: unit.x1 }
-    },
+    ...(['bordered', 'borderless'] as const).map((variant) => ({
+      variants: { variant, direction: 'row' as const },
+      style: { paddingInline: ringInset, marginBlockEnd: unit.x1 }
+    })),
     {
       variants: { variant: 'bordered', direction: 'column' },
       style: { paddingInline: unit.x3, marginInlineEnd: unit.x1 }

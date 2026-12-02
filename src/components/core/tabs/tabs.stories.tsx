@@ -100,6 +100,56 @@ export const EqualWidth = meta.story({
   }
 })
 
+const subjects = [
+  'Charms',
+  'Transfiguration',
+  'Potions',
+  'Defence Against the Dark Arts',
+  'Herbology',
+  'Astronomy',
+  'History of Magic',
+  'Divination',
+  'Care of Magical Creatures',
+  'Arithmancy'
+]
+
+/**
+ * A list wider than its container scrolls sideways inside itself, without a
+ * scrollbar; the page does not. The arrow keys scroll the focused tab into view
+ * and the indicator follows it.
+ */
+export const Overflowing = meta.story({
+  render: () => (
+    <View gap={6}>
+      <For each={['bordered', 'pills-raised'] as const}>
+        {(variant) => (
+          <Tabs defaultValue='Charms' variant={variant}>
+            <Tabs.List aria-label={`Subjects, ${variant}`}>
+              <For each={subjects}>
+                {(name) => <Tabs.Trigger value={name}>{name}</Tabs.Trigger>}
+              </For>
+            </Tabs.List>
+            <For each={subjects}>{(name) => <Tabs.Content value={name}>{name}</Tabs.Content>}</For>
+          </Tabs>
+        )}
+      </For>
+    </View>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const [list] = canvas.getAllByRole('tablist')
+    const last = canvas.getAllByRole('tab', { name: 'Arithmancy' })[0]!
+
+    await expect(list!.scrollWidth).toBeGreaterThan(list!.clientWidth)
+    await userEvent.tab()
+    await userEvent.keyboard('{End}')
+    await expect(last).toHaveFocus()
+    await expect(list!.scrollLeft).toBeGreaterThan(0)
+    await expect(last.getBoundingClientRect().right).toBeLessThanOrEqual(
+      list!.getBoundingClientRect().right + 1
+    )
+  }
+})
+
 export const Disabled = meta.story({
   render: () => (
     <Tabs defaultValue='a'>

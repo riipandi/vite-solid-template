@@ -1,1 +1,1 @@
-export default {}
+export { Calendar, type CalendarProps } from './calendar'

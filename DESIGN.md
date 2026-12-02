@@ -90,9 +90,12 @@ The page uses the page background. Cards use the base elevation; popovers and me
 - **Toggle button.** A Button that stays on or off: every Button variant, colour, and size, with a stronger fill when pressed.
 - **Collapsible.** A ghost Button that opens and closes its content, which slides open by height with a fade, closes at once, and holds still under reduced motion.
 - **Accordion.** Sections separated by hairlines; each title is a full-width row with a chevron at the end (or the start) that turns while the section is open. One section at a time, or several.
-- **Tabs.** A row or a column of triggers in four looks: bordered and borderless underlines, pills, and raised pills; three sizes; the indicator slides to the selected trigger, and the triggers can share the list's width.
+- **Tabs.** A row or a column of triggers in four looks: bordered and borderless underlines, pills, and raised pills; three sizes; the indicator slides to the selected trigger, the triggers can share the list's width, and a row wider than its container scrolls sideways without a scrollbar.
 - **Breadcrumbs.** The path to the current page as links with chevron, text, or glyph separators in neutral or primary; the current page is plain text, and a long trail collapses behind a button.
 - **Pagination.** Previous and next icon buttons around small page buttons, the current page a solid primary button, with ellipses on a long list.
+- **Number field.** The text field's box with a stepper column at the end: an up and a down chevron, which become minus and plus buttons on a touch screen. Arrow keys step, Page keys take a larger step, Home and End jump to the limits; values format for the locale (currency, percent).
+- **Toggle group.** Toggle buttons joined edge to edge in a row or a column, one pressed at a time or several, in the Button variants, colours, and sizes; the pressed one takes a stronger fill, and the group is one tab stop with the arrow keys moving between items.
+- **Calendar.** A month grid with a rounded button for each day: today bold, the selection solid primary, a range as faded days between two primary ends, unavailable days struck through. One date, several, or a range; one month or more side by side; the first weekday, names, and direction follow the locale.
 - **Theme toggle.** A ghost icon button that cycles system, dark, and light mode.
 
 Components built on Kobalte take their keyboard, focus, and ARIA behaviour from it; their look follows the Reshaped component of the same role.

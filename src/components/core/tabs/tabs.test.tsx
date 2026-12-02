@@ -155,6 +155,39 @@ describe('Tabs Component', () => {
     expect(getByRole('tab', { name: 'Sealed' })).toBeDisabled()
   })
 
+  test('a row wider than its container scrolls inside the list and the indicator follows the selected tab', async () => {
+    const names = ['Charms', 'Potions', 'Herbology', 'Astronomy', 'Divination', 'Arithmancy']
+    const { getByRole } = render(() => (
+      <div style={{ width: '200px' }}>
+        <Tabs defaultValue='Charms'>
+          <Tabs.List aria-label='Subjects'>
+            <For each={names}>{(name) => <Tabs.Trigger value={name}>{name}</Tabs.Trigger>}</For>
+          </Tabs.List>
+        </Tabs>
+      </div>
+    ))
+    const list = getByRole('tablist')
+
+    expect(getComputedStyle(list).overflowX).toBe('auto')
+    expect(list.clientWidth).toBe(200)
+    expect(list.scrollWidth).toBeGreaterThan(200)
+
+    await userEvent.tab()
+    await userEvent.keyboard('{End}')
+    flush()
+    await vi.waitFor(() => expect(list.scrollLeft).toBeGreaterThan(0))
+
+    const selected = getByRole('tab', { name: 'Arithmancy' })
+    const indicator = list.querySelector<HTMLElement>('[style*="translateX"]')!
+    expect(selected).toHaveAttribute('aria-selected', 'true')
+    await vi.waitFor(() =>
+      expect(indicator.getBoundingClientRect().left).toBeCloseTo(
+        selected.getBoundingClientRect().left,
+        0
+      )
+    )
+  })
+
   test('a controlled value shows without a diagnostic', async () => {
     const { artifact } = await captureArtifact(
       async () => {

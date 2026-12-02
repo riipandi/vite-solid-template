@@ -22,11 +22,11 @@ const TextFieldContext = createContext<TextFieldContextValue>({
 })
 
 /** Label, description, and error message take the medium or the large type, as the field does. */
-const fieldSize = (size: TextFieldSize) =>
+export const fieldSize = (size: TextFieldSize) =>
   size === 'large' || size === 'xlarge' ? 'large' : 'medium'
 
 /** Glyph size in units per control size. */
-const glyphUnits = { small: 3.5, medium: 4, large: 5, xlarge: 6 } as const
+export const glyphUnits = { small: 3.5, medium: 4, large: 5, xlarge: 6 } as const
 
 /**
  * A text input with its label, description, and error message, on Kobalte's
