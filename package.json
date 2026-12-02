@@ -17,6 +17,7 @@
         "storybook:build": "STORYBOOK_BUILD=1 storybook build -o dist/storybook",
         "start": "vite preview --host 0.0.0.0",
         "build": "vite build",
+        "deploy": "pnpm dlx wrangler@4 deploy",
         "cleanup": "pnpm --silent cleanup:dist && pnpm --silent cleanup:deps",
         "cleanup:dist": "pnpm dlx del-cli dist e2e-result file-routes.d.ts",
         "cleanup:deps": "pnpm dlx del-cli .{output,wrangler} pnpm-lock.yaml node_modules",

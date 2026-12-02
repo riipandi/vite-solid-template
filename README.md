@@ -31,6 +31,7 @@ pnpm dev           # http://localhost:3000
 | `pnpm dev`             | Runs the app in development mode on port 3000.                                       |
 | `pnpm build`           | Type-checks, then builds the static site to `dist/client`.                           |
 | `pnpm start`           | Serves the production build locally.                                                 |
+| `pnpm run deploy`      | Deploys `dist/client` to Cloudflare Workers with Wrangler (`wrangler.jsonc`).        |
 | `pnpm test`            | Runs the unit tests and every story in headless Chromium.                            |
 | `pnpm storybook`       | Runs Storybook on port 6006.                                                         |
 | `pnpm storybook:build` | Builds the static Storybook to `dist/storybook`.                                     |
@@ -61,7 +62,7 @@ Start a new app by deleting the demo routes and `src/styles/demo.css.ts`, then r
 
 ## Deployment
 
-Deploy the `dist/client` folder to any static host. There is no server and no `start` step in production; a host that runs `npm start` after the build needs its static product, or server rendering turned on in `vite.config.ts`.
+The repository deploys to Cloudflare Workers as static assets: `wrangler.jsonc` serves `dist/client` and answers unknown paths with `index.html`, so client routes work on reload. In Workers Builds, set the build command to `pnpm run build` and the deploy command to `pnpm run deploy`. Any other static host works too: deploy the `dist/client` folder. There is no server and no `start` step in production; a host that runs `npm start` after the build needs its static product, or server rendering turned on in `vite.config.ts`.
 
 ## Credits
 

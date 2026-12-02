@@ -1,0 +1,14 @@
+/**
+ * Cloudflare Workers static assets: the build is a single-page app in `dist/client`,
+ * so every unknown path serves `index.html` and the client router takes it.
+ * Workers Builds: build command `pnpm run build`, deploy command `pnpm run deploy`.
+ */
+{
+    "name": "solid-start",
+    "compatibility_date": "2026-12-01",
+    "assets": {
+        "directory": "./dist/client",
+        "not_found_handling": "single-page-application"
+    },
+    "observability": { "enabled": true }
+}

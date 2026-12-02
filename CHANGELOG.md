@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Popover, Tooltip, Dialog, Drawer, and Toast on Kobalte, with Reshaped's looks: a popover and a dialog that keep focus inside and give it back, a tooltip that opens on hover and focus and never on touch, a drawer that drags and slides out, and toasts at six places of the window with a swipe to dismiss. They open with an animation that stops under reduced motion and close at once, because Kobalte unmounts their content. Tests and Storybook stories cover focus, `Escape`, scroll lock, and the toast announcement.
 - DropdownMenu, ContextMenu, Select, and Combobox on Kobalte, with Reshaped's looks: menus with icon, shortcut, critical, checkbox, and radio rows (a checked row is marked by its check alone, not a fill), groups, and sub-menus that the arrow keys, Home, End, and typeahead drive; a context menu at the pointer; a select that shows its chosen text, groups its options, and takes several; and a combobox that filters as you type and announces how many options match. Tests and Storybook stories cover the keyboard paths.
 - Agent workflow: `AGENTS.md`, agent docs and skills in `.agents/`, and Claude Code settings and project agents in `.claude/`.
+- Deployment to Cloudflare Workers as static assets: `wrangler.jsonc` serves `dist/client` with a single-page-app fallback, and `pnpm run deploy` runs Wrangler.
 
 ### Changed
 
