@@ -183,7 +183,7 @@ export const CheckableRows = meta.story({
         'true'
       )
     )
-    await expect(screen.getByRole('menu')).toBeVisible()
+    await waitFor(() => expect(screen.getByRole('menu')).toBeVisible())
   }
 })
 
