@@ -40,7 +40,7 @@ Development: `vite`, `@solidjs/vite-plugin`, `@vanilla-extract/vite-plugin`, `@k
 
 ## Stories
 
-Every built component has a `<name>.stories.tsx` beside it, in Storybook's CSF 4 format (`preview.meta()` and `meta.story()` from `.storybook/preview.tsx`); a CSF 3 default export fails on Storybook 11 with `MissingRenderToCanvasError`. A component's story lands with the component, in the same change; a placeholder file is not a story.
+Every built component has a `<name>.stories.tsx` beside it, in Storybook's CSF 4 format (`preview.meta()` and `meta.story()` from `.storybook/preview.tsx`); a CSF 3 default export fails on Storybook 11 with `MissingRenderToCanvasError`. A component's story lands with the component, in the same change; a placeholder file is not a story. A component whose wrapper works around an open Kobalte defect that changes behaviour or accessibility adds `'unstable'` to the `tags` of its meta, and drops it when the issue item closes (`architecture.md`).
 
 - One `Playground` per component turns the controls on (`parameters.controls: { disable: false, include: [...] }`); every other story pins one prop, so the docs page reads as a catalogue. Controls are off everywhere else.
 - A behaviour (focus, a click handler, a disabled state) gets a story with a `play` function. Build JSX inside `render`, never in `args`: an element created at module scope is reused across renders.

@@ -59,7 +59,7 @@ function Archive(
 const meta = preview.meta({
   title: 'Core/Popover',
   component: Archive,
-  tags: ['autodocs'],
+  tags: ['autodocs', 'unstable'],
   /** An open popover is modal, so the docs page shows each story in its own frame. */
   parameters: { docs: { story: { inline: false, iframeHeight: '420px' } } },
   argTypes: {

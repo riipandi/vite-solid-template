@@ -13,7 +13,7 @@ const variants: NumberFieldVariant[] = ['outline', 'faded', 'headless']
 const meta = preview.meta({
   title: 'Core/NumberField',
   component: NumberField,
-  tags: ['autodocs'],
+  tags: ['autodocs', 'unstable'],
   argTypes: {
     size: { control: 'inline-radio', options: sizes },
     variant: { control: 'inline-radio', options: variants },
