@@ -1,6 +1,6 @@
 # Architecture
 
-updated: 2026-12-02T13:10:00+07:00
+updated: 2026-12-02T14:30:00+07:00
 
 The architecture and the reasoning behind it. The layout lives in `shape.md`; the binding rules derived from these decisions live in `rules.md`, `solid.md`, and `styling.md`. This file keeps the why, so a settled decision is not re-litigated.
 
@@ -150,7 +150,7 @@ Alternatives considered:
 
 Context: components need a small, consistent set of glyphs (chevrons, check, minus, plus, close, dots), and the project has no icon source. Keyline Icons ship no Solid package; their documented Solid route is `unplugin-icons`.
 
-Decision: `unplugin-icons` with `Icons({ compiler: 'solid', scale: 1 })` in `vite.config.ts` (which the `unit` Vitest project extends) and `.storybook/vite.config.ts` (which the `storybook` project extends), and `@iconify-json/keyline-icons` as the data. A `~icons/keyline-icons/<name>` import becomes a component that spreads its props onto one `<svg>`; the Solid plugin compiles the module because its default filter takes any `.tsx` id. `Icon` in `src/components/extra/icon/` sizes, colours, and labels a glyph passed as `svg`. Each component imports the icons it needs, so a build bundles only those (the app bundle holds none until a component imports one). `src/icons.d.ts` types the modules, since the package's `types/solid` declaration uses `ComponentProps<'svg'>`, which Solid 2.0 rejects.
+Decision: `unplugin-icons` with `unpluginIcons({ compiler: 'solid', scale: 1 })` in `vite.config.ts` (which the `unit` Vitest project extends) and `.storybook/vite.config.ts` (which the `storybook` project extends), and `@iconify-json/keyline-icons` as the data. A `~icons/keyline-icons/<name>` import becomes a component that spreads its props onto one `<svg>`; the Solid plugin compiles the module because its default filter takes any `.tsx` id. `Icon` in `src/components/extra/icon/` sizes, colours, and labels a glyph passed as `svg`. Each component imports the icons it needs, so a build bundles only those (the app bundle holds none until a component imports one). `src/icons.d.ts` types the modules, since the package's `types/solid` declaration uses `ComponentProps<'svg'>`, which Solid 2.0 rejects.
 
 Consequences:
 
@@ -247,3 +247,22 @@ Alternatives considered:
 - Kobalte's separate Portal and Overlay parts on the wrapper: rejected, a missing portal puts a modal in the page flow.
 - A non-modal popover with a focus effect of our own: rejected, a hack on a part Kobalte wires.
 - Reshaped's floating side panel for the drawer: rejected, Kobalte's inline `translate3d(100%)` would leave a sliver of the closing panel on screen.
+
+### Menus and pickers keep Kobalte's models and share rows, the list panel, and the field parts; two workarounds make the menus keyboard-complete
+
+Context: Reshaped's DropdownMenu is a popover of menu items, its Select a trigger over the same items, and its Autocomplete a text field over them. Kobalte's dropdown menu and context menu export one set of item parts, and its select and combobox one list item; each has defects that show only under a real keyboard or axe (`issues/issue-00006-kobalte-menus-and-pickers.md`): a keyboard open leaves the first row highlighted but unfocused, a modal menu leaves its trigger tabbable under `aria-hidden`, and the combobox announces a count for one option only.
+
+Decision: `ContextMenu` re-exports the dropdown menu's wrapped parts and its stylesheet; `Select` and `Combobox` keep Kobalte's options model (`options`, `optionValue`, `optionTextValue`, `itemComponent`, groups) and share one `Select.Item`, one list panel, and the text field's `FieldContext`, `FieldDescription`, `FieldErrorMessage`, sizes, and box, so no field part is declared twice. The menu content skips Kobalte's own focus so the list focuses the first row; the dropdown trigger leaves the tab order while its menu is open; the combobox root passes complete English `translations`; the lists are `sameWidth={false}` with a width of the trigger's, capped at the room the viewport leaves. Escape closes every open menu and ArrowLeft one sub-menu, which is Kobalte's documented behaviour and corrects D12. The decisions are D50 to D55 in `plans/plan-00002-reshaped-parity-components.md`.
+
+Consequences:
+
+- (positive) Four components for the price of two stylesheets; a select, a combobox, a text field, and a number field of one size are one height; every menu path (open, arrows, Home, End, typeahead, Enter, Space, Escape, sub-menu) is asserted in a unit test and a story, and the phone-width overflow gate passes with a full-width select.
+- (negative) A context menu's `position` is fixed by the pointer; the combobox has no chip UI for `multiple`; a few workarounds (`skipContentFocus`, the open-state context, the translations constant) go when Kobalte fixes the defects; the menus' `position` remounts in the Playground.
+
+Alternatives considered:
+
+- A non-modal menu: rejected, Kobalte returns focus to the trigger inside the modal focus trap only, so Escape and Enter would leave focus on `body`.
+- Turning axe's `aria-hidden-focus` off for the menu stories: rejected, it hides a real finding.
+- A separate stylesheet and parts for the context menu: rejected, Kobalte's two menus share their parts.
+- Forking the field parts per picker: rejected, they would drift.
+- A Reshaped-style one-piece Select with `renderTrigger`: rejected, it hides Kobalte's `Select.Value` render prop and its ARIA wiring.

@@ -11,12 +11,13 @@ import { adornment, affix, box, input, textarea } from './text-field.css.ts'
 export type TextFieldSize = ControlSize
 export type TextFieldVariant = 'outline' | 'faded' | 'headless'
 
-type TextFieldContextValue = {
+/** The size and variant a field's root shares with its parts; select and combobox provide it too. */
+export type FieldContextValue = {
   size: Accessor<TextFieldSize>
   variant: Accessor<TextFieldVariant>
 }
 
-const TextFieldContext = createContext<TextFieldContextValue>({
+export const FieldContext = createContext<FieldContextValue>({
   size: () => 'medium',
   variant: () => 'outline'
 })
@@ -50,14 +51,14 @@ function TextFieldRoot(props: TextFieldProps) {
   const size = () => props.size ?? 'medium'
 
   return (
-    <TextFieldContext value={{ size, variant: () => props.variant ?? 'outline' }}>
+    <FieldContext value={{ size, variant: () => props.variant ?? 'outline' }}>
       <KTextField {...rest} class={[field.root[fieldSize(size())], props.class]} />
-    </TextFieldContext>
+    </FieldContext>
   )
 }
 
 function TextFieldLabel(props: ComponentProps<typeof KTextField.Label>) {
-  const context = useContext(TextFieldContext)
+  const context = useContext(FieldContext)
   const rest = omit(props, 'class')
 
   return (
@@ -65,8 +66,13 @@ function TextFieldLabel(props: ComponentProps<typeof KTextField.Label>) {
   )
 }
 
-function TextFieldDescription(props: ComponentProps<typeof KTextField.Description>) {
-  const context = useContext(TextFieldContext)
+/**
+ * Kobalte's description and error message are one component across its form
+ * controls, so the text field, number field, select, and combobox share these two
+ * wrappers; each root provides `FieldContext` for the size.
+ */
+export function FieldDescription(props: ComponentProps<typeof KTextField.Description>) {
+  const context = useContext(FieldContext)
   const rest = omit(props, 'class')
 
   return (
@@ -77,8 +83,8 @@ function TextFieldDescription(props: ComponentProps<typeof KTextField.Descriptio
   )
 }
 
-function TextFieldErrorMessage(props: ComponentProps<typeof KTextField.ErrorMessage>) {
-  const context = useContext(TextFieldContext)
+export function FieldErrorMessage(props: ComponentProps<typeof KTextField.ErrorMessage>) {
+  const context = useContext(FieldContext)
   const rest = omit(props, 'class')
 
   return (
@@ -114,7 +120,7 @@ export type TextFieldInputProps = Omit<
 }
 
 function TextFieldInput(props: TextFieldInputProps) {
-  const context = useContext(TextFieldContext)
+  const context = useContext(FieldContext)
   const rest = omit(
     props,
     'icon',
@@ -175,7 +181,7 @@ function TextFieldInput(props: TextFieldInputProps) {
 export type TextFieldTextAreaProps = ComponentProps<typeof KTextField.TextArea>
 
 function TextFieldTextArea(props: TextFieldTextAreaProps) {
-  const context = useContext(TextFieldContext)
+  const context = useContext(FieldContext)
   const rest = omit(props, 'class', 'rows')
 
   return (
@@ -195,6 +201,6 @@ export const TextField = Object.assign(TextFieldRoot, {
   Label: TextFieldLabel,
   Input: TextFieldInput,
   TextArea: TextFieldTextArea,
-  Description: TextFieldDescription,
-  ErrorMessage: TextFieldErrorMessage
+  Description: FieldDescription,
+  ErrorMessage: FieldErrorMessage
 })

@@ -11,7 +11,13 @@ import { Icon } from '#/components/extra/icon'
 import type { IconGlyph } from '#/components/extra/icon'
 import { control, field } from '#/styles/utils.css.ts'
 import { adornment, affix, box as textBox, input } from '../text-field/text-field.css.ts'
-import { fieldSize, glyphUnits } from '../text-field/text-field.tsx'
+import {
+  FieldContext,
+  FieldDescription,
+  FieldErrorMessage,
+  fieldSize,
+  glyphUnits
+} from '../text-field/text-field.tsx'
 import type { TextFieldSize, TextFieldVariant } from '../text-field/text-field.tsx'
 import { box, mouseGlyph, reserve, stepper, steppers, touchGlyph } from './number-field.css.ts'
 
@@ -73,7 +79,9 @@ function NumberFieldRoot(props: NumberFieldProps) {
         decrementAriaLabel: () => props.decrementAriaLabel ?? 'Decrease'
       }}
     >
-      <KNumberField {...rest} class={[field.root[fieldSize(size())], props.class]} />
+      <FieldContext value={{ size, variant: () => props.variant ?? 'outline' }}>
+        <KNumberField {...rest} class={[field.root[fieldSize(size())], props.class]} />
+      </FieldContext>
     </NumberFieldContext>
   )
 }
@@ -84,30 +92,6 @@ function NumberFieldLabel(props: ComponentProps<typeof KNumberField.Label>) {
 
   return (
     <KNumberField.Label {...rest} class={[field.label[fieldSize(context.size())], props.class]} />
-  )
-}
-
-function NumberFieldDescription(props: ComponentProps<typeof KNumberField.Description>) {
-  const context = useContext(NumberFieldContext)
-  const rest = omit(props, 'class')
-
-  return (
-    <KNumberField.Description
-      {...rest}
-      class={[field.description[fieldSize(context.size())], props.class]}
-    />
-  )
-}
-
-function NumberFieldErrorMessage(props: ComponentProps<typeof KNumberField.ErrorMessage>) {
-  const context = useContext(NumberFieldContext)
-  const rest = omit(props, 'class')
-
-  return (
-    <KNumberField.ErrorMessage
-      {...rest}
-      class={[field.errorMessage[fieldSize(context.size())], props.class]}
-    />
   )
 }
 
@@ -199,6 +183,6 @@ export const NumberField = Object.assign(NumberFieldRoot, {
   Label: NumberFieldLabel,
   Input: NumberFieldInput,
   HiddenInput: KNumberField.HiddenInput,
-  Description: NumberFieldDescription,
-  ErrorMessage: NumberFieldErrorMessage
+  Description: FieldDescription,
+  ErrorMessage: FieldErrorMessage
 })

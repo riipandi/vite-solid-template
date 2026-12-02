@@ -147,8 +147,9 @@ const darkColor: ColorTokens = {
 }
 
 /**
- * Shadows: `outline` for flat surfaces, `raised` for cards and popovers,
- * `overlay` for modals; `-intense` doubles the opacity.
+ * Shadows: `outline` for flat surfaces, `raised` for raised cards, `overlay`
+ * for floating surfaces (popovers, menus, tooltips, dialogs); `-intense`
+ * doubles the opacity.
  */
 const lightShadow: ShadowTokens = {
   outline: '0px 1px 2px -0.5px #0000000F, 0px 2px 3px -1px #0000000F',
