@@ -7,11 +7,6 @@ const iconEnter = keyframes({
 })
 
 export const icon = style({
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 2,
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
   animation: `${iconEnter} ${duration.fast} ${easing.decelerate} both`,
   '@media': {
     '(prefers-reduced-motion: reduce)': {

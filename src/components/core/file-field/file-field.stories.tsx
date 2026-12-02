@@ -1,4 +1,3 @@
-import { Show } from 'solid-js'
 import { expect, fn, waitFor } from 'storybook/test'
 import preview from '../../../../.storybook/preview.tsx'
 import { FileField } from './file-field'
@@ -15,9 +14,7 @@ const meta = preview.meta({
   }
 })
 
-function Uploader(
-  props: FileFieldProps & { inline?: boolean; variant?: 'outline' | 'headless'; hint?: boolean }
-) {
+function Uploader(props: FileFieldProps & { inline?: boolean; variant?: 'outline' | 'headless' }) {
   return (
     <FileField multiple maxFiles={3} {...props}>
       <FileField.Label>Hogwarts acceptance letters</FileField.Label>
@@ -35,9 +32,7 @@ function Uploader(
           </FileField.Item>
         )}
       </FileField.ItemList>
-      <Show when={props.hint !== false}>
-        <FileField.Description>Owl post accepts up to three letters.</FileField.Description>
-      </Show>
+      <FileField.Description>Owl post accepts up to three letters.</FileField.Description>
     </FileField>
   )
 }
@@ -61,8 +56,7 @@ export const Inline = meta.story({ render: () => <Uploader inline /> })
 export const Headless = meta.story({ render: () => <Uploader variant='headless' /> })
 
 export const Disabled = meta.story({
-  /** A disabled field has no description: its disabled colour is below 4.5:1, which the gate rejects for text that is not a control. */
-  render: () => <Uploader disabled hint={false} />,
+  render: () => <Uploader disabled />,
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Choose files' })).toBeDisabled()
   }

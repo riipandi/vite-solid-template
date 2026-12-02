@@ -135,7 +135,7 @@ function FileFieldItemDeleteTrigger(props: FileFieldItemDeleteTriggerProps) {
       as={Button}
       variant='ghost'
       size='small'
-      icon={<IconX />}
+      icon={IconX}
       {...props}
     />
   )

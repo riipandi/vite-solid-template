@@ -1,5 +1,6 @@
 import { render } from '@solidjs/testing-library'
 import { describe, expect, test } from 'vitest'
+import IconX from '~icons/keyline-icons/x'
 import { Button } from './button'
 
 describe('Button Component', () => {
@@ -26,11 +27,22 @@ describe('Button Component', () => {
   })
 
   test('renders an icon-only button labelled through aria-label', () => {
-    const { getByRole } = render(() => (
-      <Button aria-label='Close' icon={<svg viewBox='0 0 24 24' />} />
-    ))
+    const { getByRole } = render(() => <Button aria-label='Close' icon={IconX} />)
 
     expect(getByRole('button', { name: 'Close' })).toBeInTheDocument()
+  })
+
+  test('draws a glyph at the start and the end, hidden from assistive technology', () => {
+    const { getByRole } = render(() => (
+      <Button icon={IconX} endIcon={IconX}>
+        Close
+      </Button>
+    ))
+    const button = getByRole('button', { name: 'Close' })
+    const icons = button.querySelectorAll('[aria-hidden="true"]')
+
+    expect(icons).toHaveLength(2)
+    for (const icon of icons) expect(icon.querySelector('svg')).not.toBeNull()
   })
 
   test('shows a loader and blocks interaction while loading', () => {

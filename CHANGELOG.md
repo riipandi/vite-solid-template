@@ -21,10 +21,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Shared recipes for form control boxes, field labels and messages, raised and overlay panels (with an inverted variant), and menu rows, shown in Storybook under Styles.
 - Divider, Skeleton, Badge, Link, Image, Avatar, Card, Alert, Progress, and Resizable on their Kobalte primitives, with Reshaped's looks, tests, and Storybook stories.
 - TextField (with a multiline text area), OtpField, and FileField on Kobalte, with label, description, and error message parts, glyphs, slots and affixes, and a drop zone with a list of chosen files. A field and a Button of one size are one height.
+- Checkbox (with CheckboxGroup), RadioGroup, Switch, Slider, and ToggleButton on Kobalte, with Reshaped's looks: three sizes, label, description, and error message parts, indeterminate and invalid states, a range slider with value labels, and Button's looks with a pressed fill. Tests and Storybook stories cover the keyboard paths.
 - Agent workflow: `AGENTS.md`, agent docs and skills in `.agents/`, and Claude Code settings and project agents in `.claude/`.
 
 ### Changed
 
+- Button's `icon` and `endIcon` take a glyph component (`icon={IconX}`), as every other component does, instead of a JSX element. The theme toggle uses Keyline's monitor, moon, and sun.
+- A disabled field's description stays readable instead of taking the disabled colour.
+- Each unit test starts on an empty page, so focus and the tab order carry no leftovers.
 - Styles use Vanilla Extract instead of StyleX.
 - `pnpm test` runs two Vitest projects, `unit` and `storybook`; the placeholder story files are gone.
 - The demo pages are rebuilt on View, Text, and Button, with their styles in one file that is easy to delete.

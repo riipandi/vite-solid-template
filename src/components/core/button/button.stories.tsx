@@ -1,5 +1,6 @@
 import { For } from 'solid-js'
 import { expect, fn } from 'storybook/test'
+import KeyIcon from '~icons/keyline-icons/key'
 import { Text } from '#/components/extra/text'
 import { View } from '#/components/extra/view'
 import preview from '../../../../.storybook/preview.tsx'
@@ -9,22 +10,6 @@ import type { ButtonColor, ButtonSize, ButtonVariant } from './button'
 const variants: ButtonVariant[] = ['solid', 'outline', 'ghost']
 const colors: ButtonColor[] = ['neutral', 'primary', 'critical', 'positive', 'warning', 'inherit']
 const sizes: ButtonSize[] = ['small', 'medium', 'large', 'xlarge']
-
-function KeyIcon() {
-  return (
-    <svg
-      viewBox='0 0 24 24'
-      fill='none'
-      stroke='currentColor'
-      stroke-width='2'
-      stroke-linecap='round'
-      stroke-linejoin='round'
-    >
-      <circle cx='8' cy='15' r='4' />
-      <path d='M11 12l9-9M16 7l3 3' />
-    </svg>
-  )
-}
 
 const meta = preview.meta({
   title: 'Core/Button',
@@ -168,9 +153,9 @@ export const Disabled = meta.story({
 export const WithIcons = meta.story({
   render: () => (
     <View direction='row' gap={3} align='center'>
-      <Button icon={<KeyIcon />}>Unlock Gringotts vault</Button>
-      <Button endIcon={<KeyIcon />}>Unlock Gringotts vault</Button>
-      <Button icon={<KeyIcon />} endIcon={<KeyIcon />} variant='outline'>
+      <Button icon={KeyIcon}>Unlock Gringotts vault</Button>
+      <Button endIcon={KeyIcon}>Unlock Gringotts vault</Button>
+      <Button icon={KeyIcon} endIcon={KeyIcon} variant='outline'>
         Unlock Gringotts vault
       </Button>
     </View>
@@ -183,10 +168,10 @@ export const IconOnly = meta.story({
     <View direction='row' gap={3} align='center'>
       <For each={sizes}>
         {(size) => (
-          <Button size={size} icon={<KeyIcon />} aria-label='Unlock the Priory of Sion vault' />
+          <Button size={size} icon={KeyIcon} aria-label='Unlock the Priory of Sion vault' />
         )}
       </For>
-      <Button rounded variant='outline' icon={<KeyIcon />} aria-label='Unlock the Priory vault' />
+      <Button rounded variant='outline' icon={KeyIcon} aria-label='Unlock the Priory vault' />
     </View>
   )
 })

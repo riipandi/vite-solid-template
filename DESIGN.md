@@ -67,7 +67,7 @@ The page uses the page background. Cards use the base elevation; popovers and me
 
 ## Components
 
-- **Button.** Solid, outline, and ghost variants in the five colour roles, plus `media` (on images) and `inherit` (takes the current text colour). Four sizes from small to xlarge, with optional start and end icons, an icon-only square form, a loading state that keeps the button's size and colours, rounded and raised forms, and a link form. Disabled buttons use the disabled tokens, never opacity.
+- **Button.** Solid, outline, and ghost variants in the five colour roles, plus `media` (on images) and `inherit` (takes the current text colour). Four sizes from small to xlarge, with optional start and end glyphs (Keyline Icons through `Icon`), an icon-only square form, a loading state that keeps the button's size and colours, rounded and raised forms, and a link form. Disabled buttons use the disabled tokens, never opacity.
 - **View.** A layout box: direction, gap, alignment, padding, background, border, radius, and shadow from tokens, each settable per viewport.
 - **Text.** Applies a text style, weight, colour, alignment, line clamping, balanced wrapping, tabular figures, or monospace. Title styles render as headings.
 - **Icon.** Sizes and colours one glyph: a control size, a number of units, or a CSS length for the size, and a foreground colour token. It is hidden from assistive technology unless it has a label. Glyphs are Keyline Icons, imported one by one, so a page carries only the icons it uses.
@@ -83,6 +83,11 @@ The page uses the page background. Cards use the base elevation; popovers and me
 - **Text field.** An outline, faded, or headless box in four sizes that is as tall as a Button of the same size, with a label, a description, and an error message; start and end glyphs, slots, and text affixes; a critical border when invalid. The multiline form is a three-row text area that can grow with its text.
 - **OTP field.** One square cell per character, as tall as a Button of its size, over a single transparent input that takes typing and paste; digits, letters, or both; the active cell and a blinking caret in primary.
 - **File field.** A dashed drop zone that turns primary while a file is dragged over it, an outline Button to choose files, an inline form with no box, and a list of the chosen files with size and a remove button.
+- **Checkbox and CheckboxGroup.** A box as tall as one line of its label, in three sizes: primary with a check when checked, a dash when indeterminate, a critical border when invalid, and the disabled tokens when off. The label, an optional description, and an error message sit beside it. A group shares one list of values, a name, a size, and an invalid or disabled state, in a column or a row.
+- **Radio group.** The checkbox's box made round with a dot, in three sizes; the items line up in a column or a row, with a label, descriptions, and an error message. Arrow keys move and check.
+- **Switch.** A pill with a sliding thumb in three sizes, primary when on; a checked switch that is disabled stays recognisably on at 40% strength. The pill can come after the label.
+- **Slider.** A bar with a primary fill and one round thumb per value, so two values make a range, in three sizes; a value label (an inverted panel) rises above a thumb on hover, press, or keyboard focus. The label and the current value share a row above the bar.
+- **Toggle button.** A Button that stays on or off: every Button variant, colour, and size, with a stronger fill when pressed.
 - **Theme toggle.** A ghost icon button that cycles system, dark, and light mode.
 
 Components built on Kobalte take their keyboard, focus, and ARIA behaviour from it; their look follows the Reshaped component of the same role.

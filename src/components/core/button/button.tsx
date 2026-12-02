@@ -1,10 +1,11 @@
 import { Button as KButton } from '@kobalte/core/button'
 import { Link as KLink } from '@kobalte/core/link'
-import type { JSX } from '@solidjs/web'
 import { children, createMemo, omit, Show } from 'solid-js'
 import type { ComponentProps } from 'solid-js'
+import { Icon } from '#/components/extra/icon'
+import type { IconGlyph } from '#/components/extra/icon'
 import type { ColorRole, ControlSize } from '#/styles/types.ts'
-import { button, content, icon as iconClass, loader } from './button.css.ts'
+import { button, content, iconSize, loader } from './button.css.ts'
 
 export type ButtonColor = ColorRole | 'media' | 'inherit'
 export type ButtonVariant = 'solid' | 'outline' | 'ghost'
@@ -19,10 +20,10 @@ export type ButtonProps = Omit<ComponentProps<typeof KButton>, 'color'> & {
   color?: ButtonColor
   /** Render variant. @default 'solid' */
   variant?: ButtonVariant
-  /** Icon at the start. Without children it renders a square icon-only button that needs an `aria-label`. */
-  icon?: JSX.Element
-  /** Icon at the end. */
-  endIcon?: JSX.Element
+  /** Glyph at the start. Without children it renders a square icon-only button that needs an `aria-label`. */
+  icon?: IconGlyph
+  /** Glyph at the end. */
+  endIcon?: IconGlyph
   /** @default 'medium' */
   size?: ButtonSize
   /** Fully rounded corners. */
@@ -87,17 +88,9 @@ export function Button(props: ButtonProps) {
         <span class={loader} role='status' aria-label={props.loadingAriaLabel} />
       </Show>
       <span class={content}>
-        <Show when={props.icon}>
-          <span class={iconClass} aria-hidden='true'>
-            {props.icon}
-          </span>
-        </Show>
+        <Show when={props.icon}>{(glyph) => <Icon svg={glyph()} size={iconSize} />}</Show>
         {resolved()}
-        <Show when={props.endIcon}>
-          <span class={iconClass} aria-hidden='true'>
-            {props.endIcon}
-          </span>
-        </Show>
+        <Show when={props.endIcon}>{(glyph) => <Icon svg={glyph()} size={iconSize} />}</Show>
       </span>
     </>
   )

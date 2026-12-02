@@ -191,7 +191,8 @@ const fieldDescription = styleVariants(
       display: 'block',
       marginBlockStart: fieldGap,
       color: colors.foreground.neutralFaded,
-      selectors: { '&[data-disabled]': { color: colors.foreground.disabled } }
+      /** Help text carries meaning when the control is off, so it stays readable. */
+      selectors: { '&[data-disabled]': { color: colors.foreground.neutralFaded } }
     }
   ]
 )

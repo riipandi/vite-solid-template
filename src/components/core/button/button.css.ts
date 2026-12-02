@@ -1,5 +1,5 @@
 import { componentStateStyles } from '@kobalte/vanilla-extract'
-import { createVar, globalStyle, keyframes, style } from '@vanilla-extract/css'
+import { createVar, keyframes, style } from '@vanilla-extract/css'
 import { type RecipeVariants, recipe } from '@vanilla-extract/recipes'
 import { colors, shadow } from '#/styles/colors.css.ts'
 import { duration, easing, label, radius, unit, zIndex } from '#/styles/tokens.css.ts'
@@ -12,8 +12,8 @@ import { focusRing, glyphSize } from '#/styles/utils.css.ts'
  * rounded, fullWidth, highlighted, iconOnly) adjust them.
  *
  * State follows Kobalte's data attributes, not props: `[data-disabled]` (set
- * by Kobalte, styled with `componentStateStyles`) and `[data-loading]` (set by
- * Button). A loading button is disabled for Kobalte but keeps its colours.
+ * by Kobalte, styled with `componentStateStyles`), `[data-pressed]` (a Kobalte
+ * ToggleButton) and `[data-loading]` (set by Button). A loading button is disabled for Kobalte but keeps its colours.
  */
 
 const { background, border, foreground, onBackground } = colors
@@ -27,7 +27,8 @@ const paddingInline = createVar()
 const lineHeight = createVar()
 const gap = createVar()
 const cornerRadius = createVar()
-const iconSize = createVar()
+/** The glyph height of the current size; the Button's `Icon` reads it. */
+export const iconSize = createVar()
 const minSize = `calc(${lineHeight} + ${paddingBlock} * 2)`
 
 const hover = '&:hover:not([data-disabled])'
@@ -100,6 +101,17 @@ function colorVars(variant: Variant, color: Color): Record<string, string> {
     [highlightColor]: highlightedFaded(color),
     [textColor]: foreground[color]
   }
+}
+
+/**
+ * The fill of a pressed (toggled on) button: one step stronger than its resting
+ * look, so a Kobalte ToggleButton reads as on without a colour change of its own.
+ */
+function pressedFill(variant: Variant, color: Color) {
+  if (color === 'media' || color === 'inherit')
+    return colorVars(variant, color)[highlightColor] ?? 'transparent'
+  if (variant === 'solid') return highlighted(color)
+  return color === 'neutral' ? background.neutral : background[`${color}Faded`]
 }
 
 const sizes = {
@@ -245,7 +257,15 @@ export const button = recipe({
         style: {
           vars: colorVars(variant, color),
           /** Loading is disabled for Kobalte but keeps the enabled colours. */
-          selectors: { [loading]: { vars: colorVars(variant, color) } }
+          selectors: {
+            [loading]: { vars: colorVars(variant, color) },
+            '&[data-pressed]:not([data-disabled])': {
+              vars: {
+                [backgroundColor]: pressedFill(variant, color),
+                [highlightColor]: pressedFill(variant, color)
+              }
+            }
+          }
         }
       }))
     ),
@@ -291,15 +311,6 @@ export const content = style({
   gap,
   selectors: { '[data-loading] > &': { visibility: 'hidden' } }
 })
-
-export const icon = style({
-  display: 'inline-flex',
-  flexShrink: 0,
-  width: iconSize,
-  height: iconSize
-})
-
-globalStyle(`${icon} > svg`, { width: '100%', height: '100%' })
 
 const spin = keyframes({ to: { transform: 'rotate(360deg)' } })
 
