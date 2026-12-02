@@ -9,19 +9,62 @@ import { Meta } from '@storybook/addon-docs/blocks'
   }}
 />
 
-# Components
+# Solid UI Components
 
-Solid 2.0 components on [Kobalte](https://kobalte.dev) primitives, styled with Vanilla Extract from one set of design tokens. Kobalte supplies keyboard, focus, and ARIA behaviour; the look follows [Reshaped](https://reshaped.so).
+Solid 2.0 components on [Kobalte](https://kobalte.dev) primitives, styled with [Vanilla Extract](https://vanilla-extract.style). Every colour, size, shadow, and motion value is a design token, so one change reaches every component and both themes. Kobalte supplies keyboard, focus, and ARIA behaviour, and the look follows [Reshaped](https://reshaped.so).
 
-This Storybook is the place to see every built component in light and dark mode. Every story also runs as a test in Chromium: it renders, plays its interactions, and passes the accessibility checks.
+The components live in the repository as source, under `src/components/`. Import them with the `#/` alias: `#/components/core/button`, `#/components/extra/text`, `#/components/theme`.
 
-## Where to start
+## Dependencies
 
-- [Components](?path=/docs/components--docs) lists what is built and how a story is written.
-- [Styling](?path=/docs/styling--docs) explains tokens and Vanilla Extract.
+Every component needs the first line. Vanilla Extract compiles at build time, so its Vite plugin and Kobalte's state helper are development dependencies.
+
+```sh
+# Every component
+pnpm add solid-js @solidjs/web @kobalte/core @vanilla-extract/css @vanilla-extract/recipes @vanilla-extract/sprinkles
+
+# Build time
+pnpm add -D @solidjs/vite-plugin @vanilla-extract/vite-plugin @kobalte/vanilla-extract
+
+# Icons (Keyline, compiled to Solid components)
+pnpm add -D unplugin-icons @iconify-json/keyline-icons
+
+# Fonts
+pnpm add allo-font @fontsource-variable/jetbrains-mono
+```
+
+## Set up
+
+Import the global styles once and put `ThemeProvider` at the root. `ThemeScript` goes in the document `<head>`, so the page picks the right theme before first paint. Render `ThemeToggle` wherever the visitor should change theme. [Theming](?path=/docs/theming--docs) covers how the three modes work.
+
+```tsx
+import type { ParentProps } from 'solid-js'
+import { ThemeProvider, ThemeToggle } from '#/components/theme'
+import './styles/global.css.ts'
+
+export default function App(props: ParentProps) {
+  return (
+    <ThemeProvider>
+      <ThemeToggle />
+      {props.children}
+    </ThemeProvider>
+  )
+}
+```
+
+`UIProvider` (`#/components/core/provider`) sets the locale for components that format dates and numbers. It is optional.
+
+## Where to go next
+
+- [Components](?path=/docs/components--docs) is the catalogue: the conventions, how to choose between look-alikes, and every built component with a link to its page. Check it before you write a component of your own.
+- [Styling](?path=/docs/styling--docs) covers the `class` prop, tokens, state attributes, and the layout and text components.
 - [Design System](?path=/docs/design-system--docs) lists every token and the rules for using them.
-- [Theming](?path=/docs/theming--docs) explains light, dark, and system mode, and the toolbar here.
+- [Theming](?path=/docs/theming--docs) covers light, dark, and system mode, in the app and in this Storybook.
 
-## Use the toolbar
+## Design tokens
 
-The **Theme** menu switches the canvas between system, light, and dark. It only changes this Storybook: it never writes the cookie the app uses to remember the visitor's choice. **Interactions** turns each story's `play` function on or off when it loads.
+A colour is a role plus a part: the roles are `neutral`, `primary`, `critical`, `warning`, and `positive`, and each has the same variants (`faded`, `highlighted`, and a text colour for a solid fill). Pick a token for the job it does. Secondary text is `foreground.neutralFaded`, whatever grey that is in the current mode. Surfaces above the page use the elevation tokens, because a shadow alone is faint in dark mode. The Design System page lists every token with its value.
+
+## Toolbar
+
+The **Theme** menu switches the canvas between system, light, and dark. It changes only this Storybook and never writes the cookie the app uses to remember the visitor's choice. **Interactions** turns each story's `play` function on or off when it loads. Every story also runs as a test in Chromium: it renders, plays its interactions, and must pass the accessibility checks.

@@ -7,31 +7,108 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # Styling
 
-Components are styled with [Vanilla Extract](https://vanilla-extract.style): typed styles that compile to plain CSS at build time, with no runtime.
+The components are Kobalte primitives styled with [Vanilla Extract](https://vanilla-extract.style): typed styles that compile to plain CSS at build time, with no runtime. Every value comes from a design token, so a change to a token reaches every component.
 
-## Tokens, never raw values
+## Styling a component
 
-Every colour, unit, radius, stroke, text style, shadow, motion value, viewport, and z-index is a token in `src/styles/`. A component imports the token and never writes a hex value or a pixel size.
+Every component takes `class` and `style`. The component merges `class` after its own classes, and its styles are unlayered, so yours wins by source order. Write the style in a `.css.ts` file next to the code that uses it.
 
 ```ts
+// owl.css.ts
+import { style } from '@vanilla-extract/css'
 import { colors } from '#/styles/colors.css.ts'
-import { unit, radius } from '#/styles/tokens.css.ts'
+import { radius, unit } from '#/styles/tokens.css.ts'
 
-export const card = style({
-  backgroundColor: colors.background.elevationBase,
-  padding: unit.x4,
-  borderRadius: radius.medium
+export const owl = style({
+  backgroundColor: colors.background.positiveFaded,
+  borderRadius: radius.large,
+  paddingInline: unit.x6
 })
 ```
 
-Colours are named by role, `neutral`, `primary`, `critical`, `warning`, and `positive`, and each role has the same variants. Pick a token for the job it does: secondary text is `foreground.neutralFaded`, whatever grey that is in the current mode. The full list, with values and the rules for using them, is on the [Design System](?path=/docs/design-system--docs) page.
+```tsx
+import { Button } from '#/components/core/button'
+import { owl } from './owl.css.ts'
 
-## Files
+export function SendOwl() {
+  return <Button class={owl}>Send an owl</Button>
+}
+```
 
-- A `.css.ts` file holds every `style()`, `recipe()`, and `globalStyle()` call and exports only serialisable values.
-- Cascade layers wrap global CSS only. Component styles are unlayered, so a `class` passed to a component overrides its defaults.
-- State comes from Kobalte's data attributes (`[data-disabled]`), not from a prop passed to a recipe. A visual choice (`variant`, `size`, `color`) is a recipe variant.
+A `.css.ts` file holds every `style()`, `recipe()`, and `globalStyle()` call and exports only serialisable values. A helper function goes in a plain `.ts` file.
 
-## Layout and type
+## Tokens
 
-`View` is the layout box and `Text` applies a text style; both take token names as props, each settable per viewport. Raw `h1` to `h6` elements get no global style: use `Text`.
+Take colours, spacing, radius, strokes, text styles, shadows, and motion from the tokens, not from literal values, so a theme change reaches your styles too. Import each group from the file that owns it.
+
+| Tokens                                                              | Import from              |
+| ------------------------------------------------------------------- | ------------------------ |
+| `colors`, `shadow`                                                  | `#/styles/colors.css.ts` |
+| `unit`, `radius`, `stroke`, `fontFamily`, `duration`, `easing`      | `#/styles/tokens.css.ts` |
+| `title`, `label`, `paragraph` (text styles), `media`, `zIndex`      | `#/styles/tokens.css.ts` |
+| `control`, `field`, `surface`, `menuItem`, `focusRing`, `sprinkles` | `#/styles/utils.css.ts`  |
+
+A token is also a CSS variable named after its path: `colors.background.primaryFaded` is `--color-background-primary-faded`, and `unit.x4` is `--unit-x4`. Colours are named by role, and secondary text is `foreground.neutralFaded` whatever grey that is in the current mode. The [Design System](?path=/docs/design-system--docs) page lists every token with its value.
+
+## Styling a state
+
+Kobalte marks the state of each part with a `data-*` attribute. Style it with `componentStateStyles` from `@kobalte/vanilla-extract`, and put a visual choice such as `variant`, `size`, or `color` in a recipe variant instead.
+
+```ts
+import { componentStateStyles } from '@kobalte/vanilla-extract'
+import { style } from '@vanilla-extract/css'
+import { colors } from '#/styles/colors.css.ts'
+
+export const lumos = style([
+  { backgroundColor: colors.background.neutral },
+  componentStateStyles({
+    pressed: { backgroundColor: colors.background.primary },
+    disabled: { backgroundColor: colors.background.disabled }
+  })
+])
+```
+
+Keyboard focus is `:focus-visible`. Kobalte sets no `data-focus-visible`, so use the `focusRing` helper from `#/styles/utils.css.ts` rather than a state attribute.
+
+### Common attributes
+
+Kobalte lists the attributes of every part on its component page. These are the ones you will meet most.
+
+| Attribute          | Meaning                                                        |
+| ------------------ | -------------------------------------------------------------- |
+| `data-disabled`    | The part is disabled.                                          |
+| `data-invalid`     | A field control failed validation.                             |
+| `data-required`    | A field control must be filled.                                |
+| `data-checked`     | A checkbox, radio, or switch is on.                            |
+| `data-expanded`    | An item, panel, or popup is open.                              |
+| `data-highlighted` | A menu or list row is under the pointer or has keyboard focus. |
+| `data-selected`    | The chosen option of a select or combobox.                     |
+
+## Layout and text
+
+`View` is the layout box and `Text` applies a text style. Both take token names as props, each settable per viewport, and both are polymorphic: `as` picks the element.
+
+```tsx
+import { Text } from '#/components/extra/text'
+import { View } from '#/components/extra/view'
+
+export function Houses() {
+  return (
+    <View direction='column' gap={2} paddingBlock={4}>
+      <Text variant='title.h3'>Hogwarts houses</Text>
+      <Text variant={{ small: 'paragraph.small', large: 'paragraph.medium' }} color='neutralFaded'>
+        Gryffindor, Hufflepuff, Ravenclaw, and Slytherin.
+      </Text>
+    </View>
+  )
+}
+```
+
+Raw `h1` to `h6` elements get no global style, so use `Text`. Units are multiples of 4px: `gap={4}` is 16px. Sprinkles are for layout elements such as `View` and `Text`. Do not put them on the root of another component.
+
+## Caveats
+
+- Tokens only. A literal colour or pixel value does not follow the theme.
+- State comes from data attributes. A visual choice is a recipe variant, and a state is never a prop passed to a recipe.
+- Portaled parts. A popover, tooltip, dialog, drawer, toast, menu, or select list renders under `body`, outside the element you put it in. A style that depends on its ancestors does not reach it.
+- Selectors. A selector in `style()` must target `&`. A child selector goes in `globalStyle` with the parent class interpolated.

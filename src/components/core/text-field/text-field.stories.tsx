@@ -12,7 +12,7 @@ const sizes: TextFieldSize[] = ['small', 'medium', 'large', 'xlarge']
 const variants: TextFieldVariant[] = ['outline', 'faded', 'headless']
 
 const meta = preview.meta({
-  title: 'Core/TextField',
+  title: 'Core Components/TextField',
   component: TextField,
   tags: ['autodocs'],
   argTypes: {

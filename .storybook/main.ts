@@ -12,19 +12,25 @@ export default defineMain({
     options: { builder: { viteConfigPath: '.storybook/vite.config.ts' } }
   },
   stories: ['./stories/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
-  /** Top-level groups in the order the sidebar shows them; inside a group stories keep file order. */
+  /**
+   * The catalogue pages come first, in the order below. Every other group and
+   * its components sort alphabetically; the stories inside a component keep
+   * their file order, so `Playground` stays first.
+   */
   storySorts: [
-    [
-      'Introduction',
-      'Components',
-      'Styling',
-      'Design System',
-      'Theming',
-      'Core',
-      'Extra',
-      'Styles',
-      'Theme'
-    ]
+    {
+      method: 'alphabetical',
+      order: [
+        'Introduction',
+        'Components',
+        'Styling',
+        'Design System',
+        'Theming',
+        'Core Components',
+        'Extra Components',
+        'Foundations'
+      ]
+    }
   ],
   addons: [
     '@storybook/addon-a11y',

@@ -11,7 +11,7 @@ const sizes: NumberFieldSize[] = ['small', 'medium', 'large', 'xlarge']
 const variants: NumberFieldVariant[] = ['outline', 'faded', 'headless']
 
 const meta = preview.meta({
-  title: 'Core/NumberField',
+  title: 'Core Components/NumberField',
   component: NumberField,
   tags: ['autodocs', 'unstable'],
   argTypes: {

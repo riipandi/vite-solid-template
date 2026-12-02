@@ -8,7 +8,7 @@ import type { SliderProps, SliderSize } from './slider'
 const sizes: SliderSize[] = ['small', 'medium', 'large']
 
 const meta = preview.meta({
-  title: 'Core/Slider',
+  title: 'Core Components/Slider',
   component: Slider,
   tags: ['autodocs', 'unstable'],
   /** Kobalte's slider reports STRICT_READ_UNTRACKED, EFFECT_WRITES_OWN_SOURCE, and EFFECT_RELAY_TEAR while it mounts, whatever the props. */

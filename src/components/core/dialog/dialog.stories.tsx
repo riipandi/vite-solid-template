@@ -45,7 +45,7 @@ function Archive(
 }
 
 const meta = preview.meta({
-  title: 'Core/Dialog',
+  title: 'Core Components/Dialog',
   component: Archive,
   tags: ['autodocs'],
   /** An open dialog is modal, so the docs page shows each story in its own frame. */

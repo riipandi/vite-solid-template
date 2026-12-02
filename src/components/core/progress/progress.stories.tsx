@@ -8,7 +8,7 @@ import type { ProgressColor } from './progress'
 const colors: ProgressColor[] = ['primary', 'neutral', 'critical', 'warning', 'positive']
 
 const meta = preview.meta({
-  title: 'Core/Progress',
+  title: 'Core Components/Progress',
   component: Progress,
   tags: ['autodocs'],
   args: { value: 60, 'aria-label': 'Decoding the cryptex' },

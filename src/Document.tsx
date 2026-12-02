@@ -1,6 +1,6 @@
-import fontSans from '@fontsource-variable/geom/files/geom-latin-wght-normal.woff2?url'
 import fontMono from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url'
 import { HydrationScript } from '@solidjs/web'
+import fontSans from 'allo-font/fonts/webfonts/AlloVariable.woff2?url'
 import type { ParentProps } from 'solid-js'
 import { ThemeScript } from '#/components/theme/theme-script'
 import { colorValues } from '#/styles/colors.css.ts'

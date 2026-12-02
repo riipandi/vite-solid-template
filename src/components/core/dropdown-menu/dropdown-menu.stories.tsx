@@ -72,7 +72,7 @@ function Louvre(
 }
 
 const meta = preview.meta({
-  title: 'Core/DropdownMenu',
+  title: 'Core Components/DropdownMenu',
   component: Louvre,
   tags: ['autodocs', 'unstable'],
   /** An open menu is modal, so the docs page shows each story in its own frame. */

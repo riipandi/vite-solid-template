@@ -15,7 +15,7 @@ const houses = [
 ] as const
 
 const meta = preview.meta({
-  title: 'Core/Tabs',
+  title: 'Core Components/Tabs',
   component: Tabs,
   tags: ['autodocs'],
   /** Kobalte's tab selection reports EFFECT_RELAY_TEAR when the selected tab changes. */

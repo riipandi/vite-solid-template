@@ -8,7 +8,7 @@ import type { CheckboxProps, CheckboxSize } from './checkbox'
 const sizes: CheckboxSize[] = ['small', 'medium', 'large']
 
 const meta = preview.meta({
-  title: 'Core/Checkbox',
+  title: 'Core Components/Checkbox',
   component: Checkbox,
   tags: ['autodocs'],
   argTypes: {

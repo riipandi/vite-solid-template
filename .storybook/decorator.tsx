@@ -1,8 +1,11 @@
-import { createEffect, createMemo, createSignal, onSettled } from 'solid-js'
+import { createEffect, createMemo, createSignal, onSettled, Show } from 'solid-js'
 import type { ParentProps } from 'solid-js'
 import { createJSXDecorator } from 'storybook-solidjs-vite'
+import { CanvasControls } from './canvas-controls'
 import { isStorybookTheme, STORYBOOK_THEME_GLOBAL } from './theme-global'
 import type { StorybookTheme } from './theme-global'
+
+const isTestRun = () => Reflect.get(globalThis, '__vitest_browser__') === true
 
 const darkQuery = '(prefers-color-scheme: dark)'
 
@@ -44,6 +47,10 @@ export const withTheme = createJSXDecorator((Story, context) => {
   return (
     <ThemeSync mode={mode()}>
       <Story />
+      {/* A docs page renders many stories inline, and the test run measures the page: neither gets the fixed overlay. */}
+      <Show when={context.viewMode !== 'docs' && !isTestRun()}>
+        <CanvasControls />
+      </Show>
     </ThemeSync>
   )
 })

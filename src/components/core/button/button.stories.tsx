@@ -12,7 +12,7 @@ const colors: ButtonColor[] = ['neutral', 'primary', 'critical', 'positive', 'wa
 const sizes: ButtonSize[] = ['small', 'medium', 'large', 'xlarge']
 
 const meta = preview.meta({
-  title: 'Core/Button',
+  title: 'Core Components/Button',
   component: Button,
   tags: ['autodocs'],
   args: { children: 'Decode the cryptex' },

@@ -32,7 +32,7 @@ function Panes(props: Pick<ResizableProps, 'direction' | 'variant'>) {
 }
 
 const meta = preview.meta({
-  title: 'Core/Resizable',
+  title: 'Core Components/Resizable',
   component: Resizable,
   tags: ['autodocs'],
   parameters: kobalteDiagnostic,

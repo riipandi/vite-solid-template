@@ -19,7 +19,7 @@ const positions: ToastPosition[] = [
 const colors: ToastColor[] = ['neutral', 'primary', 'critical', 'warning', 'positive']
 
 const meta = preview.meta({
-  title: 'Core/Toast',
+  title: 'Core Components/Toast',
   component: Toast,
   tags: ['autodocs', 'unstable'],
   /** Toasts are fixed to the window, so the docs page shows each story in its own frame. */

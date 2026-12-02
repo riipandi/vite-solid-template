@@ -34,7 +34,7 @@ The cross-area rules behind `AGENTS.md`. Solid code contracts: `solid.md`. Styli
 
 ### Approved (owner, as of 2026-12-02T06:45:00+07:00)
 
-Runtime: `solid-js`, `@solidjs/web`, `@solidjs/router`, `@solidjs/meta`, `@kobalte/core`, `@vanilla-extract/css`, `@vanilla-extract/recipes`, `@vanilla-extract/sprinkles`, `@fontsource-variable/geom`, `@fontsource-variable/jetbrains-mono`.
+Runtime: `solid-js`, `@solidjs/web`, `@solidjs/router`, `@solidjs/meta`, `@kobalte/core`, `@vanilla-extract/css`, `@vanilla-extract/recipes`, `@vanilla-extract/sprinkles`, `allo-font`, `@fontsource-variable/jetbrains-mono`.
 
 Development: `vite`, `@solidjs/vite-plugin`, `@vanilla-extract/vite-plugin`, `@kobalte/vanilla-extract`, `filesystem-routing`, `typescript`, `vitest`, `@vitest/browser-playwright`, `playwright`, `@solidjs/testing-library`, `@testing-library/jest-dom`, `@solidjs/diagnostics`, `@solidjs/start-devtools`, `eslint-plugin-solid`, `oxfmt`, `oxlint`, `knip`, `npm-check-updates`, `@types/node`, `storybook`, `storybook-solidjs-vite` (pinned exact: a prerelease build), `@storybook/addon-docs`, `@storybook/addon-a11y`, `@storybook/addon-vitest`, `@storybook/addon-mcp`, `remark-gfm`, `unplugin-icons` and `@iconify-json/keyline-icons` (2026-12-02, for the `Icon` glyphs: Keyline Icons through `unplugin-icons`, `architecture.md`).
 

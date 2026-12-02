@@ -42,7 +42,7 @@ Consequences:
 
 Context: the components need a consistent token set and component API to aim at.
 
-Decision: Reshaped's structure (colour roles with faded and highlighted variants, 4px units, radius, shadows, motion, viewports, z-index) and its component props, with Reshaped's colour values (amended 2026-12-02, below), the Geom font, and the title, label, and paragraph text style names. Reshaped is credited on the Design System page (`.storybook/stories/design-system.mdx`).
+Decision: Reshaped's structure (colour roles with faded and highlighted variants, 4px units, radius, shadows, motion, viewports, z-index) and its component props, with Reshaped's colour values (amended 2026-12-02, below), the Allo font (Geom stays as a comment in `src/styles/global/fonts.css.ts`), and the title, label, and paragraph text style names. Reshaped is credited on the Design System page (`.storybook/stories/design-system.mdx`).
 
 Consequences:
 

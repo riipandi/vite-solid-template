@@ -9,7 +9,7 @@ const sizes: RadioGroupSize[] = ['small', 'medium', 'large']
 const houses = ['Gryffindor', 'Hufflepuff', 'Ravenclaw', 'Slytherin']
 
 const meta = preview.meta({
-  title: 'Core/RadioGroup',
+  title: 'Core Components/RadioGroup',
   component: RadioGroup,
   tags: ['autodocs'],
   argTypes: {

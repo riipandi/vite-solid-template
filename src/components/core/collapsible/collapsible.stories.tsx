@@ -7,7 +7,7 @@ import { Collapsible } from './collapsible'
 import type { CollapsibleProps } from './collapsible'
 
 const meta = preview.meta({
-  title: 'Core/Collapsible',
+  title: 'Core Components/Collapsible',
   component: Collapsible,
   tags: ['autodocs'],
   argTypes: { onOpenChange: { control: false } }

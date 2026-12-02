@@ -6,7 +6,7 @@ import preview from '../../../../.storybook/preview.tsx'
 import { Card } from './card'
 
 const meta = preview.meta({
-  title: 'Core/Card',
+  title: 'Core Components/Card',
   component: Card,
   tags: ['autodocs'],
   argTypes: {

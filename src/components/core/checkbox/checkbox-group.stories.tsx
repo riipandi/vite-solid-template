@@ -8,7 +8,7 @@ import type { CheckboxGroupProps } from './checkbox'
 const houses = ['Gryffindor', 'Hufflepuff', 'Ravenclaw', 'Slytherin']
 
 const meta = preview.meta({
-  title: 'Core/CheckboxGroup',
+  title: 'Core Components/CheckboxGroup',
   component: CheckboxGroup,
   tags: ['autodocs'],
   argTypes: {

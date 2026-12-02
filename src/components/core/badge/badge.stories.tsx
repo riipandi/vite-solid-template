@@ -11,7 +11,7 @@ const variants: BadgeVariant[] = ['solid', 'faded']
 const sizes: BadgeSize[] = ['small', 'medium', 'large']
 
 const meta = preview.meta({
-  title: 'Core/Badge',
+  title: 'Core Components/Badge',
   component: Badge,
   tags: ['autodocs'],
   args: { children: 'Gryffindor' },

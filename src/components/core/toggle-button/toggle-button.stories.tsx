@@ -11,7 +11,7 @@ const colors: ButtonColor[] = ['neutral', 'primary', 'critical', 'positive', 'wa
 const sizes: ButtonSize[] = ['small', 'medium', 'large', 'xlarge']
 
 const meta = preview.meta({
-  title: 'Core/ToggleButton',
+  title: 'Core Components/ToggleButton',
   component: ToggleButton,
   tags: ['autodocs'],
   args: { children: "Marauder's Map" },

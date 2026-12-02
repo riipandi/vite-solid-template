@@ -16,7 +16,7 @@ const books = [
 ] as const
 
 const meta = preview.meta({
-  title: 'Core/Accordion',
+  title: 'Core Components/Accordion',
   component: Accordion,
   tags: ['autodocs'],
   argTypes: {

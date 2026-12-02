@@ -13,7 +13,7 @@ const sizes: ControlSize[] = ['small', 'medium', 'large', 'xlarge']
  * are where the looks are checked in light and dark mode before any component
  * wears them.
  */
-const meta = preview.meta({ title: 'Styles/Recipes' })
+const meta = preview.meta({ title: 'Foundations/Recipes' })
 
 /** A text control per size and variant, with the invalid and disabled states Kobalte sets. */
 export const Control = meta.story({

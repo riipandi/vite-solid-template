@@ -11,7 +11,7 @@ const radii: ImageBorderRadius[] = ['small', 'medium', 'large', 'circular']
 const louvre = picture('royalblue', 'coral')
 
 const meta = preview.meta({
-  title: 'Core/Image',
+  title: 'Core Components/Image',
   component: Image,
   tags: ['autodocs'],
   args: { src: louvre, alt: 'The Louvre pyramid at dusk', width: 40 },
