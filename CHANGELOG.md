@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-02
+
+Switches the sans font to Allo, rewrites the Storybook docs pages, and adds a viewport size and direction indicator to each story canvas.
+
 ### Added
 
 - A viewport size and left-to-right or right-to-left indicator in the corner of each Storybook story canvas. The size names the breakpoint the layout uses (S, M, L, XL), and the button switches the document direction.
@@ -62,6 +66,7 @@ The first release: Solid 2.0 with Kobalte and Vanilla Extract, a design system a
 - The demo pages are rebuilt on View, Text, and Button, with their styles in one file that is easy to delete.
 - The colour tokens take Reshaped's default (Slate) values in both modes, converted to hex; a few neutral tokens are translucent. The brand colour is Slate's blue.
 
-[Unreleased]: https://github.com/riipandi/vite-solid-template/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/riipandi/vite-solid-template/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/riipandi/vite-solid-template/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/riipandi/vite-solid-template/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/riipandi/vite-solid-template/releases/tag/v0.1.0
