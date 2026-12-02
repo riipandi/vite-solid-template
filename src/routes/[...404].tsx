@@ -1,28 +1,39 @@
-import { A } from '@solidjs/router'
+import { Title } from '@solidjs/meta'
+import type { RouteDefinition } from '@solidjs/router'
+import { httpStatus } from '@solidjs/web'
+import { Button } from '#/components/core/button'
+import { Text } from '#/components/extra/text/index.ts'
+import { View } from '#/components/extra/view/index.ts'
+import { paths } from '#/router'
+import * as demo from '#/styles/demo.css.ts'
+
+/**
+ * The catch-all route. httpStatus() is a no-op in the browser and takes
+ * effect when SSR is enabled; it runs in preload so the status code is set
+ * before the response head flushes.
+ */
+export const route = {
+  preload: () => httpStatus(404)
+} satisfies RouteDefinition
 
 export default function NotFound() {
   return (
-    <main class="flex min-h-[calc(100vh-56px)] flex-col items-center justify-center bg-gradient-to-br from-sky-50 via-white to-sky-100 px-4">
-      <div class="text-center">
-        <h1 class="mb-6 bg-gradient-to-r from-sky-600 via-sky-400 to-sky-700 bg-clip-text font-extrabold text-7xl text-transparent uppercase drop-shadow-lg">
+    <View as='main' class={demo.container} gap={6} paddingBlock={10} align='start'>
+      <Title>Not Found - Solid App</Title>
+      <View gap={2}>
+        <Text as='p' variant='label.small' color='neutralFaded' numeric>
           404
-        </h1>
-        <p class="mb-8 font-light text-gray-600 text-lg">Page not found.</p>
-        <nav class="mt-8 flex justify-center gap-4">
-          <A
-            href="/"
-            class="inline-block rounded-lg bg-sky-600 px-6 py-3 font-semibold text-white shadow transition hover:bg-sky-700"
-          >
-            Home
-          </A>
-          <A
-            href="/about"
-            class="inline-block rounded-lg border border-sky-600 px-6 py-3 font-semibold text-sky-600 transition hover:bg-sky-50"
-          >
-            About
-          </A>
-        </nav>
-      </div>
-    </main>
+        </Text>
+        <Text variant='title.h3' as='h1'>
+          Page not found
+        </Text>
+        <Text as='p' variant='paragraph.medium' color='neutralFaded'>
+          The page you are looking for does not exist.
+        </Text>
+      </View>
+      <Button href={paths()} variant='outline'>
+        Back to home
+      </Button>
+    </View>
   )
 }

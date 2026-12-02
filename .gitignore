@@ -5,6 +5,7 @@ dist
 .netlify
 .vinxi
 app.config.timestamp_*.js
+*tsbuildinfo
 
 # Environment
 .env
@@ -25,19 +26,7 @@ gitignore
 
 # System Files
 .DS_Store
-.DS_Store?
 Thumbs.db
 
-# Storybook
-storybook-static/
-*storybook.log
-
-# envars
-.env.*
-!.env.example
-compose.env*
-!compose.env.example
-
-# Miscellaneous
-cloudflare-env.d.ts
-worker-configuration.d.ts
+# Vitest browser-mode artifacts (failure screenshots)
+.vitest/

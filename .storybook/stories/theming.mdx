@@ -1,0 +1,26 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta
+  title='Theming'
+  parameters={{ viewMode: 'docs', previewTabs: { canvas: { hidden: true } } }}
+/>
+
+# Theming
+
+The interface has a light and a dark mode. Colour and shadow tokens hold one value per mode; every other token has a single value.
+
+## How the app switches mode
+
+- Light is the default, set on `:root`. `[data-theme="dark"]` overrides it, and without a `data-theme` attribute the operating system's preference decides.
+- `ThemeScript` sets `data-theme` and `data-theme-mode` on `<html>` before the first paint, from a cookie, so the page never flashes the wrong mode.
+- `ThemeProvider` keeps the mode (`system`, `light`, or `dark`) in a signal and writes the `theme-preference` cookie when the visitor changes it. `ThemeToggle` cycles the three modes.
+
+## How this Storybook switches mode
+
+The **Theme** toolbar menu sets `data-theme` and `data-theme-mode` on the canvas `<html>` directly and never writes the cookie, so browsing here cannot change the app's saved preference. `system` follows the operating system and updates when it changes. The sidebar and docs pages follow the same menu.
+
+The `ThemeToggle` story is wrapped in a stand-in provider for the same reason: its label cycles, and the canvas colours stay with the toolbar.
+
+## Checking both modes
+
+Open a story and flip the menu. The **Matrix** story on Button lists every variant and colour together, which makes a contrast or token mistake visible at a glance. The test run checks contrast with axe in the mode the toolbar names.

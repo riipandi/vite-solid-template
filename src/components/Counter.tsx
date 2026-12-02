@@ -1,14 +1,13 @@
 import { createSignal } from 'solid-js'
+import { Button } from '#/components/core/button'
 
-export default function Counter() {
+export default function Counter(props: { class?: string }) {
   const [count, setCount] = createSignal(0)
+  const handleClick = () => setCount(count() + 1)
+
   return (
-    <button
-      type="button"
-      class="w-[200px] rounded-full border-2 border-gray-300 bg-gray-100 px-[2rem] py-[1rem] focus:border-gray-400 active:border-gray-400"
-      onClick={() => setCount(count() + 1)}
-    >
+    <Button class={props.class} onClick={handleClick} variant='solid' color='primary'>
       Clicks: {count()}
-    </button>
+    </Button>
   )
 }

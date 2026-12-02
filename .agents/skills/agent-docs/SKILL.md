@@ -1,0 +1,112 @@
+---
+name: agent-docs
+description: >
+  The agent docs workflow: plans (.agents/docs/plans), issues (.agents/docs/issues), the roadmap
+  (.agents/docs/roadmap), handovers, audits, the index, the core documents (shape, rules, architecture, solid,
+  styling), and the human docs (the Storybook pages in .storybook/stories). Use when the user asks for a plan, an issue, a roadmap entry, a
+  handover, an index update, an archive move, or any docs change, and when the user runs /agent-docs.
+metadata:
+  short-description: 'The .agents/docs ledger and the human docs workflow'
+---
+
+# Agent docs
+
+This file carries the rules; `references/` carries the shapes. Read the matching exemplar before writing that kind of document: its shape is the lesson, its content is not. `AGENTS.md` and the core documents win over this skill.
+
+## Audiences
+
+- **Agent docs**: `AGENTS.md` and `.agents/docs/`. English, technical, `file:line` evidence, no padding. `index.md` is the map; `rules.md` ("Where a fact lives") says which file a fact belongs in.
+- **Human docs**: the Storybook catalog pages in `.storybook/stories/` (today `design-system.mdx`, with `introduction`, `components`, `styling`, and `theming`), and the README. Written for someone who uses or extends the template. No agent context, no ledger references; one idea per paragraph. Use the `clarity` skill when available, otherwise `references/docs-tone-example.md`.
+
+## Building the docs from nothing
+
+Read the tree first (layout, entry points, the real commands in `package.json`, the Vite and Vitest config, the test setup, existing docs); write only what you saw. Create `index.md`, `shape.md`, `rules.md`, `architecture.md`, `solid.md` (Solid 2.0 contracts), and `styling.md` (Vanilla Extract and the design system). The ledger directories (`plans/`, `issues/`, `roadmap/`, `handover/`, `audit/`, `archive/`) exist from setup, each with a `.gitkeep`; remove the `.gitkeep` once a directory holds its first file. A section without verified content says so in one line. Every path `AGENTS.md` names must resolve.
+
+## File naming
+
+Every ledger file is `<kind>-<nnnnn>-<topic>.md` (`plan-00001-button-states.md`).
+
+- `<kind>`: `plan`, `issue`, `roadmap`, `handover`, or `audit`, each with its own counter.
+- `<nnnnn>`: the highest number of that kind across the live directory and `archive/`, plus one; never reused.
+- `<topic>`: two to five lowercase kebab-case words naming the subject (`dialog-focus-return`).
+- A file keeps its name for life; archiving moves it unchanged. Refer to it by full name or `<kind>-<nnnnn>`.
+- Timestamps live in frontmatter (`created`, `updated`), read with `date -Iseconds`, never guessed. Any edit refreshes `updated`.
+
+## Document kinds
+
+| Kind     | Frontmatter                                                                       | Document `status`                                                | Item / phase `status`                                                                                       |
+| -------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Plan     | `status`, `created`, `updated`, `phases:` (`id`, `title`, `status`, `note`)       | `awaiting-approval` · `in-progress` · `done` · `cancelled` (why) | `pending` · `in_progress` · `committed` (hash) · `partially-done` (what moved) · `done`                     |
+| Issue    | `status` (rollup), `created`, `updated`, `summary`, `count`                       | rollup of its items                                              | `open` · `considering` (named trigger) · `resolved` (evidence) · `wontfix` (owner declined; reopen trigger) |
+| Roadmap  | `status`, `created`, `updated`, `references`                                      | `living`                                                         | `parked (unlock: …)` · `taken (plan-<nnnnn>)` · `opened (issue-<nnnnn>)` · `landed (commit)`                |
+| Handover | `status`, `created`, `plan`, `wave` (omit a key the body cannot name)             | `done` · `partial` (open threads named)                          | n/a                                                                                                         |
+| Audit    | owned by `deep-audit` (`.agents/skills/deep-audit/references/report-template.md`) | as defined there                                                 | as defined there                                                                                            |
+
+An archived file keeps its last status; its note says where live content went.
+
+## Plans
+
+A contract, written only on request (`references/plan-example.md`): Objective, Current state (verified `file:line`), Decisions (dated, rejected alternatives, cost), Execution rules, Phases (each with a checkable validation and a commit message), Test matrix, Out of scope.
+
+- No placeholder or `TBD` in `awaiting-approval`: every decision is made and dated, or asked.
+- Validation is a command, probe, or count, never "works correctly".
+- Code plans run in the safe order (`references/refactor-sequence-example.md`): contracts, implementations, callers, tests, cleanup; the riskiest phase names its undo.
+- A phase runs only on the owner's go-ahead, which also authorizes its one commit with the plan's message. After the last phase, recommend the closing commit unless the owner already asked for it.
+- Mandatory phases: docs sync (`.storybook/stories/` when a page's subject changed), agent docs sync, ledger close with handover, final validation; the test matrix is mandatory; the live check and E2E are recorded n/a when irrelevant.
+- Without an owner grant: no new dependency, and nothing destructive runs without consent in the turn.
+- A finished plan moves to `archive/`; its index row moves too.
+
+## Issues
+
+A finding that outlives the turn, filed when found (`references/issue-example.md`). Each item: `status`, `area`, `summary` with `file:line`, `plan`, `trigger`.
+
+- Verify adversarially first: check each claim against the tree and ask what would make it wrong (`references/verification-example.md`). A stale finding is worse than a missing one.
+- A file whose items are all terminal archives. Live items may move to a new issue or, when parked improvements, to the roadmap; the archived copy says where.
+
+## Roadmap
+
+Parked work with a named unlock, not work items (`references/roadmap-example.md`): status line, verified evidence, unlock, first move. A `## Status` table at the top lists every entry (ID, entry, status, where, updated); an edit to an entry's status line changes its row in the same edit. When the unlock fires, the entry becomes an issue or a plan. Parked ideas live only here, not in `architecture.md`.
+
+## Handovers
+
+Session compactions (`references/handover-example.md`), written at a plan's close or when a session ends mid-work; the `handoff` skill writes one on request.
+
+- Title: `# Handover: <summary>`, what the session closed or left open in about ten words; the time lives in `created`.
+- The live directory keeps `partial` handovers and the newest one; a `done` handover archives when a newer one lands. Retitling is the one edit allowed on an archived handover.
+
+## Sample data
+
+Examples in docs, plans, tests, and demos use names from Dan Brown novels and the Harry Potter books (Robert Langdon, Sophie Neveu, Hermione Granger, Neville Longbottom), never John Doe, foo, bar, or lorem ipsum. Emails use `example.com`.
+
+## Closing sweep
+
+When a task or phase completes, each line is synced or recorded n/a:
+
+1. The plan: document and phase statuses; archive when done.
+2. Issues: touched items flip with date and evidence; all-terminal files archive.
+3. Roadmap: taken or unlocked entries move their status.
+4. `.storybook/stories/*.mdx`: every human page whose subject the diff touched (for example `design-system.mdx` when a token, recipe, or component changed).
+5. Agent docs: the file `rules.md` ("Where a fact lives") names, and the `index.md` rows.
+6. The handover, at a plan's close.
+
+## Mechanics
+
+- No hard wrapping: one paragraph, list item, or table row per line.
+- Edit one file at a time; never parallel edits on the same file.
+- After moving files, grep for dangling references; after a ledger batch, check `count` and the index statuses against the status lines (`grep -c '^- status'`).
+- Name no other project in agent docs.
+- Stage explicit paths; never `git add -A`.
+
+## References
+
+| File                                        | Shape                                                                     |
+| ------------------------------------------- | ------------------------------------------------------------------------- |
+| `references/plan-example.md`                | A plan                                                                    |
+| `references/issue-example.md`               | An issue rollup with per-item statuses                                    |
+| `references/roadmap-example.md`             | A roadmap with parked entries                                             |
+| `references/handover-example.md`            | A handover                                                                |
+| `references/adr-example.md`                 | A decision record: context, decision, consequences, rejected alternatives |
+| `references/verification-example.md`        | The adversarial claim check                                               |
+| `references/refactor-sequence-example.md`   | The safe change order and its undo                                        |
+| `references/acceptance-criteria-example.md` | Requirements, constraints, Given-When-Then, non-goals                     |
+| `references/docs-tone-example.md`           | The human-docs tone                                                       |
