@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-02
+
+Marks the components that work around open Kobalte defects as unstable in Storybook.
+
 ### Added
 
 - An `unstable` tag on the Storybook stories of Slider, Popover, Toast, DropdownMenu, ContextMenu, Combobox, Calendar, NumberField, OtpField, and FileField, whose behaviour or API will change when the Kobalte defects they work around are fixed. The sidebar's tag filter lists it, and the components page marks each of them.
@@ -48,5 +52,6 @@ The first release: Solid 2.0 with Kobalte and Vanilla Extract, a design system a
 - The demo pages are rebuilt on View, Text, and Button, with their styles in one file that is easy to delete.
 - The colour tokens take Reshaped's default (Slate) values in both modes, converted to hex; a few neutral tokens are translucent. The brand colour is Slate's blue.
 
-[Unreleased]: https://github.com/riipandi/vite-solid-template/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/riipandi/vite-solid-template/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/riipandi/vite-solid-template/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/riipandi/vite-solid-template/releases/tag/v0.1.0
