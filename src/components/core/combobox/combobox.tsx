@@ -49,31 +49,6 @@ export type ComboboxProps<Option, OptGroup = never> = ComboboxRootProps<Option, 
   variant?: ComboboxVariant
 }
 
-type Translations = {
-  focusAnnouncement: (optionText: string, isSelected: boolean) => string
-  countAnnouncement: (optionCount: number) => string
-  selectedAnnouncement: (optionText: string) => string
-  triggerLabel: string
-  listboxLabel: string
-}
-
-/**
- * Kobalte's English strings, with the count announcement completed: its own
- * `countAnnouncement` returns text for one option only, so a list of two or more
- * (or none) announces nothing. Kobalte types that function as returning the one
- * string too, so the merged strings are cast to its type.
- */
-const translations: Translations = {
-  focusAnnouncement: (optionText, isSelected) => `${optionText}${isSelected ? ', selected' : ''}`,
-  countAnnouncement: (count) => {
-    if (count === 0) return 'no options available'
-    return count === 1 ? 'one option available' : `${count} options available`
-  },
-  selectedAnnouncement: (optionText) => `${optionText}, selected`,
-  triggerLabel: 'Show suggestions',
-  listboxLabel: 'Suggestions'
-}
-
 function ComboboxRoot<Option, OptGroup = never>(props: ComboboxProps<Option, OptGroup>) {
   const rest = omit(props, 'size', 'variant', 'class')
   const size = () => props.size ?? 'medium'
@@ -84,9 +59,6 @@ function ComboboxRoot<Option, OptGroup = never>(props: ComboboxProps<Option, Opt
         defaultFilter='contains'
         sameWidth={false}
         {...(rest as ComboboxRootProps<Option, OptGroup>)}
-        translations={
-          { ...translations, ...props.translations } as ComboboxRootProps<Option>['translations']
-        }
         class={[field.root[fieldSize(size())], props.class]}
       />
     </FieldContext>

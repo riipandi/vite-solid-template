@@ -85,7 +85,7 @@ describe('Combobox Component', () => {
       { scenario: 'combobox-closed' }
     )
 
-    expectNoDiagnostics(artifact, { allow: ['EFFECT_WRITES_OWN_SOURCE'] })
+    expectNoDiagnostics(artifact)
   })
 
   test('typing filters the options, announces how many match, and ArrowDown then Enter picks one', async () => {
@@ -125,7 +125,7 @@ describe('Combobox Component', () => {
       { scenario: 'combobox-filter-pick' }
     )
 
-    expectNoDiagnostics(artifact, { allow: ['EFFECT_WRITES_OWN_SOURCE'] })
+    expectNoDiagnostics(artifact)
   })
 
   test('a query with one match announces it, and none closes the list', async () => {

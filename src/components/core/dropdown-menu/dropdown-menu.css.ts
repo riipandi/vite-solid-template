@@ -7,8 +7,8 @@ import { duration, easing, paragraph, stroke, unit, zIndex } from '#/styles/toke
  * the `surface` recipe (overlay elevation) and each row the `menuItem` recipe;
  * this file adds the panel's size, layout, and open animation, the parts a row
  * is built from, and the group label and separator. The panel opens from the
- * trigger's side and closes at once, since Kobalte unmounts the content on close
- * (no exit animation can play). Reduced motion removes the animation.
+ * trigger's side and scales back on close. Reduced motion removes both
+ * animations.
  *
  * The layer is `zIndex.fixed`, so a menu opened from a dialog sits above the
  * dialog's overlay; a sub-menu portals later and so stacks above its parent.
@@ -17,6 +17,11 @@ import { duration, easing, paragraph, stroke, unit, zIndex } from '#/styles/toke
 const open = keyframes({
   from: { opacity: 0, transform: 'scale(0.95)' },
   to: { opacity: 1, transform: 'scale(1)' }
+})
+
+const close = keyframes({
+  from: { opacity: 1, transform: 'scale(1)' },
+  to: { opacity: 0, transform: 'scale(0.95)' }
 })
 
 /** The panel: also the scroll box, since Kobalte scrolls the content to the focused row. */
@@ -33,10 +38,16 @@ export const panel = style({
   outline: 'none',
   transformOrigin: 'var(--kb-popper-content-transform-origin)',
   selectors: {
-    '&[data-expanded]': { animation: `${open} ${duration.fast} ${easing.decelerate}` }
+    '&[data-expanded]': { animation: `${open} ${duration.fast} ${easing.decelerate}` },
+    '&[data-closed]': { animation: `${close} ${duration.fast} ${easing.accelerate}` }
   },
   '@media': {
-    '(prefers-reduced-motion: reduce)': { selectors: { '&[data-expanded]': { animation: 'none' } } }
+    '(prefers-reduced-motion: reduce)': {
+      selectors: {
+        '&[data-expanded]': { animation: 'none' },
+        '&[data-closed]': { animation: 'none' }
+      }
+    }
   }
 })
 

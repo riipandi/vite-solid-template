@@ -1,14 +1,5 @@
-import { Slider as KSlider, useSliderContext } from '@kobalte/core/slider'
-import {
-  createContext,
-  createSignal,
-  createMemo,
-  omit,
-  onSettled,
-  Repeat,
-  Show,
-  useContext
-} from 'solid-js'
+import { Slider as KSlider } from '@kobalte/core/slider'
+import { createContext, createSignal, createMemo, omit, Repeat, Show, useContext } from 'solid-js'
 import type { Accessor, ComponentProps } from 'solid-js'
 import { field } from '#/styles/utils.css.ts'
 import { fill, fullRow, labelCell, root, thumb, tooltip, track, valueLabel } from './slider.css.ts'
@@ -92,19 +83,6 @@ function SliderValueLabel(props: ComponentProps<typeof KSlider.ValueLabel>) {
 }
 
 /**
- * Kobalte decides a thumb may change its value in an effect that reads the
- * thumb's index before the collection has registered the thumb, so the index is
- * -1 and no thumb ever takes the keyboard or the pointer. Marking it here, once
- * the thumb has settled, is what makes the slider move.
- */
-function EditableThumb(props: { index: number }) {
-  const slider = useSliderContext()
-  onSettled(() => slider.state.setThumbEditable(props.index, true))
-
-  return null
-}
-
-/**
  * The track, the fill, and one thumb for each value. Each thumb carries a value
  * label while it is hovered, pressed, or focused; `renderValue` formats it, and
  * `false` hides it.
@@ -129,8 +107,7 @@ function SliderControl(props: SliderControlProps) {
       <Repeat count={thumbCount()}>
         {(index) => (
           <KSlider.Thumb class={thumb}>
-            <EditableThumb index={index} />
-            <KSlider.Input inert />
+            <KSlider.Input />
             <Show when={props.renderValue !== false}>
               <span aria-hidden='true' class={tooltip}>
                 {format(context.values()[index])}

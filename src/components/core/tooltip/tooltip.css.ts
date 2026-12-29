@@ -4,14 +4,19 @@ import { duration, easing, paragraph, unit, zIndex } from '#/styles/tokens.css.t
 /**
  * Tooltip styles. The bubble wears the inverted `surface` (the other colour
  * mode, as Reshaped's tooltip does); this file adds its size and the open
- * animation. It opens from the trigger's side and closes at once, since Kobalte
- * unmounts the content on close. Reduced motion removes the animation. The
- * layer is `zIndex.fixed` so a tooltip inside a dialog sits above its overlay.
+ * animation. It opens from the trigger's side and scales back on close. Reduced
+ * motion removes both animations. The layer is `zIndex.fixed` so a tooltip
+ * inside a dialog sits above its overlay.
  */
 
 const open = keyframes({
   from: { opacity: 0, transform: 'scale(0.92)' },
   to: { opacity: 1, transform: 'scale(1)' }
+})
+
+const close = keyframes({
+  from: { opacity: 1, transform: 'scale(1)' },
+  to: { opacity: 0, transform: 'scale(0.92)' }
 })
 
 export const content = style([
@@ -24,11 +29,15 @@ export const content = style([
     overflowWrap: 'anywhere',
     transformOrigin: 'var(--kb-tooltip-content-transform-origin)',
     selectors: {
-      '&[data-expanded]': { animation: `${open} ${duration.fast} ${easing.decelerate}` }
+      '&[data-expanded]': { animation: `${open} ${duration.fast} ${easing.decelerate}` },
+      '&[data-closed]': { animation: `${close} ${duration.fast} ${easing.accelerate}` }
     },
     '@media': {
       '(prefers-reduced-motion: reduce)': {
-        selectors: { '&[data-expanded]': { animation: 'none' } }
+        selectors: {
+          '&[data-expanded]': { animation: 'none' },
+          '&[data-closed]': { animation: 'none' }
+        }
       }
     }
   }

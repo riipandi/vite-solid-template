@@ -1,5 +1,4 @@
 import { captureArtifact, expectNoDiagnostics } from '@solidjs/diagnostics'
-import type { DiagnosticCode } from '@solidjs/diagnostics'
 import { render } from '@solidjs/testing-library'
 import { createSignal, flush } from 'solid-js'
 import { describe, expect, test, vi } from 'vitest'
@@ -31,13 +30,6 @@ function resolved(token: string) {
   probe.remove()
   return value
 }
-
-/** Kobalte's own state reports these while a value changes (`issues/issue-00003-kobalte-choice-controls.md`). */
-const kobalteCodes: DiagnosticCode[] = [
-  'STRICT_READ_UNTRACKED',
-  'EFFECT_WRITES_OWN_SOURCE',
-  'EFFECT_RELAY_TEAR'
-]
 
 describe('Slider Component', () => {
   test('is a labelled slider with its value, range, and description', () => {
@@ -92,14 +84,14 @@ describe('Slider Component', () => {
       { scenario: 'slider-keyboard' }
     )
 
-    expectNoDiagnostics(artifact, { allow: kobalteCodes })
+    expectNoDiagnostics(artifact)
   })
 
   test('the value label shows beside the label and on the focused thumb', async () => {
     const { container, getByText } = render(() => (
       <Wand defaultValue={[12]} renderValue={(value) => `${value} in`} />
     ))
-    const tooltip = container.querySelector('[aria-hidden=true]') as HTMLElement
+    const tooltip = container.querySelector('span[aria-hidden=true]') as HTMLElement
 
     expect(getByText('12 in')).toBe(tooltip)
     expect(getComputedStyle(tooltip).opacity).toBe('0')
@@ -114,7 +106,7 @@ describe('Slider Component', () => {
   test('renderValue false draws no value label on the thumb', () => {
     const { container } = render(() => <Wand defaultValue={[12]} renderValue={false} />)
 
-    expect(container.querySelector('[aria-hidden=true]')).toBeNull()
+    expect(container.querySelector('span[aria-hidden=true]')).toBeNull()
   })
 
   test('a controlled value moves the thumb without a diagnostic', async () => {
@@ -126,12 +118,23 @@ describe('Slider Component', () => {
         setValue([42])
         flush()
         expect(thumbs(container)[0]).toHaveAttribute('aria-valuenow', '42')
-        expect(container.querySelector('[aria-hidden=true]')).toHaveTextContent('42')
+        expect(container.querySelector('span[aria-hidden=true]')).toHaveTextContent('42')
       },
       { scenario: 'slider-controlled' }
     )
 
-    expectNoDiagnostics(artifact, { allow: kobalteCodes })
+    expectNoDiagnostics(artifact)
+  })
+
+  test('an invalid slider marks the thumb, not the hidden range input', () => {
+    const { container } = render(() => <Wand validationState='invalid' defaultValue={[5]} />)
+    const [thumb] = thumbs(container)
+    const input = container.querySelector('input[type=range]')
+
+    expect(thumb).toBeInvalid()
+    expect(thumb).toHaveAttribute('aria-invalid', 'true')
+    expect(input).toHaveAttribute('hidden')
+    expect(input).toHaveAttribute('aria-hidden', 'true')
   })
 
   test('disabled takes the thumb out of the tab order', async () => {

@@ -10,9 +10,7 @@ const sizes: SliderSize[] = ['small', 'medium', 'large']
 const meta = preview.meta({
   title: 'Core Components/Slider',
   component: Slider,
-  tags: ['autodocs', 'unstable'],
-  /** Kobalte's slider reports STRICT_READ_UNTRACKED, EFFECT_WRITES_OWN_SOURCE, and EFFECT_RELAY_TEAR while it mounts, whatever the props. */
-  parameters: { consoleErrors: 'off' },
+  tags: ['autodocs'],
   argTypes: {
     size: { control: 'inline-radio', options: sizes },
     validationState: { control: 'inline-radio', options: ['valid', 'invalid'] },
@@ -96,8 +94,8 @@ export const Invalid = meta.story({
       </Slider>
     </View>
   ),
-  play: async ({ canvasElement }) => {
-    await expect(canvasElement.querySelector('input[type=range]')).toBeInvalid()
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('slider')).toBeInvalid()
   }
 })
 

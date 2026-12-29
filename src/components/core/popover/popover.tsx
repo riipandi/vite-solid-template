@@ -20,11 +20,10 @@ export type { FloatingPosition } from './position.ts'
  * Kobalte: `open`, `defaultOpen`, `onOpenChange(open)`, `modal`. The panel is
  * modal by default, as Reshaped's click popover traps focus: focus moves inside,
  * stays there, and returns to the trigger on close, the page behind it is inert
- * and does not scroll, and `Escape` or an outside press closes it. Kobalte's
- * non-modal popover has no focus management (the trigger swallows the pointer
- * focus and nothing moves focus into the panel), so `modal={false}` is for a
- * panel with nothing to focus. `Popover.Content` renders its own portal, so there
- * is no `Popover.Portal` to write.
+ * and does not scroll, and `Escape` or an outside press closes it. `modal={false}`
+ * still moves focus into the panel and returns it on close, and leaves the page
+ * available. `Popover.Content` renders its own portal, so there is no
+ * `Popover.Portal` to write.
  */
 export type PopoverProps = Omit<ComponentProps<typeof KPopover>, 'placement'> & {
   /** Where the panel opens. It flips when it would leave the viewport. @default 'bottom' */

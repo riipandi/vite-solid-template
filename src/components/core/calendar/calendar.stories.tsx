@@ -11,7 +11,7 @@ const focused = new Date(1992, 8, 15)
 const meta = preview.meta({
   title: 'Core Components/Calendar',
   component: Calendar,
-  tags: ['autodocs', 'unstable'],
+  tags: ['autodocs'],
   argTypes: {
     selectionMode: { control: 'inline-radio', options: ['single', 'multiple', 'range'] },
     validationState: { control: 'inline-radio', options: ['valid', 'invalid'] },

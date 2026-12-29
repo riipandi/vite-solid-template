@@ -11,7 +11,7 @@ const modes: OtpFieldMode[] = ['numeric', 'alphabetic', 'alphanumeric']
 const meta = preview.meta({
   title: 'Core Components/OtpField',
   component: OtpField,
-  tags: ['autodocs', 'unstable'],
+  tags: ['autodocs'],
   args: { maxLength: 6 },
   argTypes: {
     size: { control: 'inline-radio', options: sizes },
@@ -119,8 +119,6 @@ export const Disabled = meta.story({
 
 /** Typing fills the cells in order and `onComplete` reports the finished code. */
 export const TypingFillsTheCells = meta.story({
-  /** Kobalte's OTP field reads `onComplete` inside an effect callback when the code is complete, which Solid reports as STRICT_READ_UNTRACKED. */
-  parameters: { consoleErrors: 'off' },
   args: { onComplete: fn() },
   render: (args) => {
     const onComplete = (code: string) => args.onComplete?.(code)

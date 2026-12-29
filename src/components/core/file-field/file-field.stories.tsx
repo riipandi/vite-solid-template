@@ -6,7 +6,7 @@ import type { FileFieldProps } from './file-field'
 const meta = preview.meta({
   title: 'Core Components/FileField',
   component: FileField,
-  tags: ['autodocs', 'unstable'],
+  tags: ['autodocs'],
   argTypes: {
     onFileChange: { control: false },
     onFileAccept: { control: false },

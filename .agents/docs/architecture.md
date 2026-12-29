@@ -1,6 +1,6 @@
 # Architecture
 
-updated: 2026-12-02T15:00:00+07:00
+updated: 2026-12-30T02:11:01+07:00
 
 The architecture and the reasoning behind it. The layout lives in `shape.md`; the binding rules derived from these decisions live in `rules.md`, `solid.md`, and `styling.md`. This file keeps the why, so a settled decision is not re-litigated.
 
@@ -91,12 +91,12 @@ Alternatives considered:
 
 Context: the parity work needs one place to see every component in light and dark mode, and a gate that renders each one in Chromium. Two forces shaped the setup: Storybook 10's stable Solid framework adds `vite-plugin-solid` beside `@solidjs/vite-plugin` (two Solid compilers), and the app's `vite.config.ts` plugins (`solid({ start: true })`, `fileRoutes`) take over the HTML entry.
 
-Decision: Storybook 11.0.0 with `storybook-solidjs-vite@11.0.0-next-20261201212654`, pinned exact: it renders Solid 2.0 through `@solidjs/web` and injects no Solid plugin. `.storybook/vite.config.ts` carries only `vanillaExtractPlugin`, `solid({ ssr: false })`, and `tsconfigPaths`, named by `framework.options.builder.viteConfigPath` and extended by the Vitest `storybook` project. Stories are CSF 4. The Vitest config has two projects, `unit` and `storybook`.
+Decision: Storybook 11.1.2 with `storybook-solidjs-vite@11.0.3`, pinned exact: it renders Solid 2.0 through `@solidjs/web` and injects no Solid plugin. `.storybook/vite.config.ts` carries only `vanillaExtractPlugin`, `solid({ ssr: false })`, and `tsconfigPaths`, named by `framework.options.builder.viteConfigPath` and extended by the Vitest `storybook` project. Stories are CSF 4. The Vitest config has two projects, `unit` and `storybook`. Storybook 11.1.2 writes `.storybook/storybook.lock`; that file is committed.
 
 Consequences:
 
 - (positive) One Solid compiler; `storybook build` emits `iframe.html`; `pnpm test --project unit` and `--project storybook` run apart.
-- (negative) A prerelease framework build, an unmet `typescript <7` peer from `@volar/typescript`, and `minimumReleaseAgeExclude` entries for the Storybook packages. `vite.config.ts` changed shape.
+- (negative) Exact pins, an unmet `typescript <7` peer from `@volar/typescript`, and `minimumReleaseAgeExclude` entries for the Storybook packages. `vite.config.ts` changed shape.
 
 Alternatives considered:
 
@@ -189,7 +189,7 @@ Decision: each component wraps its primitive and keeps Kobalte's anatomy (`Card.
 Consequences:
 
 - (positive) Kobalte's roles and ARIA wiring come for free (Alert and Badge roles, Card's labelling, the Resizable separator).
-- (negative) Kobalte's Resizable prints a reactivity diagnostic from library code (`issues/issue-00001-kobalte-resizable-strict-read.md`); a clickable Card is a link or a button, so it cannot hold other controls.
+- (negative) A clickable Card is a link or a button, so it cannot hold other controls.
 
 Alternatives considered:
 
@@ -198,14 +198,14 @@ Alternatives considered:
 
 ### Text inputs keep Kobalte's anatomy and share size and variant through a context
 
-Context: Reshaped's TextField is one box with an optional label from a separate FormControl; Kobalte's TextField, OTPField, and FileField are anatomies of root, label, input, description, and error message, and the OTP field and file field have defects in their form wiring.
+Context: Reshaped's TextField is one box with an optional label from a separate FormControl; Kobalte's TextField, OTPField, and FileField are anatomies of root, label, input, description, and error message.
 
-Decision: the root takes `size` (and `variant`) and shares them with its parts, so the label, description, error message, and box agree; the part that holds the input draws the shared `control` box and takes the glyphs, slots, and affixes. Where Kobalte's wiring is wrong the wrapper fixes it locally (`plan-00002`, D20 and D21) and the defect is filed (`issues/issue-00002-kobalte-form-parts.md`).
+Decision: the root takes `size` (and `variant`) and shares them with its parts, so the label, description, error message, and box agree; the part that holds the input draws the shared `control` box and takes the glyphs, slots, and affixes. Kobalte 2.2.0 wires the OTP input and the file field ids itself; the remaining OTP `onComplete` read is filed (`issues/issue-00002-kobalte-form-parts.md`).
 
 Consequences:
 
 - (positive) A field, an OTP cell, and a Button of one size are one height, checked in each component's test; label and error styles come from one `field` recipe.
-- (negative) The OTP and file field carry small workarounds that go when Kobalte fixes the ids; `TextField.Input` has two layers (the box and the `<input>`), so `class` styles the box.
+- (negative) `TextField.Input` has two layers (the box and the `<input>`), so `class` styles the box; a later change of the OTP `maxLength` or `onComplete` is not seen.
 
 Alternatives considered:
 
@@ -214,14 +214,14 @@ Alternatives considered:
 
 ### Composites reuse a sibling's look and Kobalte's behaviour: number field on the text field, toggle group on the toggle button, one-piece calendar
 
-Context: Reshaped's NumberField is a TextField with stepper controls, its ToggleButtonGroup is a Button group around ToggleButtons, and its Calendar is one component with a month and year picker view. Kobalte's number field, toggle group, and calendar are anatomies that import neither the text field nor the toggle button, and Kobalte 2.0 has defects in each (`issues/issue-00004-kobalte-number-calendar-toggle-group.md`).
+Context: Reshaped's NumberField is a TextField with stepper controls, its ToggleButtonGroup is a Button group around ToggleButtons, and its Calendar is one component with a month and year picker view. Kobalte's number field, toggle group, and calendar are anatomies that import neither the text field nor the toggle button.
 
-Decision: the number field imports the text field's stylesheet (the shared `control` box, input, and affixes) and adds the stepper column; the toggle group renders Kobalte's `ToggleGroup.Item` as Button (`as={Button}`), as the toggle button does, and joins the items with CSS; the calendar draws the header and the months by default and exports its parts for another layout. State keeps Kobalte's names and shapes (`multiple`, `selectionMode`, native `Date` values, the formatted `value` of the number field), visual props are Reshaped's. A defect is worked around in the wrapper (the calendar header is a `div`, the number field leaves out `rawValue`) and filed (`plan-00002`, D37 to D40).
+Decision: the number field imports the text field's stylesheet (the shared `control` box, input, and affixes) and adds the stepper column; the toggle group renders Kobalte's `ToggleGroup.Item` as Button (`as={Button}`), as the toggle button does, and joins the items with CSS; the calendar draws the header and the months by default and exports its parts for another layout. State keeps Kobalte's names and shapes (`multiple`, `selectionMode`, native `Date` values, the formatted `value` and the numeric `rawValue` of the number field), visual props are Reshaped's.
 
 Consequences:
 
 - (positive) A number field and a Button of one size are one height, and the steppers swap to minus and plus on a touch screen; a toggle group is one tab stop with Kobalte's arrow keys; the calendar follows the locale's first weekday and direction with no weekday prop.
-- (negative) The calendar has no month and year picker view, since Kobalte has none; the number field cannot be controlled by a number, only by its formatted string; a tab list that scrolls has no visible scrollbar (D36).
+- (negative) The calendar has no month and year picker view, since Kobalte has none; a tab list that scrolls has no visible scrollbar (D36).
 
 Alternatives considered:
 
@@ -229,35 +229,35 @@ Alternatives considered:
 - A hand-built month and year picker for the calendar: rejected, a feature Kobalte lacks, outside the plan's scope.
 - A `firstWeekDay` prop on the calendar: rejected, it would override the locale with a number Kobalte does not read (D11).
 
-### Overlays render their own portal, open with an animation, and close at once, except the drawer
+### Overlays render their own portal and animate open and closed
 
-Context: Reshaped's Popover, Tooltip, Modal, and Toast open with a short scale or slide and close with the reverse. Kobalte 2.0 mounts the content of its popover, dialog, tooltip, and toast through `createPresence` with no exit duration, so the content is gone a frame after the close and a close keyframe never runs (`issues/issue-00003-kobalte-choice-controls.md`, kobaltedev/kobalte#813). Kobalte's non-modal popover has no focus management, its toast region hotkey is never attached, and its toast renders `li role="status"`, which axe rejects (`issues/issue-00005-kobalte-overlays.md`). Its Drawer is a separate primitive that keeps its panel mounted through a closing state.
+Context: Reshaped's Popover, Tooltip, Modal, and Toast open with a short scale or slide and close with the reverse. Kobalte 2.2.0 keeps presence-mounted content through the close (`createPresence` with `animations: true`). A non-modal popover now focuses its content on open and returns focus on close. The Drawer is a separate primitive that keeps its panel mounted through a closing state.
 
-Decision: each content part wraps Kobalte's Portal (and the dialog's backdrop and scrolling positioner), so a caller writes the trigger and the content. Open animations use `duration` and `easing` tokens and stop under reduced motion; no exit animation is faked, and the Drawer, whose close transition Kobalte runs, slides out. A Popover is modal by default so that focus moves in, stays, and returns; the toast and its list render as `div`, and the region re-hands Kobalte its hotkey after mounting. A popover or tooltip floats on the overlay surface (`background.elevationOverlay`, `shadow.overlay`; the tooltip inverted), a dialog and a drawer on the same surface over a 70% black backdrop, and a toast on a solid role fill or the overlay surface. Layers: popover, tooltip, dialog, and drawer on `zIndex.fixed` (DOM order decides between them), the toast region one above. D41 to D49 of `archive/plan-00002-reshaped-parity-components.md` carry the details.
+Decision: each content part wraps Kobalte's Portal (and the dialog's backdrop and scrolling positioner), so a caller writes the trigger and the content. Open and close animations use `duration` and `easing` tokens and stop under reduced motion (`styling.md`). A Popover is modal by default, as Reshaped's click popover traps focus; `modal={false}` still moves focus in and returns it. A popover or tooltip floats on the overlay surface (`background.elevationOverlay`, `shadow.overlay`; the tooltip inverted), a dialog and a drawer on the same surface over a 70% black backdrop, and a toast on a solid role fill or the overlay surface. Layers: popover, tooltip, dialog, and drawer on `zIndex.fixed` (DOM order decides between them), the toast region one above. The tooltip Playground remounts when `position` changes, because Kobalte still seeds `placement` once (`issues/issue-00005-kobalte-overlays.md`).
 
 Consequences:
 
-- (positive) A dialog, drawer, popover, tooltip, and toast take focus, scroll lock, `Escape`, the outside press, and the focus return from Kobalte, and each is asserted in a unit test and a story; opening is animated and a phone with reduced motion sees none.
-- (negative) A dialog, popover, tooltip, and toast vanish at once until Kobalte fixes the presence call; an open popover is modal, so the page behind it is inert; the toast's list semantics are plain `div`s; a few workarounds go when Kobalte fixes the defects.
+- (positive) A dialog, drawer, popover, tooltip, and toast take focus, scroll lock, `Escape`, the outside press, and the focus return from Kobalte, and each is asserted in a unit test and a story; open and close are animated and a phone with reduced motion sees none.
+- (negative) An open popover is modal by default, so the page behind it is inert; a later Tooltip `placement` change is not followed until the Playground remounts.
 
 Alternatives considered:
 
-- A faked exit animation (a clone, or a delayed unmount): rejected, it fights Kobalte's unmount and breaks focus return.
+- A faked exit animation (a clone, or a delayed unmount): rejected, Kobalte now keeps the content mounted through the close, so a keyframe on `[data-closed]` is enough.
 - `forceMount` with an own close animation: rejected, Kobalte measures once when `present` flips (D31).
 - Kobalte's separate Portal and Overlay parts on the wrapper: rejected, a missing portal puts a modal in the page flow.
-- A non-modal popover with a focus effect of our own: rejected, a hack on a part Kobalte wires.
+- A non-modal popover as the default: rejected, Reshaped's click popover traps focus.
 - Reshaped's floating side panel for the drawer: rejected, Kobalte's inline `translate3d(100%)` would leave a sliver of the closing panel on screen.
 
-### Menus and pickers keep Kobalte's models and share rows, the list panel, and the field parts; two workarounds make the menus keyboard-complete
+### Menus and pickers keep Kobalte's models and share rows, the list panel, and the field parts
 
-Context: Reshaped's DropdownMenu is a popover of menu items, its Select a trigger over the same items, and its Autocomplete a text field over them. Kobalte's dropdown menu and context menu export one set of item parts, and its select and combobox one list item; each has defects that show only under a real keyboard or axe (`issues/issue-00006-kobalte-menus-and-pickers.md`): a keyboard open leaves the first row highlighted but unfocused, a modal menu leaves its trigger tabbable under `aria-hidden`, and the combobox announces a count for one option only.
+Context: Reshaped's DropdownMenu is a popover of menu items, its Select a trigger over the same items, and its Autocomplete a text field over them. Kobalte's dropdown menu and context menu export one set of item parts, and its select and combobox one list item.
 
-Decision: `ContextMenu` re-exports the dropdown menu's wrapped parts and its stylesheet; `Select` and `Combobox` keep Kobalte's options model (`options`, `optionValue`, `optionTextValue`, `itemComponent`, groups) and share one `Select.Item`, one list panel, and the text field's `FieldContext`, `FieldDescription`, `FieldErrorMessage`, sizes, and box, so no field part is declared twice. The menu content skips Kobalte's own focus so the list focuses the first row; the dropdown trigger leaves the tab order while its menu is open; the combobox root passes complete English `translations`; the lists are `sameWidth={false}` with a width of the trigger's, capped at the room the viewport leaves. Escape closes every open menu and ArrowLeft one sub-menu, which is Kobalte's documented behaviour and corrects D12. A checked checkbox or radio row keeps no fill (the shared `menuItem` recipe fills only `[data-selected]` and a highlighted row), so several checked rows do not all look highlighted (D56). The decisions are D50 to D56 in `archive/plan-00002-reshaped-parity-components.md`.
+Decision: `ContextMenu` re-exports the dropdown menu's wrapped parts and its stylesheet; `Select` and `Combobox` keep Kobalte's options model (`options`, `optionValue`, `optionTextValue`, `itemComponent`, groups) and share one `Select.Item`, one list panel, and the text field's `FieldContext`, `FieldDescription`, `FieldErrorMessage`, sizes, and box, so no field part is declared twice. The lists are `sameWidth={false}` with a width of the trigger's, capped at the room the viewport leaves. Escape closes every open menu and ArrowLeft one sub-menu, which is Kobalte's documented behaviour and corrects D12. A checked checkbox or radio row keeps no fill (the shared `menuItem` recipe fills only `[data-selected]` and a highlighted row), so several checked rows do not all look highlighted (D56). The dropdown menu Playground remounts when `position` changes, because Kobalte still seeds `placement` once (`issues/issue-00006-kobalte-menus-and-pickers.md`). The decisions are D50 to D56 in `archive/plan-00002-reshaped-parity-components.md`.
 
 Consequences:
 
 - (positive) Four components for the price of two stylesheets; a select, a combobox, a text field, and a number field of one size are one height; every menu path (open, arrows, Home, End, typeahead, Enter, Space, Escape, sub-menu) is asserted in a unit test and a story, and the phone-width overflow gate passes with a full-width select.
-- (negative) A context menu's `position` is fixed by the pointer; the combobox has no chip UI for `multiple`; a few workarounds (`skipContentFocus`, the open-state context, the translations constant) go when Kobalte fixes the defects; the menus' `position` remounts in the Playground.
+- (negative) A context menu's `position` is fixed by the pointer; the combobox has no chip UI for `multiple`; a later Menu `placement` change is not followed until the Playground remounts.
 
 Alternatives considered:
 
@@ -269,22 +269,11 @@ Alternatives considered:
 
 ### A component is `unstable` in Storybook when its wrapper works around an open Kobalte defect that changes behaviour or accessibility
 
-Context: the wrappers sit on Kobalte 2.0, whose open defects (`issues/issue-00001` to `issue-00006`) differ in weight: some only print a reactivity diagnostic, others break a key, a focus path, or an accessible name, and the wrapper patches them. A reader of the catalog cannot tell a solid component from one whose API or behaviour will change when Kobalte fixes the defect. Storybook 11's sidebar filter menu lists every tag the stories carry, so a plain tag needs no configuration.
+Context: the wrappers sit on Kobalte. An open defect can break a key, a focus path, or an accessible name, and a wrapper may patch it. A reader of the catalog cannot tell a solid component from one whose API or behaviour will change when Kobalte fixes the defect. Storybook 11's sidebar filter menu lists every tag the stories carry, so a plain tag needs no configuration.
 
-Decision: a component carries `tags: ['unstable']` on its stories' meta (beside `autodocs`) when its wrapper works around an open Kobalte defect that changes behaviour or accessibility, or when it ships with a known missing behaviour. A diagnostics-only defect, and the missing close animation (kobaltedev/kobalte#813), alone do not qualify. The tag shows in the sidebar's tag filter, and `.storybook/stories/components.mdx` marks each such component in its table and explains the mark. The tag leaves with the workaround, when the issue item closes.
+Decision: a component carries `tags: ['unstable']` on its stories' meta (beside `autodocs`) when its wrapper works around an open Kobalte defect that changes behaviour or accessibility, or when it ships with a known missing behaviour. A diagnostics-only defect, and a Playground remount for a stale `placement` read, alone do not qualify. The tag shows in the sidebar's tag filter, and `.storybook/stories/components.mdx` marks each such component in its table and explains the mark. The tag leaves with the workaround, when the issue item closes.
 
-The list, with the item each hangs on:
-
-- Slider: `issue-00003`, thumb never editable (`EditableThumb`) and the nested focusable input (`inert`).
-- Popover: `issue-00005`, no focus management when non-modal (modal by default).
-- Toast: `issue-00005`, the Alt + T hotkey never attached and the `li role="status"` axe finding (`as='div'`).
-- DropdownMenu: `issue-00006`, a keyboard open leaves the first row unfocused (`skipContentFocus`) and a modal menu leaves its trigger tabbable (`MenuOpenContext`).
-- ContextMenu: `issue-00006`, the same keyboard-open defect (`skipContentFocus`).
-- Combobox: `issue-00006`, the count announcement is empty for two or more options (the `translations` constant).
-- Calendar: `issue-00004`, the header is a banner landmark (`as='div'`).
-- NumberField: `issue-00004`, a controlled `rawValue` is never applied, so it is left out of the props.
-- OtpField: `issue-00002`, the input has no accessible name (ids registered by the wrapper).
-- FileField: `issue-00002`, the root and the input share an id and the dropzone nests a button (own id, plain group).
+Kobalte 2.2.0 closed the workarounds that earned the mark on 2026-12-02. No component currently carries `unstable`. The remaining open items are a later OTP `maxLength`/`onComplete` change (`issue-00002`) and a later Tooltip or Menu `placement` change (`issue-00005`, `issue-00006`); neither changes the wrapper's public behaviour for a catalog reader.
 
 Consequences:
 
@@ -293,8 +282,7 @@ Consequences:
 
 Alternatives considered:
 
-- Every component with any Kobalte issue: rejected, diagnostics-only items (Resizable, Tabs, RadioGroup, Tooltip, Select, Collapsible and Accordion) change nothing a consumer sees, so the badge would mean nothing.
-- ToggleGroup: rejected, its `undefined`-prop defect shows only when a caller forwards `undefined`, and the wrapper applies its own defaults.
+- Every component with any Kobalte issue: rejected, diagnostics-only items and a stale `placement` seed change nothing a consumer sees, so the badge would mean nothing.
 - TextField: rejected, no open item touches it.
 - `storybook-addon-tag-badges` for a badge in the sidebar and toolbar: tried on 2026-12-02 and rejected. Versions 4.0.0 to 4.1.0 import `getPrintHole` from `storybook/open-service`, which Storybook 11.0.0 does not export (the manager build fails with `NoMatchingExportError`), and 3.1.0, which avoids it, imports `WithTooltip` from `storybook/internal/components`, also missing, and declares `storybook ^10.3.0`. Reopen when an addon release builds on the Storybook version in `package.json`; then the badge goes in `.storybook/manager.ts` ahead of the addon's defaults, and the owner approves the dependency again.
 - A prefix tag such as `status:unstable`: rejected, a plain tag is the shortest to write and filter by.

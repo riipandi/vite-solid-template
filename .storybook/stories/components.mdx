@@ -7,7 +7,7 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # Components
 
-The catalogue of `src/components`. Check it before you write a component, and extend an existing one when it already does the job. Each name opens that component's page: examples, props, and controls. Components marked _(unstable)_ are explained [below](#unstable-components).
+The catalogue of `src/components`. Check it before you write a component, and extend an existing one when it already does the job. Each name opens that component's page: examples, props, and controls.
 
 ## Conventions
 
@@ -42,45 +42,45 @@ The catalogue of `src/components`. Check it before you write a component, and ex
 
 Built on Kobalte primitives. Import from `#/components/core/<folder>`. `UIProvider` (`#/components/core/provider`) sets the locale once at the root.
 
-| Component                                                                    | What it is                                                                                             |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| [Accordion](?path=/docs/core-components-accordion--docs)                     | Headings that each open and close a panel; the icon sits at the start or the end.                      |
-| [Alert](?path=/docs/core-components-alert--docs)                             | A notice with a title, a description, and optional actions, in a colour role.                          |
-| [Badge](?path=/docs/core-components-badge--docs)                             | A compact status label with a `solid` or `faded` fill. It can show icons, a dot, and a dismiss button. |
-| [Breadcrumbs](?path=/docs/core-components-breadcrumbs--docs)                 | The path to the current page, with custom separators and a collapsed form.                             |
-| [Button](?path=/docs/core-components-button--docs)                           | `variant` is the fill and `color` is the role. `loading` blocks input, and `href` renders a link.      |
-| [Calendar](?path=/docs/core-components-calendar--docs) _(unstable)_          | A month grid for picking one date, several dates, or a range.                                          |
-| [Card](?path=/docs/core-components-card--docs)                               | A surface with header and content parts. It can act as a button or a link.                             |
-| [Checkbox](?path=/docs/core-components-checkbox--docs)                       | A checkbox with an indeterminate state.                                                                |
-| [Checkbox Group](?path=/docs/core-components-checkboxgroup--docs)            | Checkboxes that share one value, in a row or a column.                                                 |
-| [Collapsible](?path=/docs/core-components-collapsible--docs)                 | One expandable panel with its own trigger.                                                             |
-| [Combobox](?path=/docs/core-components-combobox--docs) _(unstable)_          | A select that filters its options as you type.                                                         |
-| [Context Menu](?path=/docs/core-components-contextmenu--docs) _(unstable)_   | A menu at the pointer on right click. Its rows are the Dropdown Menu's.                                |
-| [Dialog](?path=/docs/core-components-dialog--docs)                           | A modal popup the user can dismiss. Focus stays inside it.                                             |
-| [Divider](?path=/docs/core-components-divider--docs)                         | A line, plain or with a label, horizontal or vertical.                                                 |
-| [Drawer](?path=/docs/core-components-drawer--docs)                           | A panel that slides in from the `start`, `end`, `top`, or `bottom` edge, with optional snap points.    |
-| [Dropdown Menu](?path=/docs/core-components-dropdownmenu--docs) _(unstable)_ | An action menu opened by a trigger, with submenus and checkable rows.                                  |
-| [File Field](?path=/docs/core-components-filefield--docs) _(unstable)_       | A file picker as a dropzone, inline, or headless control.                                              |
-| [Image](?path=/docs/core-components-image--docs)                             | A picture with an aspect ratio, a border radius, and a fallback when it fails to load.                 |
-| [Avatar](?path=/docs/core-components-avatar--docs)                           | A person or a team: an image with initials or an icon as the fallback.                                 |
-| [Link](?path=/docs/core-components-link--docs)                               | A text link, underlined or plain, in a colour role.                                                    |
-| [Number Field](?path=/docs/core-components-numberfield--docs) _(unstable)_   | A typed number with steppers, limits, and formatting.                                                  |
-| [OTP Field](?path=/docs/core-components-otpfield--docs) _(unstable)_         | A one-time code, one cell per character: numeric, alphabetic, or alphanumeric.                         |
-| [Pagination](?path=/docs/core-components-pagination--docs)                   | Page links with previous and next buttons.                                                             |
-| [Popover](?path=/docs/core-components-popover--docs) _(unstable)_            | Interactive content in a floating panel opened by a trigger.                                           |
-| [Progress](?path=/docs/core-components-progress--docs)                       | How far one task has got, determinate or indeterminate.                                                |
-| [Radio Group](?path=/docs/core-components-radiogroup--docs)                  | One choice from a few options, in a row or a column.                                                   |
-| [Resizable](?path=/docs/core-components-resizable--docs)                     | Panes the user can resize, bordered or borderless, in a row or a column.                               |
-| [Select](?path=/docs/core-components-select--docs)                           | One value, or several, from a list.                                                                    |
-| [Skeleton](?path=/docs/core-components-skeleton--docs)                       | A placeholder block while content loads.                                                               |
-| [Slider](?path=/docs/core-components-slider--docs) _(unstable)_              | A value or a range along a track.                                                                      |
-| [Switch](?path=/docs/core-components-switch--docs)                           | An on or off setting that takes effect at once.                                                        |
-| [Tabs](?path=/docs/core-components-tabs--docs)                               | Content split into panels; `bordered`, `borderless`, `pills`, or `pills-raised`.                       |
-| [Text Field](?path=/docs/core-components-textfield--docs)                    | A single-line text input, and `TextArea` for several lines.                                            |
-| [Toast](?path=/docs/core-components-toast--docs) _(unstable)_                | A notification that appears for a moment and leaves by itself.                                         |
-| [Toggle Button](?path=/docs/core-components-togglebutton--docs)              | A button that stays pressed or unpressed.                                                              |
-| [Toggle Group](?path=/docs/core-components-togglegroup--docs)                | Toggles that share one state.                                                                          |
-| [Tooltip](?path=/docs/core-components-tooltip--docs)                         | A hint for a control, on hover or focus.                                                               |
+| Component                                                         | What it is                                                                                             |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| [Accordion](?path=/docs/core-components-accordion--docs)          | Headings that each open and close a panel; the icon sits at the start or the end.                      |
+| [Alert](?path=/docs/core-components-alert--docs)                  | A notice with a title, a description, and optional actions, in a colour role.                          |
+| [Badge](?path=/docs/core-components-badge--docs)                  | A compact status label with a `solid` or `faded` fill. It can show icons, a dot, and a dismiss button. |
+| [Breadcrumbs](?path=/docs/core-components-breadcrumbs--docs)      | The path to the current page, with custom separators and a collapsed form.                             |
+| [Button](?path=/docs/core-components-button--docs)                | `variant` is the fill and `color` is the role. `loading` blocks input, and `href` renders a link.      |
+| [Calendar](?path=/docs/core-components-calendar--docs)            | A month grid for picking one date, several dates, or a range.                                          |
+| [Card](?path=/docs/core-components-card--docs)                    | A surface with header and content parts. It can act as a button or a link.                             |
+| [Checkbox](?path=/docs/core-components-checkbox--docs)            | A checkbox with an indeterminate state.                                                                |
+| [Checkbox Group](?path=/docs/core-components-checkboxgroup--docs) | Checkboxes that share one value, in a row or a column.                                                 |
+| [Collapsible](?path=/docs/core-components-collapsible--docs)      | One expandable panel with its own trigger.                                                             |
+| [Combobox](?path=/docs/core-components-combobox--docs)            | A select that filters its options as you type.                                                         |
+| [Context Menu](?path=/docs/core-components-contextmenu--docs)     | A menu at the pointer on right click. Its rows are the Dropdown Menu's.                                |
+| [Dialog](?path=/docs/core-components-dialog--docs)                | A modal popup the user can dismiss. Focus stays inside it.                                             |
+| [Divider](?path=/docs/core-components-divider--docs)              | A line, plain or with a label, horizontal or vertical.                                                 |
+| [Drawer](?path=/docs/core-components-drawer--docs)                | A panel that slides in from the `start`, `end`, `top`, or `bottom` edge, with optional snap points.    |
+| [Dropdown Menu](?path=/docs/core-components-dropdownmenu--docs)   | An action menu opened by a trigger, with submenus and checkable rows.                                  |
+| [File Field](?path=/docs/core-components-filefield--docs)         | A file picker as a dropzone, inline, or headless control.                                              |
+| [Image](?path=/docs/core-components-image--docs)                  | A picture with an aspect ratio, a border radius, and a fallback when it fails to load.                 |
+| [Avatar](?path=/docs/core-components-avatar--docs)                | A person or a team: an image with initials or an icon as the fallback.                                 |
+| [Link](?path=/docs/core-components-link--docs)                    | A text link, underlined or plain, in a colour role.                                                    |
+| [Number Field](?path=/docs/core-components-numberfield--docs)     | A typed number with steppers, limits, and formatting.                                                  |
+| [OTP Field](?path=/docs/core-components-otpfield--docs)           | A one-time code, one cell per character: numeric, alphabetic, or alphanumeric.                         |
+| [Pagination](?path=/docs/core-components-pagination--docs)        | Page links with previous and next buttons.                                                             |
+| [Popover](?path=/docs/core-components-popover--docs)              | Interactive content in a floating panel opened by a trigger.                                           |
+| [Progress](?path=/docs/core-components-progress--docs)            | How far one task has got, determinate or indeterminate.                                                |
+| [Radio Group](?path=/docs/core-components-radiogroup--docs)       | One choice from a few options, in a row or a column.                                                   |
+| [Resizable](?path=/docs/core-components-resizable--docs)          | Panes the user can resize, bordered or borderless, in a row or a column.                               |
+| [Select](?path=/docs/core-components-select--docs)                | One value, or several, from a list.                                                                    |
+| [Skeleton](?path=/docs/core-components-skeleton--docs)            | A placeholder block while content loads.                                                               |
+| [Slider](?path=/docs/core-components-slider--docs)                | A value or a range along a track.                                                                      |
+| [Switch](?path=/docs/core-components-switch--docs)                | An on or off setting that takes effect at once.                                                        |
+| [Tabs](?path=/docs/core-components-tabs--docs)                    | Content split into panels; `bordered`, `borderless`, `pills`, or `pills-raised`.                       |
+| [Text Field](?path=/docs/core-components-textfield--docs)         | A single-line text input, and `TextArea` for several lines.                                            |
+| [Toast](?path=/docs/core-components-toast--docs)                  | A notification that appears for a moment and leaves by itself.                                         |
+| [Toggle Button](?path=/docs/core-components-togglebutton--docs)   | A button that stays pressed or unpressed.                                                              |
+| [Toggle Group](?path=/docs/core-components-togglegroup--docs)     | Toggles that share one state.                                                                          |
+| [Tooltip](?path=/docs/core-components-tooltip--docs)              | A hint for a control, on hover or focus.                                                               |
 
 The other folders under `src/components/core/` are placeholders waiting for their Reshaped counterpart. They have no stories yet.
 
@@ -103,7 +103,7 @@ Components with no Kobalte primitive. Import from `#/components/extra/<folder>`.
 
 ## Unstable components
 
-A component marked _(unstable)_ in the catalogue is built around a known defect in Kobalte, the library underneath: Slider, Popover, Toast, DropdownMenu, ContextMenu, Combobox, Calendar, NumberField, OtpField, and FileField. It works today with the gaps patched, but its props or behaviour will change once Kobalte fixes the defect. A missing close animation or a console diagnostic alone does not earn the mark.
+A component marked _(unstable)_ in the catalogue is built around a known defect in Kobalte, the library underneath. It works today with the gaps patched, but its props or behaviour will change once Kobalte fixes the defect. A console diagnostic alone does not earn the mark. No component currently carries the mark.
 
 In the sidebar, open the filter menu and tick `unstable` to list only these components, or choose Exclude beside it to hide them. Their stories carry the `unstable` tag.
 

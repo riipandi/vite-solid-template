@@ -76,7 +76,7 @@ describe('Select Component', () => {
       { scenario: 'select-closed' }
     )
 
-    expectNoDiagnostics(artifact, { allow: ['EFFECT_WRITES_OWN_SOURCE'] })
+    expectNoDiagnostics(artifact)
   })
 
   test('ArrowDown opens it, ArrowDown moves, Enter picks Sophie Neveu, and focus returns to the trigger', async () => {
@@ -106,7 +106,7 @@ describe('Select Component', () => {
       { scenario: 'select-keyboard-pick' }
     )
 
-    expectNoDiagnostics(artifact, { allow: ['EFFECT_WRITES_OWN_SOURCE'] })
+    expectNoDiagnostics(artifact)
   })
 
   test('Home, End, and typeahead move the highlight, and Space opens it', async () => {

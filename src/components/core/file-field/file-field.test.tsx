@@ -3,6 +3,7 @@ import { fireEvent, render } from '@solidjs/testing-library'
 import { flush } from 'solid-js'
 import { describe, expect, test, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
+import { colors } from '#/styles/colors.css.ts'
 import { FileField } from './file-field'
 
 function Uploader(props: Parameters<typeof FileField>[0] & { inline?: boolean }) {
@@ -39,12 +40,12 @@ describe('FileField Component', () => {
   })
 
   test('the dropzone is not a second button around the trigger', () => {
-    const { getAllByRole, container } = render(() => <Uploader />)
+    const { getAllByRole, getByRole } = render(() => <Uploader />)
 
     expect(getAllByRole('button')).toHaveLength(1)
-    const zone = container.querySelector('[role=group] [role=group]')!
+    const zone = getByRole('button', { name: 'Choose files' }).parentElement!
     expect(zone).not.toHaveAttribute('tabindex')
-    expect(zone).toHaveAttribute('role', 'group')
+    expect(zone).not.toHaveAttribute('role')
   })
 
   test('a chosen file shows in the list and can be removed, without a diagnostic', async () => {
@@ -71,7 +72,7 @@ describe('FileField Component', () => {
     expectNoDiagnostics(artifact)
   })
 
-  test('draws a dashed drop zone, none when inline, and dims it when disabled', () => {
+  test('draws a dashed drop zone, none when inline, and a disabled border without fading the hint', () => {
     const { container } = render(() => (
       <>
         <Uploader />
@@ -79,12 +80,19 @@ describe('FileField Component', () => {
         <Uploader disabled />
       </>
     ))
-    const [outline, inline, disabled] = Array.from(
-      container.querySelectorAll('[role=group] [role=group]')
+    const [outline, inline, disabled] = Array.from(container.querySelectorAll('button')).map(
+      (button) => button.parentElement!
     )
+    const probe = document.createElement('div')
+    probe.style.borderTopColor = colors.border.disabled
+    document.body.append(probe)
+    const disabledBorder = getComputedStyle(probe).borderTopColor
+    probe.remove()
 
     expect(getComputedStyle(outline!).borderTopStyle).toBe('dashed')
     expect(getComputedStyle(inline!).borderTopStyle).toBe('none')
-    expect(getComputedStyle(disabled!).opacity).toBe('0.4')
+    expect(getComputedStyle(disabled!).opacity).toBe('1')
+    expect(getComputedStyle(disabled!).cursor).toBe('not-allowed')
+    expect(getComputedStyle(disabled!).borderTopColor).toBe(disabledBorder)
   })
 })

@@ -5,12 +5,6 @@ import preview from '../../../../.storybook/preview.tsx'
 import { Resizable } from './resizable'
 import type { ResizableProps } from './resizable'
 
-/**
- * The opt-out names the finding: Kobalte's Resizable reads its merged props in
- * an effect callback and Solid reports STRICT_READ_UNTRACKED from the library.
- */
-const kobalteDiagnostic = { consoleErrors: 'off' } as const
-
 function Panes(props: Pick<ResizableProps, 'direction' | 'variant'>) {
   return (
     <View height={40} borderColor='neutralFaded' borderRadius='medium'>
@@ -35,7 +29,6 @@ const meta = preview.meta({
   title: 'Core Components/Resizable',
   component: Resizable,
   tags: ['autodocs'],
-  parameters: kobalteDiagnostic,
   argTypes: {
     direction: { control: 'inline-radio', options: ['row', 'column'] },
     variant: { control: 'inline-radio', options: ['bordered', 'borderless'] }

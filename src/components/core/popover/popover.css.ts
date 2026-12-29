@@ -4,10 +4,9 @@ import { duration, easing, label, paragraph, unit, zIndex } from '#/styles/token
 
 /**
  * Popover styles. The panel wears the `surface` recipe (overlay elevation); this
- * file adds its size, the open animation, and the title row. The panel opens
- * from the trigger's side, scaling up from Kobalte's computed origin, and closes
- * at once, since Kobalte unmounts the content on close (no exit animation can
- * play). Reduced motion removes the animation.
+ * file adds its size, the open and close animations, and the title row. The panel
+ * opens from the trigger's side, scaling up from Kobalte's computed origin, and
+ * scales back on close. Reduced motion removes both animations.
  *
  * The layer is `zIndex.fixed`, not `absolute`: a popover opened from a dialog
  * must sit above the dialog's overlay.
@@ -16,6 +15,11 @@ import { duration, easing, label, paragraph, unit, zIndex } from '#/styles/token
 const open = keyframes({
   from: { opacity: 0, transform: 'scale(0.92)' },
   to: { opacity: 1, transform: 'scale(1)' }
+})
+
+const close = keyframes({
+  from: { opacity: 1, transform: 'scale(1)' },
+  to: { opacity: 0, transform: 'scale(0.92)' }
 })
 
 export const content = style({
@@ -27,10 +31,16 @@ export const content = style({
   transformOrigin: 'var(--kb-popover-content-transform-origin)',
   outline: 'none',
   selectors: {
-    '&[data-expanded]': { animation: `${open} ${duration.fast} ${easing.decelerate}` }
+    '&[data-expanded]': { animation: `${open} ${duration.fast} ${easing.decelerate}` },
+    '&[data-closed]': { animation: `${close} ${duration.fast} ${easing.accelerate}` }
   },
   '@media': {
-    '(prefers-reduced-motion: reduce)': { selectors: { '&[data-expanded]': { animation: 'none' } } }
+    '(prefers-reduced-motion: reduce)': {
+      selectors: {
+        '&[data-expanded]': { animation: 'none' },
+        '&[data-closed]': { animation: 'none' }
+      }
+    }
   }
 })
 

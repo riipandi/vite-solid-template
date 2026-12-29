@@ -45,8 +45,7 @@ const NumberFieldContext = createContext<NumberFieldContextValue>({
  * Reshaped's NumberField (`https://www.reshaped.so/docs/components/number-field`),
  * which shares the text field's box. State comes from Kobalte: the formatted
  * `value`, `defaultValue`, and `onChange(value)` (a string, or a number when `format` is off), with `onRawValueChange(number)`
- * reporting the number (`rawValue` is left out: Kobalte 2.0 never applies a
- * later change of it), `minValue`, `maxValue`, `step`, `largeStep`, `formatOptions`, `validationState`,
+ * reporting the number, `rawValue` for a controlled number, `minValue`, `maxValue`, `step`, `largeStep`, `formatOptions`, `validationState`,
  * `disabled`, `readOnly`, `required`. The arrow keys step, `PageUp` and
  * `PageDown` take the large step, `Home` and `End` jump to the limits. Anatomy:
  * `NumberField.Label`, `.Input` (draws the box and the steppers), `.HiddenInput`
@@ -54,7 +53,7 @@ const NumberFieldContext = createContext<NumberFieldContextValue>({
  * tab stops, as in Kobalte; they are named by `incrementAriaLabel` and
  * `decrementAriaLabel`.
  */
-export type NumberFieldProps = Omit<NumberFieldRootOptions, 'rawValue'> &
+export type NumberFieldProps = NumberFieldRootOptions &
   Omit<JSX.HTMLAttributes<HTMLDivElement>, keyof NumberFieldRootOptions> & {
     /** Height and type size; a field and a Button of one size are one height. @default 'medium' */
     size?: NumberFieldSize

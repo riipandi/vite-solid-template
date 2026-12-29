@@ -82,18 +82,20 @@ describe('Popover Component', () => {
     expect(dialog.contains(document.activeElement)).toBe(true)
 
     await userEvent.keyboard('{Escape}')
+    expect(panel().query()).not.toBeNull()
     await expect.poll(() => panel().query()).toBeNull()
     await expect.poll(() => document.activeElement).toBe(trigger)
   })
 
-  test('a non-modal popover leaves focus and the page alone', async () => {
+  test('a non-modal popover moves focus inside and leaves the page available', async () => {
     const { getByRole } = render(() => <Archive modal={false} />)
 
     await userEvent.tab()
     await userEvent.keyboard('{Enter}')
-    await panel().findElement()
+    const dialog = await panel().findElement()
 
-    expect(getByRole('button', { name: 'Open the archive' })).toHaveFocus()
+    await expect.poll(() => dialog.contains(document.activeElement)).toBe(true)
+    expect(getByRole('button', { name: 'Open the archive' })).not.toHaveAttribute('aria-hidden')
   })
 
   test('the close button, named by Kobalte, closes it', async () => {
