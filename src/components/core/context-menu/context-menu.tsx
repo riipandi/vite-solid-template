@@ -3,7 +3,7 @@ import { omit } from 'solid-js'
 import type { ComponentProps } from 'solid-js'
 import { surface } from '#/styles/utils.css.ts'
 import { panel } from '../dropdown-menu/dropdown-menu.css.ts'
-import { DropdownMenu, MenuSizeContext, skipContentFocus } from '../dropdown-menu/dropdown-menu.tsx'
+import { DropdownMenu, MenuSizeContext } from '../dropdown-menu/dropdown-menu.tsx'
 import type { MenuSize } from '../dropdown-menu/dropdown-menu.tsx'
 
 /**
@@ -32,18 +32,11 @@ function ContextMenuRoot(props: ContextMenuProps) {
 }
 
 function ContextMenuContent(props: ComponentProps<typeof KContextMenu.Content>) {
-  const rest = omit(props, 'class', 'onOpenAutoFocus')
+  const rest = omit(props, 'class')
 
   return (
     <KContextMenu.Portal>
-      <KContextMenu.Content
-        {...rest}
-        onOpenAutoFocus={(event) => {
-          props.onOpenAutoFocus?.(event)
-          skipContentFocus(event)
-        }}
-        class={[surface(), panel, props.class]}
-      />
+      <KContextMenu.Content {...rest} class={[surface(), panel, props.class]} />
     </KContextMenu.Portal>
   )
 }

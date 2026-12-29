@@ -65,7 +65,7 @@ describe('ContextMenu Component', () => {
       { scenario: 'context-menu-open' }
     )
 
-    expectNoDiagnostics(artifact, { allow: ['EFFECT_WRITES_OWN_SOURCE'] })
+    expectNoDiagnostics(artifact)
   })
 
   test('the arrow keys move through the rows, Enter activates and closes, and Escape closes', async () => {

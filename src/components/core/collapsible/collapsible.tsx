@@ -12,9 +12,8 @@ import { content } from './collapsible.css.ts'
  * (`https://www.reshaped.so/docs/components/expandable`). State comes from
  * Kobalte: `open` and `defaultOpen` with `onOpenChange(open)`, `disabled`.
  * Anatomy: `Collapsible.Trigger` (a Button; Space and Enter toggle it) and
- * `Collapsible.Content`. The content slides open by height with a fade and
- * closes at once, since Kobalte unmounts it on close; reduced motion removes the
- * animation.
+ * `Collapsible.Content`. The content slides open and closed by height with a
+ * fade; reduced motion removes the animation.
  */
 export type CollapsibleProps = ComponentProps<typeof KCollapsible>
 

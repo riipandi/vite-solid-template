@@ -77,7 +77,6 @@ describe('Resizable Component', () => {
       { scenario: 'resizable-keyboard' }
     )
 
-    /** Kobalte's Resizable reads its merged props inside an effect callback; every other code fails. */
-    expectNoDiagnostics(artifact, { allow: ['STRICT_READ_UNTRACKED'] })
+    expectNoDiagnostics(artifact)
   })
 })

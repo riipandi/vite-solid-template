@@ -7,16 +7,22 @@ import { duration, easing, paragraph, title, unit, zIndex } from '#/styles/token
  * scrolls when the dialog is taller than the window and centres the panel
  * otherwise (`margin: auto` on the panel centres it without clipping the top
  * when it overflows). The panel wears the `surface` recipe. The backdrop fades
- * in and the panel rises into place; both close at once, since Kobalte unmounts
- * the content on close, so no exit animation can play. Reduced motion removes
- * both animations. The drawer reuses the backdrop, the title, and the description.
+ * in and the panel rises into place; both reverse on close. Reduced motion
+ * removes the animations. The drawer reuses the backdrop, the title, and the
+ * description, and keeps its own close transition.
  */
 
 const fade = keyframes({ from: { opacity: 0 }, to: { opacity: 1 } })
+const fadeOut = keyframes({ from: { opacity: 1 }, to: { opacity: 0 } })
 
 const rise = keyframes({
   from: { opacity: 0, transform: `translateY(${unit.x4})` },
   to: { opacity: 1, transform: 'translateY(0)' }
+})
+
+const sink = keyframes({
+  from: { opacity: 1, transform: 'translateY(0)' },
+  to: { opacity: 0, transform: `translateY(${unit.x4})` }
 })
 
 export const backdrop = style({
@@ -30,11 +36,15 @@ export const overlay = style([
   backdrop,
   {
     selectors: {
-      '&[data-expanded]': { animation: `${fade} ${duration.medium} ${easing.decelerate}` }
+      '&[data-expanded]': { animation: `${fade} ${duration.medium} ${easing.decelerate}` },
+      '&[data-closed]': { animation: `${fadeOut} ${duration.medium} ${easing.accelerate}` }
     },
     '@media': {
       '(prefers-reduced-motion: reduce)': {
-        selectors: { '&[data-expanded]': { animation: 'none' } }
+        selectors: {
+          '&[data-expanded]': { animation: 'none' },
+          '&[data-closed]': { animation: 'none' }
+        }
       }
     }
   }
@@ -62,10 +72,16 @@ export const panel = style({
   outline: 'none',
   overflowWrap: 'anywhere',
   selectors: {
-    '&[data-expanded]': { animation: `${rise} ${duration.medium} ${easing.decelerate}` }
+    '&[data-expanded]': { animation: `${rise} ${duration.medium} ${easing.decelerate}` },
+    '&[data-closed]': { animation: `${sink} ${duration.medium} ${easing.accelerate}` }
   },
   '@media': {
-    '(prefers-reduced-motion: reduce)': { selectors: { '&[data-expanded]': { animation: 'none' } } }
+    '(prefers-reduced-motion: reduce)': {
+      selectors: {
+        '&[data-expanded]': { animation: 'none' },
+        '&[data-closed]': { animation: 'none' }
+      }
+    }
   }
 })
 

@@ -45,6 +45,34 @@ describe('NumberField Component', () => {
     expect(invalid.getByRole('spinbutton')).toHaveAccessibleDescription(/Too many owls/)
   })
 
+  test('a later controlled rawValue updates the field', async () => {
+    const [raw, setRaw] = createSignal(3)
+    const { artifact } = await captureArtifact(
+      async () => {
+        const { getByRole } = render(() => (
+          <NumberField
+            rawValue={raw()}
+            minValue={0}
+            maxValue={10}
+            formatOptions={{ style: 'decimal' }}
+          >
+            <NumberField.Label>Owls</NumberField.Label>
+            <NumberField.Input />
+          </NumberField>
+        ))
+        const input = getByRole('spinbutton', { name: 'Owls' })
+
+        expect(input).toHaveAttribute('aria-valuenow', '3')
+        setRaw(7)
+        flush()
+        expect(input).toHaveAttribute('aria-valuenow', '7')
+      },
+      { scenario: 'number-field-raw-value' }
+    )
+
+    expectNoDiagnostics(artifact)
+  })
+
   test('the arrow keys step, PageUp and PageDown take the large step, Home and End jump to the limits', async () => {
     const onRawValueChange = vi.fn()
     const { getByRole } = render(() => (

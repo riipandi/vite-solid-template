@@ -6,9 +6,11 @@ import { focusRing } from '#/styles/utils.css.ts'
 
 /**
  * File field styles. The dropzone is a dashed box that turns primary while a
- * file is dragged over it (Kobalte's `data-dragging="true"`); a disabled field
- * (`[data-disabled]` on the root) dims it. `inline` drops the box so the
- * trigger sits in the flow, and `headless` keeps only the drop behaviour.
+ * file is dragged over it (Kobalte's `data-dragging="true"`). A disabled field
+ * (`[data-disabled]` on the root) keeps the hint readable and only changes the
+ * cursor and the dashed border: fading the whole box drops the hint below 4.5:1.
+ * `inline` drops the box so the trigger sits in the flow, and `headless` keeps
+ * only the drop behaviour.
  */
 
 export const dropzone = recipe({
@@ -25,7 +27,7 @@ export const dropzone = recipe({
     transitionTimingFunction: easing.standard,
     selectors: {
       '&:focus-visible': focusRing,
-      '[data-disabled] &': { cursor: 'not-allowed', opacity: 0.4 }
+      '[data-disabled] &': { cursor: 'not-allowed' }
     }
   },
   variants: {

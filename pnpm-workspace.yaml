@@ -20,6 +20,10 @@ minimumReleaseAgeExclude:
   - storybook
   - "@storybook/*"
   - storybook-solidjs-vite
+  # @kobalte/core 2.2.0 and @kobalte/utils 2.0.2 published 2026-12-28, still
+  # inside the default 24-hour minimumReleaseAge window.
+  - "@kobalte/core@2.2.0"
+  - "@kobalte/utils@2.0.2"
   - "@oxlint/binding-android-arm-eabi@1.96.0"
   - "@oxlint/binding-android-arm64@1.96.0"
   - "@oxlint/binding-darwin-arm64@1.96.0"

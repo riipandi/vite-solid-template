@@ -8,15 +8,20 @@ import { groupLabel } from '../dropdown-menu/dropdown-menu.css.ts'
  * select and a Button of one size are one height) and each option the `menuItem`
  * recipe; this file adds what sits in the trigger and the list panel. The panel
  * is as wide as the trigger, but never wider than the room the viewport leaves it
- * (a full-width trigger on a phone would push the page sideways), and opens from its side, and closes at once, since
- * Kobalte unmounts the content on close (no exit animation can play). Reduced
- * motion removes the animation. The layer is `zIndex.fixed`, so a list opened from
- * a dialog sits above the dialog's overlay.
+ * (a full-width trigger on a phone would push the page sideways), opens from its
+ * side, and scales back on close. Reduced motion removes both animations. The
+ * layer is `zIndex.fixed`, so a list opened from a dialog sits above the
+ * dialog's overlay.
  */
 
 const open = keyframes({
   from: { opacity: 0, transform: 'scale(0.95)' },
   to: { opacity: 1, transform: 'scale(1)' }
+})
+
+const close = keyframes({
+  from: { opacity: 1, transform: 'scale(1)' },
+  to: { opacity: 0, transform: 'scale(0.95)' }
 })
 
 /** The trigger is a button drawn as a box: its text sits at the start, its chevron at the end. */
@@ -53,10 +58,16 @@ export const listPanel = style({
   width: 'min(var(--kb-popper-anchor-width), var(--kb-popper-content-available-width))',
   transformOrigin: 'var(--kb-popper-content-transform-origin)',
   selectors: {
-    '&[data-expanded]': { animation: `${open} ${duration.fast} ${easing.decelerate}` }
+    '&[data-expanded]': { animation: `${open} ${duration.fast} ${easing.decelerate}` },
+    '&[data-closed]': { animation: `${close} ${duration.fast} ${easing.accelerate}` }
   },
   '@media': {
-    '(prefers-reduced-motion: reduce)': { selectors: { '&[data-expanded]': { animation: 'none' } } }
+    '(prefers-reduced-motion: reduce)': {
+      selectors: {
+        '&[data-expanded]': { animation: 'none' },
+        '&[data-closed]': { animation: 'none' }
+      }
+    }
   }
 })
 

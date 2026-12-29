@@ -110,7 +110,7 @@ describe('DropdownMenu Component', () => {
       { scenario: 'dropdown-menu-click' }
     )
 
-    expectNoDiagnostics(artifact, { allow: ['EFFECT_WRITES_OWN_SOURCE'] })
+    expectNoDiagnostics(artifact)
   })
 
   test('ArrowDown on the trigger opens it, the arrows, Home, End, and typeahead move the highlight, and Enter activates and returns focus', async () => {

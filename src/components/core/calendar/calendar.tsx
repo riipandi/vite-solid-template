@@ -64,13 +64,12 @@ function CalendarRoot(props: CalendarProps) {
   )
 }
 
-/** The default header holds the previous button, the heading, and the next button. It is a `div`, not Kobalte's `header`. */
+/** The default header holds the previous button, the heading, and the next button. */
 function CalendarHeader(props: ComponentProps<typeof KCalendar.Header>) {
   const rest = omit(props, 'class', 'children')
 
   return (
-    /** Kobalte renders a `<header>`, which is a banner landmark when it sits outside a section: two calendars, or one next to the page header, break the landmark rules. */
-    <KCalendar.Header as='div' {...rest} class={[header, props.class]}>
+    <KCalendar.Header {...rest} class={[header, props.class]}>
       <Show
         when={props.children}
         fallback={

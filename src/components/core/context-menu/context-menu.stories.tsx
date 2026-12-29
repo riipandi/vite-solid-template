@@ -50,7 +50,7 @@ function Chamber(props: { size?: MenuSize; onSelect?: () => void }) {
 const meta = preview.meta({
   title: 'Core Components/ContextMenu',
   component: Chamber,
-  tags: ['autodocs', 'unstable'],
+  tags: ['autodocs'],
   /** An open menu is modal, so the docs page shows each story in its own frame. */
   parameters: { docs: { story: { inline: false, iframeHeight: '420px' } } },
   argTypes: {

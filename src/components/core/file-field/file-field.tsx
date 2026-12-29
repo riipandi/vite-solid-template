@@ -1,5 +1,5 @@
 import { FileField as KFileField } from '@kobalte/core/file-field'
-import { createContext, createUniqueId, omit, useContext } from 'solid-js'
+import { omit } from 'solid-js'
 import type { ComponentProps } from 'solid-js'
 import IconX from '~icons/keyline-icons/x'
 import { Button } from '#/components/core/button'
@@ -18,34 +18,20 @@ import { dropzone, item, list, name, preview, size } from './file-field.css.ts'
  */
 export type FileFieldProps = ComponentProps<typeof KFileField>
 
-/**
- * Kobalte gives the root and the file input the same id, so the label points at
- * the root. The input gets an id of its own, and the label points at that.
- */
-const FileInputIdContext = createContext<string>()
-
 function FileFieldRoot(props: FileFieldProps) {
   const rest = omit(props, 'class')
-  const inputId = createUniqueId()
 
-  return (
-    <FileInputIdContext value={inputId}>
-      <KFileField {...rest} class={[field.root.medium, props.class]} />
-    </FileInputIdContext>
-  )
+  return <KFileField {...rest} class={[field.root.medium, props.class]} />
 }
 
 function FileFieldLabel(props: ComponentProps<typeof KFileField.Label>) {
-  const inputId = useContext(FileInputIdContext)
   const rest = omit(props, 'class')
 
-  return <KFileField.Label for={inputId} {...rest} class={[field.label.medium, props.class]} />
+  return <KFileField.Label {...rest} class={[field.label.medium, props.class]} />
 }
 
 function FileFieldHiddenInput(props: ComponentProps<typeof KFileField.HiddenInput>) {
-  const inputId = useContext(FileInputIdContext)
-
-  return <KFileField.HiddenInput id={inputId} {...props} />
+  return <KFileField.HiddenInput {...props} />
 }
 
 function FileFieldDescription(props: ComponentProps<typeof KFileField.Description>) {
@@ -62,9 +48,8 @@ function FileFieldErrorMessage(props: ComponentProps<typeof KFileField.ErrorMess
 
 /**
  * The area that takes dropped files and, on a click, opens the file dialog.
- * Kobalte makes it a focusable button; with a `Trigger` inside that would nest
- * one control in another, so it is a plain group and the trigger is the one
- * stop for the keyboard.
+ * The nested `Trigger` is the keyboard stop; the dropzone itself stays a plain
+ * drop region.
  */
 export type FileFieldDropzoneProps = ComponentProps<typeof KFileField.Dropzone> & {
   /** `headless` draws no box, for a custom trigger. @default 'outline' */
@@ -78,9 +63,6 @@ function FileFieldDropzone(props: FileFieldDropzoneProps) {
 
   return (
     <KFileField.Dropzone
-      role='group'
-      tabindex={undefined}
-      aria-label={undefined}
       {...rest}
       class={[dropzone({ variant: props.variant, inline: props.inline }), props.class]}
     />

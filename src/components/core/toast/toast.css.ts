@@ -19,9 +19,9 @@ import { focusRing } from '#/styles/utils.css.ts'
  * Toast styles. The region is a fixed column at one of six places of the window;
  * its list stacks the toasts, newest nearest the edge. A neutral toast is an
  * overlay panel; the other colours are a solid fill with the matching
- * on-background text. A toast slides in from the region's edge and goes at once,
- * since Kobalte unmounts it on close (no exit animation can play); a swipe
- * toward the window edge drags it along. Reduced motion removes the slide. The
+ * on-background text. A toast slides in from the region's edge and slides back
+ * out on close; a swipe toward the window edge drags it along. Reduced motion
+ * removes both slides. The
  * region sits one layer above the dialog's, so a toast fired from a dialog is
  * not covered by its backdrop.
  */
@@ -32,6 +32,11 @@ const descriptionColor = createVar()
 const enter = keyframes({
   from: { opacity: 0, transform: `translateY(${shift})` },
   to: { opacity: 1, transform: 'translateY(0)' }
+})
+
+const exit = keyframes({
+  from: { opacity: 1, transform: 'translateY(0)' },
+  to: { opacity: 0, transform: `translateY(${shift})` }
 })
 
 export const region = recipe({
@@ -104,6 +109,7 @@ export const toast = recipe({
       selectors: {
         '&:focus-visible': focusRing,
         '&[data-opened]': { animation: `${enter} ${duration.medium} ${easing.decelerate}` },
+        '&[data-closed]': { animation: `${exit} ${duration.medium} ${easing.accelerate}` },
         '&[data-swipe="move"]': { transform: 'translateX(var(--kb-toast-swipe-move-x))' },
         '&[data-swipe="cancel"]': {
           transform: 'translateX(0)',
@@ -112,7 +118,10 @@ export const toast = recipe({
       },
       '@media': {
         '(prefers-reduced-motion: reduce)': {
-          selectors: { '&[data-opened]': { animation: 'none' } }
+          selectors: {
+            '&[data-opened]': { animation: 'none' },
+            '&[data-closed]': { animation: 'none' }
+          }
         }
       }
     }

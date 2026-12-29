@@ -78,7 +78,7 @@ describe('Tabs Component', () => {
       { scenario: 'tabs-arrows' }
     )
 
-    expectNoDiagnostics(artifact, { allow: ['EFFECT_RELAY_TEAR'] })
+    expectNoDiagnostics(artifact)
   })
 
   test('manual activation moves focus with the arrows and selects with Enter', async () => {
@@ -205,6 +205,6 @@ describe('Tabs Component', () => {
       { scenario: 'tabs-controlled' }
     )
 
-    expectNoDiagnostics(artifact, { allow: ['EFFECT_RELAY_TEAR'] })
+    expectNoDiagnostics(artifact)
   })
 })

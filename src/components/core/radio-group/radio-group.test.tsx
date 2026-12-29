@@ -88,7 +88,7 @@ describe('RadioGroup Component', () => {
       { scenario: 'radio-group-arrows' }
     )
 
-    expectNoDiagnostics(artifact, { allow: ['EFFECT_WRITES_OWN_SOURCE'] })
+    expectNoDiagnostics(artifact)
   })
 
   test('clicking the circle checks it, and a controlled value shows without a diagnostic', async () => {
@@ -108,7 +108,7 @@ describe('RadioGroup Component', () => {
       { scenario: 'radio-group-controlled' }
     )
 
-    expectNoDiagnostics(artifact, { allow: ['EFFECT_WRITES_OWN_SOURCE'] })
+    expectNoDiagnostics(artifact)
   })
 
   test('invalid shows the critical border and disabled blocks every radio', () => {

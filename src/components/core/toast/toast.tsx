@@ -1,7 +1,7 @@
 import { Toast as KToast } from '@kobalte/core/toast'
 import { Portal } from '@solidjs/web'
 import type { JSX } from '@solidjs/web'
-import { createSignal, omit, onSettled, Show } from 'solid-js'
+import { omit, Show } from 'solid-js'
 import type { ComponentProps } from 'solid-js'
 import IconX from '~icons/keyline-icons/x'
 import { Icon } from '#/components/extra/icon'
@@ -70,12 +70,7 @@ function ToastRoot(props: ToastProps) {
   )
 
   return (
-    <KToast
-      {...rest}
-      as='div'
-      toastId={props.toastId}
-      class={[toast({ color: props.color }), props.class]}
-    >
+    <KToast {...rest} toastId={props.toastId} class={[toast({ color: props.color }), props.class]}>
       <Show when={props.icon}>
         {(glyph) => (
           <div class={iconStyle}>
@@ -113,28 +108,19 @@ export type ToastRegionProps = Omit<ComponentProps<typeof KToast.Region>, 'child
 
 /**
  * The fixed area the toasts appear in, portaled to the body; it renders Kobalte's
- * `Toast.List` itself. Kobalte attaches the hotkey listener (Alt + T) in an effect
- * that reads the list's ref before the ref's write has landed, so the listener is
- * never attached; handing the keys over again once the region has mounted reruns
- * that effect.
+ * `Toast.List` itself.
  */
 function ToastRegion(props: ToastRegionProps) {
-  const rest = omit(props, 'position', 'hotkey', 'class')
-  const [hotkey, setHotkey] = createSignal(() => props.hotkey ?? ['altKey', 'KeyT'])
-
-  onSettled(() => {
-    setHotkey((keys) => [...keys])
-  })
+  const rest = omit(props, 'position', 'class')
 
   return (
     <Portal>
       <KToast.Region
         swipeDirection={props.position?.endsWith('start') ? 'left' : 'right'}
         {...rest}
-        hotkey={hotkey()}
         class={[region({ position: props.position }), props.class]}
       >
-        <KToast.List as='div' class={list} />
+        <KToast.List class={list} />
       </KToast.Region>
     </Portal>
   )

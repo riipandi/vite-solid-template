@@ -1,6 +1,6 @@
 import { OTPField as KOTPField, useOTPFieldContext } from '@kobalte/core/otp-field'
-import { createContext, createSignal, omit, onSettled, Repeat, useContext } from 'solid-js'
-import type { Accessor, ComponentProps, Setter } from 'solid-js'
+import { createContext, omit, Repeat, useContext } from 'solid-js'
+import type { Accessor, ComponentProps } from 'solid-js'
 import type { ControlSize } from '#/styles/types.ts'
 import { control, field } from '#/styles/utils.css.ts'
 import { caret, cell, cells, label, root } from './otp-field.css.ts'
@@ -14,17 +14,12 @@ type OtpFieldContextValue = {
   size: Accessor<OtpFieldSize>
   variant: Accessor<OtpFieldVariant>
   mode: Accessor<OtpFieldMode>
-  /** Which parts are mounted, so the input only points at ids that exist. */
-  parts: { label: Accessor<boolean>; description: Accessor<boolean>; error: Accessor<boolean> }
-  mount: { label: Setter<boolean>; description: Setter<boolean>; error: Setter<boolean> }
 }
 
 const OtpFieldContext = createContext<OtpFieldContextValue>({
   size: () => 'medium',
   variant: () => 'outline',
-  mode: () => 'numeric',
-  parts: { label: () => false, description: () => false, error: () => false },
-  mount: { label: () => false, description: () => false, error: () => false }
+  mode: () => 'numeric'
 })
 
 const patterns: Record<OtpFieldMode, string> = {
@@ -57,18 +52,13 @@ export type OtpFieldProps = ComponentProps<typeof KOTPField> & {
 function OtpFieldRoot(props: OtpFieldProps) {
   const rest = omit(props, 'size', 'variant', 'mode', 'class')
   const size = () => props.size ?? 'medium'
-  const [label, setLabel] = createSignal(false)
-  const [description, setDescription] = createSignal(false)
-  const [error, setError] = createSignal(false)
 
   return (
     <OtpFieldContext
       value={{
         size,
         variant: () => props.variant ?? 'outline',
-        mode: () => props.mode ?? 'numeric',
-        parts: { label, description, error },
-        mount: { label: setLabel, description: setDescription, error: setError }
+        mode: () => props.mode ?? 'numeric'
       }}
     >
       <KOTPField {...rest} class={[root, field.root[fieldSize(size())], props.class]} />
@@ -76,18 +66,9 @@ function OtpFieldRoot(props: OtpFieldProps) {
   )
 }
 
-/** Kobalte's OTP input does not point at its label, description, or error message, so each part says when it is mounted. */
-function useMounted(set: Setter<boolean>) {
-  onSettled(() => {
-    set(true)
-    return () => set(false)
-  })
-}
-
 function OtpFieldLabel(props: ComponentProps<typeof KOTPField.Label>) {
   const context = useContext(OtpFieldContext)
   const rest = omit(props, 'class')
-  useMounted(context.mount.label)
 
   return (
     <KOTPField.Label
@@ -100,7 +81,6 @@ function OtpFieldLabel(props: ComponentProps<typeof KOTPField.Label>) {
 function OtpFieldDescription(props: ComponentProps<typeof KOTPField.Description>) {
   const context = useContext(OtpFieldContext)
   const rest = omit(props, 'class')
-  useMounted(context.mount.description)
 
   return (
     <KOTPField.Description
@@ -113,7 +93,6 @@ function OtpFieldDescription(props: ComponentProps<typeof KOTPField.Description>
 function OtpFieldErrorMessage(props: ComponentProps<typeof KOTPField.ErrorMessage>) {
   const context = useContext(OtpFieldContext)
   const rest = omit(props, 'class')
-  useMounted(context.mount.error)
 
   return (
     <KOTPField.ErrorMessage
@@ -155,19 +134,10 @@ function OtpFieldInput(props: OtpFieldInputProps) {
   const context = useContext(OtpFieldContext)
   const otp = useOTPFieldContext()
   const rest = omit(props, 'class')
-  const describedBy = () =>
-    [
-      context.parts.description() && otp.generateId('description'),
-      context.parts.error() && otp.generateId('error-message')
-    ]
-      .filter(Boolean)
-      .join(' ') || undefined
 
   return (
     <div class={[cells, props.class]}>
       <KOTPField.Input
-        aria-labelledby={context.parts.label() ? otp.generateId('label') : undefined}
-        aria-describedby={describedBy()}
         autocomplete='one-time-code'
         inputmode={context.mode() === 'numeric' ? 'numeric' : 'text'}
         pattern={patterns[context.mode()]}

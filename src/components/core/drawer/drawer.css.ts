@@ -7,8 +7,7 @@ import { backdrop } from '../dialog/dialog.css.ts'
  * through its own closing state, sets the panel's `transform` from the drag and
  * the snap point, and sets the backdrop's `opacity` from how far the panel is
  * open. This file supplies the edge the panel sits on and the transitions those
- * inline values run through, so a close slides out too (unlike the dialog, whose
- * content Kobalte unmounts at once). Reduced motion removes the transitions;
+ * inline values run through, so a close slides out. Reduced motion removes the transitions;
  * Kobalte then closes without waiting.
  */
 

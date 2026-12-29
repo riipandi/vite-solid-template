@@ -1,6 +1,6 @@
 import { DropdownMenu as KDropdownMenu } from '@kobalte/core/dropdown-menu'
 import type { JSX } from '@solidjs/web'
-import { createContext, createSignal, omit, Show, useContext } from 'solid-js'
+import { createContext, omit, Show, useContext } from 'solid-js'
 import type { Accessor, ComponentProps } from 'solid-js'
 import IconCheck from '~icons/keyline-icons/check'
 import IconChevronRight from '~icons/keyline-icons/chevron-right'
@@ -31,9 +31,6 @@ export type MenuItemColor = NonNullable<MenuItemVariants['color']>
 /** The size a menu root shares with its rows; the context menu provides it too. */
 export const MenuSizeContext = createContext<{ size: Accessor<MenuSize> }>({ size: () => 'medium' })
 
-/** Whether the menu is open, for the trigger. */
-const MenuOpenContext = createContext<{ open: Accessor<boolean> }>({ open: () => false })
-
 /** Glyph size in units per row size, as Reshaped's MenuItem. */
 const glyphUnits = { small: 3.5, medium: 4, large: 5 } as const
 
@@ -58,24 +55,15 @@ export type DropdownMenuProps = Omit<ComponentProps<typeof KDropdownMenu>, 'plac
 }
 
 function DropdownMenuRoot(props: DropdownMenuProps) {
-  const rest = omit(props, 'position', 'size', 'onOpenChange')
-  const [changed, setChanged] = createSignal<boolean>()
+  const rest = omit(props, 'position', 'size')
 
   return (
     <MenuSizeContext value={{ size: () => props.size ?? 'medium' }}>
-      <MenuOpenContext
-        value={{ open: () => props.open ?? changed() ?? props.defaultOpen ?? false }}
-      >
-        <KDropdownMenu
-          gutter={4}
-          {...rest}
-          onOpenChange={(value) => {
-            setChanged(value)
-            props.onOpenChange?.(value)
-          }}
-          placement={placementOf(props.position ?? 'bottom-start')}
-        />
-      </MenuOpenContext>
+      <KDropdownMenu
+        gutter={4}
+        {...rest}
+        placement={placementOf(props.position ?? 'bottom-start')}
+      />
     </MenuSizeContext>
   )
 }
@@ -83,41 +71,16 @@ function DropdownMenuRoot(props: DropdownMenuProps) {
 /** Kobalte's trigger rendered as a Button; it takes every Button prop. */
 export type DropdownMenuTriggerProps = Omit<ButtonProps, 'href'>
 
-/**
- * While the menu is open Kobalte hides the page from assistive technology, trigger
- * included, and keeps the trigger tabbable behind its focus trap, which axe reports
- * as focusable content inside `aria-hidden`. The trigger leaves the tab order for
- * as long as the menu is open; closing gives it focus back by script.
- */
 function DropdownMenuTrigger(props: DropdownMenuTriggerProps) {
-  const { open } = useContext(MenuOpenContext)
-
-  return <KDropdownMenu.Trigger as={Button} {...props} tabIndex={open() ? -1 : props.tabIndex} />
-}
-
-/**
- * Kobalte's root content focuses itself when it opens, which leaves a row the
- * keyboard opened on highlighted but not focused, so Enter, Space, and ArrowRight
- * do nothing until an arrow key moves the highlight. Its sub-menu content skips
- * that focus, and so does this: the list then focuses the highlighted row.
- */
-export function skipContentFocus(event: Event) {
-  event.preventDefault()
+  return <KDropdownMenu.Trigger as={Button} {...props} />
 }
 
 function DropdownMenuContent(props: ComponentProps<typeof KDropdownMenu.Content>) {
-  const rest = omit(props, 'class', 'onOpenAutoFocus')
+  const rest = omit(props, 'class')
 
   return (
     <KDropdownMenu.Portal>
-      <KDropdownMenu.Content
-        {...rest}
-        onOpenAutoFocus={(event) => {
-          props.onOpenAutoFocus?.(event)
-          skipContentFocus(event)
-        }}
-        class={[surface(), panel, props.class]}
-      />
+      <KDropdownMenu.Content {...rest} class={[surface(), panel, props.class]} />
     </KDropdownMenu.Portal>
   )
 }

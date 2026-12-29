@@ -18,8 +18,6 @@ const meta = preview.meta({
   title: 'Core Components/Tabs',
   component: Tabs,
   tags: ['autodocs'],
-  /** Kobalte's tab selection reports EFFECT_RELAY_TEAR when the selected tab changes. */
-  parameters: { consoleErrors: 'off' },
   argTypes: {
     variant: { control: 'inline-radio', options: variants },
     size: { control: 'inline-radio', options: sizes },

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Solid moves to 2.0.6 and Kobalte to 2.2.0.
+- Kobalte 2.2.0 fixes the defects the wrappers worked around, so those patches are gone: the OTP field and file field labelling, the slider thumb, the calendar header, the number field `rawValue`, the toast hotkey and role, the menu keyboard open and trigger tab order, and the combobox count announcement. Overlay, menu, select, combobox, and collapsible content now close with an animation that stops under reduced motion. The `unstable` tag leaves those stories, and the components page no longer marks them.
+- A disabled file field keeps the drop-zone hint readable: the zone no longer fades to 40% opacity, and only the cursor and the dashed border show that it is off. The slider Invalid story now reads the thumb, which carries `aria-invalid`, because Kobalte 2.2.0 hides the native range input.
+
 ## [0.3.0] - 2026-12-02
 
 Switches the sans font to Allo, rewrites the Storybook docs pages, and adds a viewport size and direction indicator to each story canvas.
