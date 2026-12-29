@@ -15,8 +15,8 @@ minimumReleaseAgeExclude:
   - solid-js
   - "@solidjs/*"
   - filesystem-routing
-  # Storybook 11 shipped on 2026-12-01 and its Solid framework is a prerelease
-  # build; exclude them until the release-age window has passed.
+  # Storybook 11 and its Solid framework; exclude them so a fresh Storybook
+  # release installs immediately with the rest of the catalog toolchain.
   - storybook
   - "@storybook/*"
   - storybook-solidjs-vite

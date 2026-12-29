@@ -1,6 +1,6 @@
 # Architecture
 
-updated: 2026-12-30T01:58:03+07:00
+updated: 2026-12-30T02:11:01+07:00
 
 The architecture and the reasoning behind it. The layout lives in `shape.md`; the binding rules derived from these decisions live in `rules.md`, `solid.md`, and `styling.md`. This file keeps the why, so a settled decision is not re-litigated.
 
@@ -91,12 +91,12 @@ Alternatives considered:
 
 Context: the parity work needs one place to see every component in light and dark mode, and a gate that renders each one in Chromium. Two forces shaped the setup: Storybook 10's stable Solid framework adds `vite-plugin-solid` beside `@solidjs/vite-plugin` (two Solid compilers), and the app's `vite.config.ts` plugins (`solid({ start: true })`, `fileRoutes`) take over the HTML entry.
 
-Decision: Storybook 11.0.0 with `storybook-solidjs-vite@11.0.0-next-20261201212654`, pinned exact: it renders Solid 2.0 through `@solidjs/web` and injects no Solid plugin. `.storybook/vite.config.ts` carries only `vanillaExtractPlugin`, `solid({ ssr: false })`, and `tsconfigPaths`, named by `framework.options.builder.viteConfigPath` and extended by the Vitest `storybook` project. Stories are CSF 4. The Vitest config has two projects, `unit` and `storybook`.
+Decision: Storybook 11.1.2 with `storybook-solidjs-vite@11.0.3`, pinned exact: it renders Solid 2.0 through `@solidjs/web` and injects no Solid plugin. `.storybook/vite.config.ts` carries only `vanillaExtractPlugin`, `solid({ ssr: false })`, and `tsconfigPaths`, named by `framework.options.builder.viteConfigPath` and extended by the Vitest `storybook` project. Stories are CSF 4. The Vitest config has two projects, `unit` and `storybook`. Storybook 11.1.2 writes `.storybook/storybook.lock`; that file is committed.
 
 Consequences:
 
 - (positive) One Solid compiler; `storybook build` emits `iframe.html`; `pnpm test --project unit` and `--project storybook` run apart.
-- (negative) A prerelease framework build, an unmet `typescript <7` peer from `@volar/typescript`, and `minimumReleaseAgeExclude` entries for the Storybook packages. `vite.config.ts` changed shape.
+- (negative) Exact pins, an unmet `typescript <7` peer from `@volar/typescript`, and `minimumReleaseAgeExclude` entries for the Storybook packages. `vite.config.ts` changed shape.
 
 Alternatives considered:
 

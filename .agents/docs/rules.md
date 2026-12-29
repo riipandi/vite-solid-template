@@ -1,6 +1,6 @@
 # Rules
 
-updated: 2026-12-02T14:30:00+07:00
+updated: 2026-12-30T02:11:01+07:00
 
 The cross-area rules behind `AGENTS.md`. Solid code contracts: `solid.md`. Styling contracts: `styling.md`. Reasoning and decisions: `architecture.md`. Read the section a change touches before touching it.
 
@@ -36,7 +36,7 @@ The cross-area rules behind `AGENTS.md`. Solid code contracts: `solid.md`. Styli
 
 Runtime: `solid-js`, `@solidjs/web`, `@solidjs/router`, `@solidjs/meta`, `@kobalte/core`, `@vanilla-extract/css`, `@vanilla-extract/recipes`, `@vanilla-extract/sprinkles`, `allo-font`, `@fontsource-variable/jetbrains-mono`.
 
-Development: `vite`, `@solidjs/vite-plugin`, `@vanilla-extract/vite-plugin`, `@kobalte/vanilla-extract`, `filesystem-routing`, `typescript`, `vitest`, `@vitest/browser-playwright`, `playwright`, `@solidjs/testing-library`, `@testing-library/jest-dom`, `@solidjs/diagnostics`, `@solidjs/start-devtools`, `eslint-plugin-solid`, `oxfmt`, `oxlint`, `knip`, `npm-check-updates`, `@types/node`, `storybook`, `storybook-solidjs-vite` (pinned exact: a prerelease build), `@storybook/addon-docs`, `@storybook/addon-a11y`, `@storybook/addon-vitest`, `@storybook/addon-mcp`, `remark-gfm`, `unplugin-icons` and `@iconify-json/keyline-icons` (2026-12-02, for the `Icon` glyphs: Keyline Icons through `unplugin-icons`, `architecture.md`).
+Development: `vite`, `@solidjs/vite-plugin`, `@vanilla-extract/vite-plugin`, `@kobalte/vanilla-extract`, `filesystem-routing`, `typescript`, `vitest`, `@vitest/browser-playwright`, `playwright`, `@solidjs/testing-library`, `@testing-library/jest-dom`, `@solidjs/diagnostics`, `@solidjs/start-devtools`, `eslint-plugin-solid`, `oxfmt`, `oxlint`, `knip`, `npm-check-updates`, `@types/node`, `storybook`, `storybook-solidjs-vite` (pinned exact), `@storybook/addon-docs`, `@storybook/addon-a11y`, `@storybook/addon-vitest`, `@storybook/addon-mcp`, `remark-gfm`, `unplugin-icons` and `@iconify-json/keyline-icons` (2026-12-02, for the `Icon` glyphs: Keyline Icons through `unplugin-icons`, `architecture.md`).
 
 ## Stories
 
