@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@fontsource-variable/jetbrains-mono':
-        specifier: ^5.3.0
-        version: 5.3.0
+        specifier: ^6.0.1
+        version: 6.0.1
       '@kobalte/core':
         specifier: ^2.2.0
         version: 2.2.0(@solidjs/web@2.0.6(solid-js@2.0.6))(solid-js@2.0.6)
@@ -210,15 +210,15 @@ importers:
         specifier: ^1.7.1
         version: 1.7.1(@vanilla-extract/css@1.21.3)
       allo-font:
-        specifier: ^1.1.1
-        version: 1.1.1
+        specifier: ^1.2.5
+        version: 1.2.5
       solid-js:
         specifier: ^2.0.6
         version: 2.0.6
     devDependencies:
       '@iconify-json/keyline-icons':
-        specifier: ^1.2.27
-        version: 1.2.27
+        specifier: ^1.2.33
+        version: 1.2.33
       '@kobalte/vanilla-extract':
         specifier: ^0.5.0
         version: 0.5.0(@vanilla-extract/css@1.21.3)
@@ -601,11 +601,11 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@fontsource-variable/jetbrains-mono@5.3.0':
-    resolution: {integrity: sha512-F32xpS2NsGYoQi2ADSkKTgpJj7ozajsGgDJ8woTnqjmIB+dxDIqImjl4pXZVEExu8UFZ2ndhmX18EBS/hdz3Lw==}
+  '@fontsource-variable/jetbrains-mono@6.0.1':
+    resolution: {integrity: sha512-pEUszzkFWBr/FrxImOcZTdfCiTFD1iZZzgQUfz78UpTJdCBpvJvixxseHjzBzlwPRW31JtKlJ8xT7jCurnUqOg==}
 
-  '@iconify-json/keyline-icons@1.2.27':
-    resolution: {integrity: sha512-sD9mpGIsfFqwhAOmERjfn+1HkMYk8X/N1X/67VOzPadkBaynDeFXUPRb+Tj9EjPEtZUgvKwN3fPfyHpQyNXcbA==}
+  '@iconify-json/keyline-icons@1.2.33':
+    resolution: {integrity: sha512-PtHw1UtCEpEP26Xi9WEuiH7aZHNyclxxbVhhz+N1hHFlNrZjirAjQD/6t9E0pSb1My5Ix3Nj3vnZwgeXBg1ZOw==}
 
   '@iconify/types@2.0.0':
     resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==}
@@ -2164,8 +2164,8 @@ packages:
     engines: {node: '>=0.4.0'}
     hasBin: true
 
-  allo-font@1.1.1:
-    resolution: {integrity: sha512-DLDG6KM2GWzaPm8MHY0hSHsTUJqElLQUhtyhMb+QmDZaGxK1H5ceM3uOsYd1YeyWj8w5h6t+xosNiPOHfhewhQ==}
+  allo-font@1.2.5:
+    resolution: {integrity: sha512-hoSYcoFJorHiFsGQHN3puTRe6QFKairuTrdNZVggy188wk4CrisJQSzl6NzUqzaxfAFP23361kl/1WcA3kujug==}
 
   ansi-regex@5.0.1:
     resolution: {integrity: sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ==}
@@ -3603,9 +3603,9 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@fontsource-variable/jetbrains-mono@5.3.0': {}
+  '@fontsource-variable/jetbrains-mono@6.0.1': {}
 
-  '@iconify-json/keyline-icons@1.2.27':
+  '@iconify-json/keyline-icons@1.2.33':
     dependencies:
       '@iconify/types': 2.0.0
 
@@ -4754,7 +4754,7 @@ snapshots:
 
   acorn@8.19.0: {}
 
-  allo-font@1.1.1: {}
+  allo-font@1.2.5: {}
 
   ansi-regex@5.0.1: {}
 
